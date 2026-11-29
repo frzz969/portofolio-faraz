@@ -42,6 +42,22 @@
   font-weight: 400 700;
   font-display: swap;
 }
+/* Satu aksen serif untuk satu kata di CTA penutup. Self-hosted, OFL.
+   Didaftarkan normal + italic synthesis supaya aman untuk kedua varian file. */
+@font-face {
+  font-family: "Instrument Serif Variable";
+  src: url("/fonts/instrument-serif-latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Instrument Serif Variable";
+  src: url("/fonts/instrument-serif-latin.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+}
 
 :root {
   --canvas: #F3F7FA;
@@ -196,7 +212,7 @@ ul, ol { padding: 0; list-style: none; }
   text-wrap: balance;
 }
 /* Hero.astro menyimpan ukuran sendiri; ini satu-satunya override peran hero. */
-html .h1.hero__headline { font-size: clamp(4rem, 6.2vw, 5.5rem); }
+html .h1.hero__headline { font-size: clamp(1.75rem, 5.6vw, 4.75rem); }
 .h2 {
   font-family: var(--font-display);
   font-weight: 700;
@@ -327,12 +343,13 @@ html .h1.hero__headline { font-size: clamp(4rem, 6.2vw, 5.5rem); }
 
 .btn--outline-light {
   background: transparent;
-  border-color: var(--border);
-  color: var(--ink);
+  border-color: var(--strong, var(--border));
+  color: var(--white);
 }
 .btn--outline-light:hover {
-  border-color: var(--ink);
+  border-color: var(--white);
   background: var(--surface);
+  color: var(--ink);
 }
 
 .text-link {
@@ -650,7 +667,7 @@ a, button, summary, label, .work-flow__label { touch-action: manipulation; }
 /* Mobile: hero 40-52, section 32-38, project 25-30; tidak ada overflow. */
 @media (max-width: 599px) {
   .h1 { font-size: clamp(2.5rem, 11vw, 3.25rem); text-wrap: wrap; }
-  html .h1.hero__headline { font-size: clamp(2.5rem, 11vw, 3.25rem); }
+  html .h1.hero__headline { font-size: clamp(1.75rem, 7.1vw, 2.75rem); }
   .h2 { font-size: clamp(2rem, 8.5vw, 2.375rem); }
   .h3 { font-size: clamp(1.5625rem, 6.5vw, 1.875rem); }
 }

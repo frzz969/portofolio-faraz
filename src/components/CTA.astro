@@ -12,13 +12,13 @@ const arrangements = ['Remote', 'Work from anywhere', 'Hybrid', 'On-site in Indo
     <div class="contact__head">
       <span class="eyebrow"><span class="eyebrow__num">06</span> / Contact</span>
       <h2 class="h2 contact__title">
-        <span class="cta-line" style="--i:0">Have a project or</span>
-        <span class="cta-line" style="--i:1">opportunity in mind?</span>
+        <span class="cta-line" style="--i:0">Open to</span>
+        <span class="cta-line" style="--i:1">new <em>possibilities.</em></span>
       </h2>
       <p class="lead">
-        I am interested in learning, collaborating, and contributing to meaningful work.
-        AI research, language tasks, remote administration, or technology initiatives.
-        If it is practical and worth doing carefully, I am open to exploring it.
+        I'm always interested in learning, collaborating, and contributing to meaningful projects.
+        Whether it's an AI research project, language-related task, remote administrative role,
+        or technology initiative, I'm open to exploring new opportunities.
       </p>
 
       <!-- SATU CTA primer: email. Tautan lain sengaja secondary. -->
@@ -153,6 +153,15 @@ const arrangements = ['Remote', 'Work from anywhere', 'Hybrid', 'On-site in Indo
     hyphens: none;
   }
   .contact__title .cta-line { display: block; color: var(--white); }
+  /* Satu momen kontras editorial: satu kata serif italic, bukan seluruh
+     headline (font自-hosted, tanpa request baru). */
+  .contact__title em {
+    font-family: "Instrument Serif Variable", Georgia, serif;
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    color: var(--white);
+  }
   .contact .lead { max-width: 60ch; }
   /* Satu CTA primer: teks gelap di atas putih, fokus putih di dark surface. */
   .contact__primary { margin-top: 32px; }

@@ -1,8 +1,13 @@
 ---
-// HERO = cover editorial terang. Satu focal point: nama + positioning jujur.
-// Portrait monokrome di kanan dengan frame border 1px; metadata tiga bidang
-// di bawah. Tidak ada klaim senior/engineer; sudut pandang sesuai CV.
-const fields = ['AI & Technology', 'Digital Operations', 'Technical Research'];
+// HERO = cover editorial. Komposisi mengikuti referensi (teks kiri, portrait
+// kanan, headline tiga baris, tech ribbon, status bar). Seluruh teks berasal
+// dari /sdcard/Download/konten-porto-faras.md, bukan dari referensi visual.
+// Warna tetap Oceanic (owner decision). Tidak ada badge di atas H1, tidak ada
+// arrow di semua tombol, tidak ada statistik rekaan (R-09, R-08, R-17).
+const fields = ['Based in Indonesia', 'Open to Remote', 'Global Collaboration'];
+const cvHref = `${import.meta.env.BASE_URL}/cv-faras.pdf`;
+const headline = ['EXPLORING AI.', 'BUILDING IDEAS.', 'CREATING IMPACT.'];
+const ribbon = ['Next.js', 'React', 'Python', 'FastAPI', 'TypeScript', 'REST APIs', 'Playwright', 'MCP'];
 ---
 
 <section class="hero depth-surface" id="hero">
@@ -18,29 +23,42 @@ const fields = ['AI & Technology', 'Digital Operations', 'Technical Research'];
   <div class="container hero__grid">
     <div class="hero__copy">
       <div class="hero__meta hero-fade hero-fade--meta">
-        <span class="hero__meta-cell">FFF / PORTFOLIO 2026</span>
+        <span class="hero__meta-cell">FFF / Portfolio 2026</span>
         <span class="hero__meta-cell hero__meta-cell--index">01 / Introduction</span>
       </div>
 
+      <p class="hero__eyebrow hero-fade hero-fade--meta">Technology enthusiast × AI-assisted developer</p>
+
       <h1 class="h1 hero__headline">
-        <span class="hero-line-wrap"><span class="hero-line" style="--i:0">Faras Fadhil</span></span>
-        <span class="hero-line-wrap"><span class="hero-line hero-line--headline" style="--i:1">Firdaus</span></span>
+        {headline.map((line, index) => (
+          <span class="hero-line-wrap">
+            <span
+              class:list={['hero-line', { 'hero-line--headline': index === 2 }]}
+              style={`--i:${index}`}
+            >{line}</span>
+          </span>
+        ))}
       </h1>
 
-      <p class="hero__role hero-fade hero-fade--role">AI &amp; Digital Operations Enthusiast</p>
-
       <p class="lead hero-fade hero-fade--lead">
-        Background in Computer and Network Engineering. I explore practical uses of AI,
-        language technologies, and structured digital operations through prototypes and
-        ongoing research.
+        I'm a technology enthusiast with a background in Computer and Network Engineering,
+        interested in artificial intelligence, software development, language technologies,
+        and digital operations. I enjoy experimenting with AI tools, exploring intelligent workflows,
+        analyzing digital information, and building practical solutions with modern technologies.
+        From AI-assisted development to language research and administrative operations, I'm always
+        eager to learn, adapt, and contribute.
       </p>
 
       <div class="hero__actions hero-fade hero-fade--actions">
         <a class="btn" href="#projects">Explore My Work</a>
-        <a class="btn btn--ghost" href="#contact">Get in Touch</a>
+        <a class="btn btn--ghost" href={cvHref} download>Download CV</a>
       </div>
 
-      <a class="hero__scroll mono hero-fade hero-fade--scroll" href="#about">SCROLL ↓</a>
+      <div class="hero__status hero-fade hero-fade--fields">
+        <span>Based in Indonesia</span>
+        <span class="hero__status-sep" aria-hidden="true">·</span>
+        <span>Open to Remote Opportunities &amp; Global Collaboration</span>
+      </div>
     </div>
 
     <figure class="hero__portrait hero-fade--portrait">
@@ -56,6 +74,15 @@ const fields = ['AI & Technology', 'Digital Operations', 'Technical Research'];
       </div>
       <figcaption class="meta-label">Faras Fadhil Firdaus, 2026</figcaption>
     </figure>
+  </div>
+
+  <!-- Tech ribbon: teks dari skill groups yang sudah ada, bukan logo brand
+       berwarna (R-04). Pita tidak animation loop; hanya jahitan identitas. -->
+  <div class="container hero__ribbon hero-fade hero-fade--fields" aria-label="Technologies I work with">
+    <span class="mono hero__ribbon-label" aria-hidden="true">STACK /</span>
+    <ul class="hero__ribbon-list" role="list">
+      {ribbon.map((tech) => <li class="hero__ribbon-item mono">{tech}</li>)}
+    </ul>
   </div>
 
   <div class="container hero__fields hero-fade hero-fade--fields">
@@ -80,31 +107,16 @@ const fields = ['AI & Technology', 'Digital Operations', 'Technical Research'];
   .hero__grid { display: grid; grid-template-columns: minmax(0, 1fr); position: relative; }
   .hero__copy { position: relative; min-width: 0; max-width: 1100px; }
 
-  /* Dua garis 1px + empat mark netral: mengikat metadata ke headline, bukan
-     coretan dekoratif. Satu-satunya biru di hero adalah underline role. */
   .hero__rules {
     position: absolute;
     inset: 0 max(var(--gutter), calc((100% - var(--page-max)) / 2)) 0;
     pointer-events: none;
     overflow: hidden;
   }
-  .hero__rule {
-    position: absolute;
-    left: 0;
-    right: 0;
-    height: 1px;
-    background: var(--border);
-  }
+  .hero__rule { position: absolute; left: 0; right: 0; height: 1px; background: var(--border); }
   .hero__rule--top { top: 0; }
   .hero__rule--bottom { bottom: 0; }
-  .hero__cross {
-    position: absolute;
-    width: 9px;
-    height: 9px;
-    border-color: var(--border);
-    border-style: solid;
-    border-width: 0;
-  }
+  .hero__cross { position: absolute; width: 9px; height: 9px; border-color: var(--border); border-style: solid; border-width: 0; }
   .hero__cross--tl { top: 0; left: 0; border-top-width: 1px; border-left-width: 1px; }
   .hero__cross--tr { top: 0; right: 0; border-top-width: 1px; border-right-width: 1px; }
   .hero__cross--bl { bottom: 0; left: 0; border-bottom-width: 1px; border-left-width: 1px; }
@@ -117,7 +129,7 @@ const fields = ['AI & Technology', 'Digital Operations', 'Technical Research'];
     font-family: var(--font-mono);
     font-size: 0.75rem;
     line-height: 1.5;
-    letter-spacing: 0.12em;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
     color: var(--muted);
     padding-bottom: 14px;
@@ -126,61 +138,54 @@ const fields = ['AI & Technology', 'Digital Operations', 'Technical Research'];
   .hero__meta-cell { min-width: 0; }
   .hero__meta-cell--index { text-align: right; }
 
-  /* VISUAL-UPGRADE Bab 3: 72-104px desktop, turun ke ~48px di 390px.
-     keep-all + balance: kata tidak pecah di breakpoint mana pun. */
+  /* Headline tiga baris, satu baris ditekankan dengan aksen biru. Aksen
+     dipakai sekali di sini dan tidak diulang di button atau badge. */
   .hero__headline {
-    margin-block: 28px 16px;
+    margin-block: 24px 18px;
     color: var(--ink);
-    font-size: clamp(4.5rem, 7.2vw, 6.5rem);
+    font-size: clamp(1.75rem, 5.6vw, 4.75rem);
     line-height: 1.02;
-    letter-spacing: -0.045em;
+    letter-spacing: -0.055em;
     overflow-wrap: normal;
     word-break: keep-all;
     hyphens: none;
-    text-wrap: balance;
+    text-wrap: nowrap;
+  }
+  .hero__eyebrow {
+    margin-top: 22px;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
   }
   .hero-line-wrap { display: block; }
-  .hero-line { display: block; }
+  /* Setiap baris adalah satu unit baca, tidak boleh pecah di breakpoint
+     mana pun. Ukuran fluid mengikuti viewport, bukan daftar device (R-03). */
+  .hero-line { display: block; white-space: nowrap; }
+  /* Satu baris aksen, bukan seluruh headline: satu focal point warna. */
+  .hero-line--headline { color: var(--accent); }
+  .hero .lead { color: var(--muted); max-width: 62ch; margin-top: 20px; }
 
-  .hero__role {
-    display: inline-flex;
-    align-items: center;
-    min-height: 28px;
-    padding-block: 4px;
-    border-top: 1px solid var(--accent);
-    font-family: var(--font-mono);
-    font-size: 0.8125rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--ink);
-  }
+  .hero__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
 
-  .hero .lead { color: var(--muted); max-width: 60ch; margin-top: 20px; }
-  .hero__actions {
+  .hero__status {
     display: flex;
     flex-wrap: wrap;
-    gap: 12px;
-    margin-top: 32px;
+    align-items: center;
+    gap: 8px;
+    margin-top: 24px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+    color: var(--muted);
   }
+  .hero__status-sep { color: var(--accent); }
 
-  /* Portrait: frame editorial datar, 1px border, tanpa shadow. Di layar
-     sempit turun di bawah copy; caption melekat pada frame.
-     R-31: ambient silver hanya di belakang potret, tidak menyentuh teks,
-     supaya subjek tidak tampak mengambang di atas canvas rata. */
-  .hero__portrait {
-    position: relative;
-    margin: 32px 0 0;
-    width: min(100%, 240px);
-    min-width: 0;
-    isolation: isolate;
-  }
-  .hero__ambient {
-    width: 150%;
-    height: 130%;
-    top: -15%;
-    left: -25%;
-    opacity: 0.5;
-  }
+  .hero__portrait { position: relative; margin: 32px 0 0; width: min(100%, 240px); min-width: 0; isolation: isolate; }
+  .hero__ambient { width: 150%; height: 130%; top: -15%; left: -25%; opacity: 0.5; }
   .hero__portrait-frame {
     position: relative;
     background: var(--secondary-surface);
@@ -189,8 +194,23 @@ const fields = ['AI & Technology', 'Digital Operations', 'Technical Research'];
     aspect-ratio: 4 / 5;
     overflow: hidden;
   }
-  /* Satu mask reveal pada frame, bukan pada teks. Delay mengikuti P1
-     --hero-delay-portrait (450ms) sehingga tidak mengubah urutan masuk. */
+  /* Duotone biru: filter CSS, bukan aset baru. Grayscale + color overlay
+     menyatukan portrait dengan aksen Oceanic tanpa mengubah isi gambar. */
+  .hero__portrait-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(1) contrast(1.05);
+  }
+  .hero__portrait-frame::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--accent);
+    opacity: 0.12;
+    mix-blend-mode: multiply;
+    pointer-events: none;
+  }
   @media (prefers-reduced-motion: no-preference) {
     html.has-motion .hero__portrait-frame {
       clip-path: inset(0 0 100% 0);
@@ -204,29 +224,29 @@ const fields = ['AI & Technology', 'Digital Operations', 'Technical Research'];
   @media (prefers-reduced-motion: reduce) {
     .hero__portrait-frame { clip-path: none !important; animation: none !important; }
   }
-  .hero__portrait-frame img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    filter: grayscale(1) contrast(1.06);
+  .hero__portrait figcaption { margin-top: 8px; font-size: 0.75rem; letter-spacing: 0.08em; text-align: left; color: var(--muted); }
+
+  .hero__ribbon {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 14px;
+    margin-top: clamp(32px, 5vh, 48px);
+    padding-block: 14px;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
   }
-  .hero__portrait figcaption {
-    margin-top: 8px;
-    font-size: 0.75rem;
-    letter-spacing: 0.08em;
-    text-align: left;
-    color: var(--muted);
+  .hero__ribbon-label { flex-shrink: 0; color: var(--accent); letter-spacing: 0.12em; }
+  .hero__ribbon-list { display: flex; flex-wrap: wrap; gap: 6px 14px; min-width: 0; }
+  .hero__ribbon-item { color: var(--secondary); font-size: 0.75rem; }
+  .hero__ribbon-item + .hero__ribbon-item::before {
+    content: "·";
+    margin-right: 14px;
+    color: var(--border);
   }
 
-  /* Tiga bidang, mono kecil, dipisah garis 1px, bukan badge capsule. */
-  .hero__fields {
-    margin-top: clamp(24px, 4vh, 40px);
-  }
-  .hero__fields-list {
-    display: grid;
-    grid-template-columns: 1fr;
-    border-top: 1px solid var(--border);
-  }
+  .hero__fields { margin-top: clamp(24px, 4vh, 40px); }
+  .hero__fields-list { display: grid; grid-template-columns: 1fr; border-top: 1px solid var(--border); }
   .hero__field {
     display: flex;
     align-items: center;
@@ -238,16 +258,6 @@ const fields = ['AI & Technology', 'Digital Operations', 'Technical Research'];
     color: var(--muted);
   }
 
-  .hero__scroll {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    margin-top: 16px;
-    color: var(--muted);
-    letter-spacing: 0.14em;
-  }
-  .hero__scroll:hover { color: var(--accent); }
-
   @media (min-width: 600px) {
     .hero__meta { grid-template-columns: repeat(2, auto); justify-content: space-between; }
     .hero__fields-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -256,11 +266,8 @@ const fields = ['AI & Technology', 'Digital Operations', 'Technical Research'];
   }
 
   @media (min-width: 900px) {
-    /* Split nyata: copy dan portrait adalah dua kolom grid, bukan overlay.
-       Portrait tidak bisa menimpa baris fields karena berada di alur grid
-       dan tingginya dibatasi; transform pointer tetap <=6px. */
     .hero__grid {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 260px);
+      grid-template-columns: minmax(0, 1fr) minmax(0, 280px);
       column-gap: clamp(40px, 5vw, 80px);
       align-items: start;
     }
@@ -269,7 +276,7 @@ const fields = ['AI & Technology', 'Digital Operations', 'Technical Research'];
       grid-column: 2;
       grid-row: 1;
       width: 100%;
-      max-width: 260px;
+      max-width: 280px;
       margin: 0;
       transform: translate3d(var(--hero-px, 0px), var(--hero-py, 0px), 0);
       will-change: transform;
@@ -277,10 +284,13 @@ const fields = ['AI & Technology', 'Digital Operations', 'Technical Research'];
   }
 
   @media (max-width: 599px) {
-    .hero__headline { font-size: clamp(2.5rem, 12vw, 3rem); text-wrap: wrap; }
+    .hero__headline { font-size: clamp(1.75rem, 7.1vw, 2.75rem); }
+    .hero__meta { grid-template-columns: 1fr; }
+    .hero__meta-cell--index { text-align: left; }
   }
   @media (max-width: 420px) {
     .hero__actions .btn { flex: 1 1 100%; }
     .hero__meta { font-size: 0.75rem; letter-spacing: 0.08em; }
+    .hero__ribbon-label { display: none; }
   }
 </style>

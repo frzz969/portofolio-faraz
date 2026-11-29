@@ -78,7 +78,7 @@ const governanceFlow = [
       <div class="work-strip">
         <span class="work-strip__label">Featured project 01 · 2026 · Prototype</span>
         <span class="work-strip__status">
-          <span class="work-strip__dot" aria-hidden="true"></span>Interactive prototype
+          <span class="status status--solid">{dextra.status} · Interactive prototype</span>
         </span>
       </div>
 
@@ -212,6 +212,7 @@ const governanceFlow = [
       <div class="work-detector__head">
         <span class="work-cat-num num" aria-hidden="true">02<span class="work-cat-num__rule"></span></span>
         <span class="eyebrow">Featured project 02 · Live demo</span>
+        <span class="status">{detector.status} · Not proof of AI use</span>
         <h3 class="work-detector__title">{detector.title}</h3>
         <p class="work-detector__subtitle">{clean(detector.subtitle)}</p>
       </div>
@@ -282,6 +283,7 @@ const governanceFlow = [
     <div class="work-notes reveal" style="--stagger:2">
       <div class="work-notes__head">
         <span class="eyebrow">Not a finished project · ongoing notes</span>
+        <span class="status status--pending">{experiments.status}</span>
         <h3 class="h3 work-notes__title">{experiments.title}</h3>
       </div>
       <div class="work-notes__content">

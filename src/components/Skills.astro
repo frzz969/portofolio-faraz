@@ -1,11 +1,11 @@
 ---
 import { skillGroups } from '../data/skills';
 
-// SKILLS - permukaan terang. Empat grup interaktif memakai
-// <details>/<summary> native: keyboard accessible, tanpa JS, dan default open
-// supaya konten tidak pernah tersembunyi saat reduced-motion atau tanpa script.
-// Item konkret dari src/data/skills.ts dipertahankan apa adanya. Tidak ada
-// progress bar atau persentase (R-31).
+// SKILLS - permukaan gelap. Empat grup memakai <details>/<summary> native:
+// keyboard accessible, tanpa JS, dan default open supaya konten tidak pernah
+// tersembunyi. Item konkret dari src/data/skills.ts dipertahankan apa adanya.
+// R-31: daftar ini dibaca sebagai inventaris teknis, jadi mono dipakai untuk
+// item, bukan untuk estetika terminal. Tidak ada progress bar atau persentase.
 const introductions = [
   'Models, assisted execution, and evaluation workflows.',
   'Runtimes, frameworks, and deterministic APIs.',
@@ -24,7 +24,7 @@ const introductions = [
       <p class="mono section-head__note">Organized by discipline. Open a group to scan it.</p>
     </div>
 
-    <div class="skills__grid">
+    <div class="skills__list-wrap">
       {skillGroups.map((group, index) => (
         <details
           class="skills__group section-enter"
@@ -34,17 +34,17 @@ const introductions = [
         >
           <summary class="skills__summary">
             <span class="num skills__num" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
-            <h3 class="h3 skills__title" id={`skill-${index}`}>{group.name}</h3>
+            <span class="skills__heading">
+              <h3 class="h3 skills__title" id={`skill-${index}`}>{group.name}</h3>
+              <span class="body skills__desc">{introductions[index]}</span>
+            </span>
             <span class="skills__toggle" aria-hidden="true"></span>
           </summary>
-          <div class="skills__panel">
-            <p class="body skills__desc">{introductions[index]}</p>
-            <ul class="skills__list">
-              {group.items.map((item) => (
-                <li class="mono skills__item">{item}</li>
-              ))}
-            </ul>
-          </div>
+          <ul class="skills__items">
+            {group.items.map((item) => (
+              <li class="skills__item">{item}</li>
+            ))}
+          </ul>
         </details>
       ))}
     </div>
@@ -52,8 +52,8 @@ const introductions = [
 </section>
 
 <style>
-  /* Di permukaan gelap teks nomor tetap putih (16.87:1); hanya hairline
-     yang memakai biru (3.18:1, lolos 3:1 untuk non-teks). */
+  /* R-31: hairline biru 1px menandai nomor grup, bukan badge; warna tetap
+     oceanic. R-25: teks nomor putih (16.87:1) di atas permukaan gelap. */
   .eyebrow__num {
     position: relative;
     color: var(--white);
@@ -68,44 +68,52 @@ const introductions = [
     background: var(--accent);
   }
 
-  .skills__grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    border-top: 1px solid var(--strong);
-  }
-  .skills__group {
-    position: relative;
-    border-bottom: 1px solid var(--strong);
-  }
-  /* Summary menerima seluruh area klik: target sentuh minimal 44px. */
+  /* R-05/R-14: bukan grid empat kartu identik. Satu kolom baris memberi
+     ritme editorial dan memberi ruang bagi item untuk dibaca. */
+  .skills__list-wrap { border-top: 1px solid var(--strong); }
+  .skills__group { border-bottom: 1px solid var(--strong); }
+
+  /* R-39: seluruh baris adalah target klik >=44px; summary native tetap
+     menerima Tab/Enter/Space dan focus ring asli. */
   .skills__summary {
     display: grid;
-    grid-template-columns: 1fr 24px;
-    align-items: end;
-    gap: 8px 16px;
+    grid-template-columns: clamp(72px, 10vw, 128px) minmax(0, 1fr) 20px;
+    align-items: start;
+    gap: 12px 24px;
     min-height: 44px;
-    padding-block: 28px 20px;
+    padding-block: 32px 24px;
     cursor: pointer;
     list-style: none;
   }
   .skills__summary::-webkit-details-marker { display: none; }
   .skills__summary:focus-visible { outline-color: var(--white); outline-offset: -4px; }
-  /* Angka kategori besar; kontras sekunder via var(--muted). */
+
   .skills__num {
-    grid-column: 1;
     font-size: clamp(3.5rem, 7vw, 5.5rem);
-    line-height: 0.9;
+    line-height: 0.85;
+    color: var(--white);
   }
-  .skills__title { grid-column: 1; margin-top: 8px; }
-  /* Penanda buka/tutup digambar dari garis 1px, bukan ikon atau glyph. */
+  .skills__heading { min-width: 0; }
+  .skills__title {
+    font-size: clamp(1.5rem, 2.6vw, 2.25rem);
+    line-height: 1.1;
+    color: var(--white);
+  }
+  .skills__desc {
+    display: block;
+    margin-top: 10px;
+    max-width: 52ch;
+    font-size: 1.0625rem;
+    color: var(--muted);
+  }
+
+  /* Penanda buka/tutup dari garis 1px, bukan ikon library (R-04). */
   .skills__toggle {
     position: relative;
-    grid-column: 2;
-    grid-row: 1;
-    justify-self: end;
-    align-self: center;
     width: 16px;
     height: 16px;
+    justify-self: end;
+    margin-top: 8px;
   }
   .skills__toggle::before,
   .skills__toggle::after {
@@ -120,40 +128,38 @@ const introductions = [
   .skills__summary:hover .skills__toggle::before,
   .skills__summary:hover .skills__toggle::after { background: var(--white); }
 
-  .skills__panel { padding-bottom: 32px; }
-  .skills__desc { max-width: 34ch; }
-  .skills__list {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px 18px;
-    margin-top: 20px;
-    max-width: 48ch;
+  /* R-31: item memakai mono lebih besar (0.9375rem -> 1rem) karena ini
+     daftar nama teknologi, bukan paragraf. Baris tipis memberi pemisah
+     tanpa mengubahnya jadi pill card (R-09, R-11). */
+  .skills__items {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 0 32px;
+    margin: 0 0 36px clamp(72px, 10vw, 128px);
+    padding: 0;
+    list-style: none;
   }
   .skills__item {
+    font-family: var(--font-mono);
+    font-size: 1rem;
+    line-height: 1.5;
+    padding-block: 12px;
+    border-top: 1px solid var(--border);
     color: var(--white);
-    border-bottom: 1px solid var(--strong);
-    padding-block: 2px;
-    transition: transform var(--dur-ui) var(--ease-ui), border-color var(--dur-ui) var(--ease-ui);
   }
-  /* Sentuhan tetap punya feedback tanpa hover. */
-  .skills__item:active { transform: translateY(2px); border-color: var(--white); }
-  @media (hover: hover) and (pointer: fine) {
-    .skills__item:hover { transform: translateY(-2px); border-color: var(--white); }
-  }
-  /* Penutupan: konten tidak dibungkus animasi yang menyembunyikannya saat
-     reduced-motion; native details langsung membuka/tutup tanpa transisi. */
+  .skills__item:first-child { border-top-color: var(--strong); }
 
-  @media (min-width: 640px) {
-    .skills__grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      column-gap: 40px;
+  @media (max-width: 620px) {
+    .skills__summary {
+      grid-template-columns: 56px minmax(0, 1fr) 20px;
+      gap: 8px 14px;
+      padding-block: 24px 18px;
     }
-  }
-  @media (min-width: 1024px) {
-    .skills__grid {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      column-gap: 28px;
+    .skills__num { font-size: 3rem; }
+    .skills__items {
+      grid-template-columns: 1fr;
+      margin-left: 0;
+      margin-bottom: 24px;
     }
-    .skills__summary { padding-block: 36px 24px; }
   }
 </style>

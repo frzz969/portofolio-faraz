@@ -4,51 +4,48 @@ import ProjectPreview from './ProjectPreview';
 
 const [dextra, detector, experiments] = projects;
 
-const labelOf = (project: typeof dextra) =>
-  (project.liveLabel ?? 'Live demo').replace(/\s*↗\s*$/, '').trim();
-
-// Status ringkas untuk baris pratinjau: memakai teks status yang sudah ada,
-// dipotong sebelum kurungan penjelas supaya baris tetap satu baris.
-const shortLabelOf = (project: typeof dextra) => labelOf(project).split('(')[0].trim();
-
-// Sumber data memakai em dash; yang dirender memakai separator "·" (R-02).
-const clean = (text: string) => text.replace(/\s*[\u2014\u2013]\s*/g, ' · ');
-
-const shot = (name: string) => `${import.meta.env.BASE_URL}/screenshots/${name}`;
-
-// Enam langkah governance yang benar-benar ada di prototipe DEXTRA.
-const governanceFlow = [
+// Path relatif lengkap dari public/: dua screenshot ada di screenshots/,
+// sedangkan experiments.svg ada langsung di public/.
+const items = [
   {
-    name: 'Request',
-    detail:
-      'A request enters the platform: a task, a question, or an operational action from a defined user.',
+    id: dextra.id,
+    title: dextra.title,
+    meta: `${dextra.status} · 2026`,
+    image: 'screenshots/dextra.webp',
+    href: dextra.caseStudyHref ?? '#',
+    summary: dextra.summary,
+    tags: dextra.tags,
   },
   {
-    name: 'Analyze',
-    detail:
-      'Specialized AI workers read the context and supporting data. Four specialists cover Finance, HR, Inventory, and Operations. AI reads and analyzes, nothing is executed here.',
+    id: detector.id,
+    title: detector.title,
+    meta: `${detector.status} · 2026`,
+    image: 'screenshots/ai-detector.webp',
+    href: detector.caseStudyHref ?? '#',
+    summary: detector.summary,
+    tags: detector.tags,
   },
   {
-    name: 'Recommend',
-    detail:
-      'The workers produce a proposed plan. The recommendation ends at advice: no data is written and no outside system is touched.',
-  },
-  {
-    name: 'Approve',
-    detail:
-      'A human reviews the plan. The Policy Validator, a deterministic governance engine (not an AI agent), checks the plan against policy before approval.',
-  },
-  {
-    name: 'Execute',
-    detail:
-      'Only after an approved plan and an explicit human mandate may an action change data or the outside world.',
-  },
-  {
-    name: 'Audit',
-    detail:
-      'Every action leaves an audit record: what was requested, what was approved, what ran, and who mandated it.',
+    id: experiments.id,
+    title: experiments.title,
+    meta: 'ONGOING',
+    image: 'experiments.svg',
+    href: experiments.caseStudyHref ?? '#',
+    summary: experiments.summary,
+    tags: experiments.tags,
   },
 ];
+
+// Ringkasan singkat di bawah carousel: subtitle + satu kalimat dari data,
+// tanpa paragraf panjang dari katalog lama.
+const notes = [dextra, detector, experiments].map((project) => ({
+  id: project.id,
+  title: project.title,
+  subtitle: project.subtitle,
+  summary: project.summary,
+  tags: project.tags,
+  href: project.caseStudyHref ?? project.liveUrl ?? '#',
+}));
 ---
 
 <section class="section section--work" id="work">
@@ -59,296 +56,31 @@ const governanceFlow = [
         <span class="eyebrow">Selected Work</span>
         <h2 class="h2 work-head__h2">Built to be examined, not just shown</h2>
       </div>
-      <p class="mono section-head__note">Two things I built · one set of notes on what I am still learning</p>
+      <p class="mono section-head__note">Three things I built · prototypes, a live demo, and ongoing notes</p>
     </div>
 
-    <!-- React island: indeks katalog dengan hover preview screenshot asli. -->
-    <ProjectPreview
-      client:visible
-      base={import.meta.env.BASE_URL}
-      items={[
-        { id: 'dextra', title: dextra.title, meta: '2026 · Prototype', image: 'dextra.webp', href: dextra.caseStudyHref ?? '#' },
-        { id: 'detector', title: detector.title, meta: 'Live demo · Prototype', image: 'ai-detector.webp', href: detector.caseStudyHref ?? '#' },
-      ]}
-    />
+    <!-- React island: carousel pratinjau yang bisa digeser kiri/kanan. -->
+    <ProjectPreview client:visible base={import.meta.env.BASE_URL} items={items} />
 
-    <!-- DEXTRA: katalog vertikal. Strip metadata penuh → judul penuh →
-         screenshot asli penuh lebar → detail dua kolom seimbang. -->
-    <article class="work-feature reveal" style="--stagger:0">
-      <div class="work-strip">
-        <span class="work-strip__label">Featured project 01 · 2026 · Prototype</span>
-        <span class="work-strip__status">
-          <span class="status status--solid">{dextra.status} · Interactive prototype</span>
-        </span>
-      </div>
-
-      <div class="work-feature__head">
-        <span class="work-cat-num num" aria-hidden="true">01<span class="work-cat-num__rule"></span></span>
-        <div class="work-preview-host">
-          <h3 class="work-feature__title">{dextra.title}</h3>
-          <span class="work-preview" aria-hidden="true">
-            <span class="work-preview__rule"></span>
-            <span class="work-preview__text">VIEW LIVE DEMO ↗</span>
-            <span class="work-preview__dot"></span>
-            <span class="work-preview__status">{shortLabelOf(dextra)}</span>
-          </span>
-        </div>
-        <p class="work-feature__subtitle">{clean(dextra.subtitle)}</p>
-      </div>
-
-      <figure class="work-shot">
-        <button
-          class="work-shot__trigger"
-          type="button"
-          data-shot-open="dextra.webp"
-          aria-label="Open the original DEXTRA dashboard screenshot in a larger view"
-        >
-          <span class="work-shot__frame">
-            <img
-              src={shot('dextra.webp')}
-              width="1440"
-              height="900"
-              loading="lazy"
-              alt="Screenshot dashboard DEXTRA asli: Executive Operations Overview dengan metrik workforce, approval queue, dan human authorization."
-            />
-          </span>
-        </button>
-        <figcaption class="meta-label">Captured from the live dashboard · 28 Nov 2026</figcaption>
-      </figure>
-
-      <div class="work-feature__detail">
-        <div class="work-feature__gov-col">
-          <!-- Radio CSS-only. Klik, sentuh, dan arrow keys tetap bekerja;
-             panel memakai aria-live="polite". -->
-        <div class="work-flow">
-          <span class="meta-label">Governance path · select a step</span>
-          <div class="work-flow__interactive">
-            <fieldset class="work-flow__fieldset">
-              <legend class="sr-only">Governance steps, use arrow keys to select a step</legend>
-              {governanceFlow.map((step, index) => (
-                <span class="work-flow__step">
-                  <input
-                    class="work-flow__input sr-only"
-                    type="radio"
-                    name="gov-step"
-                    id={`gov-step-${index}`}
-                    checked={index === 0}
-                  />
-                  <label class="work-flow__label" for={`gov-step-${index}`}>
-                    <span class="work-flow__num num" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
-                    <span class="work-flow__name">{step.name}</span>
-                    <span class="work-flow__arrow arrow-glyph" aria-hidden="true">↗</span>
-                  </label>
-                </span>
-              ))}
-            </fieldset>
-
-            <div class="work-flow__panels" aria-live="polite">
-              {governanceFlow.map((step, index) => (
-                <p class="work-flow__panel" data-step={index}>
-                  <span class="meta-label">{String(index + 1).padStart(2, '0')} / {step.name}</span>
-                  <span class="work-flow__panel-text">{step.detail}</span>
-                </p>
-              ))}
-            </div>
-          </div>
-          <p class="mono work-flow__note">
-            AI acts up to recommendation. Writing to data or the outside world needs an approved plan,
-            a human mandate, and an audit record.
-          </p>
-        </div>
-        <ul class="work-tags">
-          <li class="sr-only">Technologies used</li>
-          {dextra.focus.map((tag) => <li class="work-tag">{tag}</li>)}
-        </ul>
-        <div class="work-actions">
-          <a class="text-link work-link" href={dextra.caseStudyHref}>
-            Explore case study <span class="text-link__arrow arrow-glyph" aria-hidden="true">↗</span>
-          </a>
-          <a
-            class="text-link work-link"
-            href={dextra.liveUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={`${dextra.title}: ${labelOf(dextra)} (opens in new tab)`}
-          >
-            Live demo <span class="text-link__arrow arrow-glyph" aria-hidden="true">↗</span>
+    <!-- Penjelasan ringkas: satu blok pendek per project, di bawah carousel. -->
+    <div class="work-notes">
+      {notes.map((note) => (
+        <div class="work-notes__item">
+          <h3 class="work-notes__title">{note.title}</h3>
+          <p class="work-notes__subtitle">{note.subtitle}</p>
+          <p class="work-notes__summary">{note.summary}</p>
+          <ul class="work-tags">
+            {note.tags.map((tag) => <li class="work-tag">{tag}</li>)}
+          </ul>
+          <a class="text-link work-link" href={note.href}>
+            {note.id === 'ai-technical-experiments' ? 'See related skills' : 'View case study'}
+            <span class="text-link__arrow arrow-glyph" aria-hidden="true">↗</span>
           </a>
         </div>
-        </div>
-
-        <div class="work-feature__evidence">
-          <p class="body work-feature__desc">{clean(dextra.description)}</p>
-          <dl class="work-facts work-facts--feature">
-            <div>
-              <dt>Problem</dt>
-              <dd>Operational work spread across tools without clear authority or a traceable record of execution.</dd>
-            </div>
-            <div>
-              <dt>Approach</dt>
-              <dd>Specialized AI workers, a deterministic policy check, and human approval before any write action.</dd>
-            </div>
-            <div>
-              <dt>Governance</dt>
-              <dd>
-                AI reads, analyzes and recommends. Any action that changes data or the outside
-                world requires an approved plan and a <strong>human mandate</strong>, then leaves an
-                <strong>audit record</strong>. Four specialists: Finance, HR, Inventory, Operations. The
-                <strong>Policy Validator</strong> is a deterministic governance engine, not an AI agent.
-                This is an interactive prototype, not a production enterprise system.
-              </dd>
-            </div>
-            <div>
-              <dt>Stack</dt>
-              <dd>Next.js, React, Python, FastAPI, MCP, deterministic policy validation, audit trails.</dd>
-            </div>
-          </dl>
-        </div>
-      </div>
-    </article>
-
-    <!-- AI Detector: blok kedua, screenshot penuh, penjelasan jujur. -->
-    <article class="work-detector reveal" style="--stagger:1">
-      <div class="work-detector__head">
-        <span class="work-cat-num num" aria-hidden="true">02<span class="work-cat-num__rule"></span></span>
-        <span class="eyebrow">Featured project 02 · Live demo</span>
-        <span class="status">{detector.status} · Not proof of AI use</span>
-        <h3 class="work-detector__title">{detector.title}</h3>
-        <p class="work-detector__subtitle">{clean(detector.subtitle)}</p>
-      </div>
-
-      <figure class="work-shot work-shot--wide">
-        <button
-          class="work-shot__trigger"
-          type="button"
-          data-shot-open="ai-detector.webp"
-          aria-label="Open the original AI Detector Mahasiswa screenshot in a larger view"
-        >
-          <span class="work-shot__frame">
-            <img
-              src={shot('ai-detector.webp')}
-              width="1440"
-              height="900"
-              loading="lazy"
-              alt="Screenshot antarmuka AI Detector Mahasiswa asli: editor contoh teks dengan indikator AI 68 persen dan bagian yang ditandai."
-            />
-          </span>
-        </button>
-        <figcaption class="meta-label">Captured from the live demo · 28 Nov 2026</figcaption>
-      </figure>
-
-      <div class="work-detector__body">
-        <p class="body work-detector__desc">{clean(detector.description)}</p>
-        <dl class="work-facts work-facts--detector">
-          <div>
-            <dt>What it does</dt>
-            <dd>
-              Reads pasted or uploaded txt, md, pdf and docx files, checks 10 language patterns,
-              and shows a score with highlighted text plus a PDF report, in Indonesian and English.
-              Text stays private in the browser.
-            </dd>
-          </div>
-          <div>
-            <dt>What it does not prove</dt>
-            <dd>
-              The score is an <strong>uncertain indicator</strong>, <strong>not proof</strong> of AI
-              use or an academic-integrity verdict. No detector is 100% accurate, and this is
-              <strong>not a replacement for Turnitin</strong>. It is a live prototype, not a
-              production service.
-            </dd>
-          </div>
-        </dl>
-        <ul class="work-tags">
-          <li class="sr-only">Technologies used</li>
-          {detector.focus.map((tag) => <li class="work-tag">{tag}</li>)}
-        </ul>
-        <div class="work-actions">
-          <a class="text-link work-link" href={detector.caseStudyHref}>
-            Explore case study <span class="text-link__arrow arrow-glyph" aria-hidden="true">↗</span>
-          </a>
-          <a
-            class="text-link work-link"
-            href={detector.liveUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={`${detector.title}: ${labelOf(detector)} (opens in new tab)`}
-          >
-            Live demo <span class="text-link__arrow arrow-glyph" aria-hidden="true">↗</span>
-          </a>
-        </div>
-      </div>
-    </article>
-
-    <!-- Experiments sengaja bukan kartu: catatan pembelajaran, tanpa screenshot. -->
-    <div class="work-notes reveal" style="--stagger:2">
-      <div class="work-notes__head">
-        <span class="eyebrow">Not a finished project · ongoing notes</span>
-        <span class="status status--pending">{experiments.status}</span>
-        <h3 class="h3 work-notes__title">{experiments.title}</h3>
-      </div>
-      <div class="work-notes__content">
-        <p class="body work-notes__desc">{clean(experiments.description)}</p>
-        <p class="mono work-notes__note">
-          Learning notes and continuous exploration · no public product screenshot · no release date.
-        </p>
-        <ul class="work-tags">
-          <li class="sr-only">Topics</li>
-          {experiments.focus.map((tag) => <li class="work-tag">{tag}</li>)}
-        </ul>
-      </div>
+      ))}
     </div>
   </div>
 </section>
-
-<!-- Lightbox: native dialog. Escape dan focus trap bawaan browser, tanpa library. -->
-<dialog class="shot-dialog" id="shotDialog" aria-label="Original project screenshot">
-  <div class="shot-dialog__inner">
-    <button class="shot-dialog__close" type="button" data-shot-close aria-label="Close screenshot preview">
-      <span aria-hidden="true"></span>
-    </button>
-    <img class="shot-dialog__img" alt="" width="1440" height="900" />
-    <p class="shot-dialog__caption meta-label"></p>
-  </div>
-</dialog>
-
-<script>
-  const dialog = document.getElementById('shotDialog') as HTMLDialogElement | null;
-  const dialogImg = dialog?.querySelector<HTMLImageElement>('.shot-dialog__img');
-  const dialogCaption = dialog?.querySelector<HTMLElement>('.shot-dialog__caption');
-  const shots = {
-    'dextra.webp': {
-      alt: 'Screenshot dashboard DEXTRA asli: Executive Operations Overview dengan metrik workforce, approval queue, dan human authorization.',
-      caption: 'Captured from the live dashboard · 28 Nov 2026',
-    },
-    'ai-detector.webp': {
-      alt: 'Screenshot antarmuka AI Detector Mahasiswa asli: editor contoh teks dengan indikator AI 68 persen dan bagian yang ditandai.',
-      caption: 'Captured from the live demo · 28 Nov 2026',
-    },
-  } as const;
-
-  let opener: HTMLButtonElement | null = null;
-  document.querySelectorAll<HTMLButtonElement>('[data-shot-open]').forEach((trigger) => {
-    trigger.addEventListener('click', () => {
-      if (!dialog || !dialogImg || !dialogCaption || !dialog.showModal) return;
-      const name = trigger.dataset.shotOpen;
-      const data = name ? shots[name as keyof typeof shots] : undefined;
-      if (!data || !name) return;
-      opener = trigger;
-      dialogImg.src = `${import.meta.env.BASE_URL}/screenshots/${name}`;
-      dialogImg.alt = data.alt;
-      dialogCaption.textContent = data.caption;
-      dialog.showModal();
-    });
-  });
-  dialog?.querySelector('[data-shot-close]')?.addEventListener('click', () => dialog.close());
-  dialog?.addEventListener('click', (event) => {
-    if (event.target === dialog) dialog.close();
-  });
-  dialog?.addEventListener('close', () => {
-    opener?.focus();
-    opener = null;
-  });
-</script>
 
 <style is:global>
   /* React island: stage carousel 3D. Easing dipinjam dari referensi,
@@ -361,6 +93,7 @@ const governanceFlow = [
   }
   .pp-stage__viewport[data-dragging="true"] { cursor: grabbing; }
   .pp-stage__viewport[data-dragging="true"] .pp-stage__card { transition: none !important; }
+  /* R-31: kartu dibatasi 610px supaya preview gambar mendominasi, bukan katalog. */
   .pp-stage__card {
     position: absolute; left: 50%; top: 0;
     width: min(610px, 86vw); height: 100%;
@@ -374,12 +107,25 @@ const governanceFlow = [
   .pp-stage__card img { display: block; width: 100%; height: 100%; object-fit: cover; }
   .pp-stage__caption {
     position: absolute; left: 0; right: 0; bottom: 0;
-    display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px;
+    display: flex; flex-direction: column; gap: 6px;
     padding: 12px 14px; background: linear-gradient(transparent, var(--ink));
     color: var(--white);
   }
+  .pp-stage__caption-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
   .pp-stage__title { font-family: var(--font-display); font-weight: 600; letter-spacing: -.02em; }
   .pp-stage__meta { font-family: var(--font-mono); font-size: .75rem; color: var(--secondary-surface); }
+  /* R-31: ringkasan dibatasi 2 baris supaya caption tidak menutupi gambar. */
+  .pp-stage__summary {
+    font-size: .8125rem; line-height: 1.45; color: var(--secondary-surface);
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  /* R-31: tag memakai var(--border) dan font mono, tanpa warna baru. */
+  .pp-stage__tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .pp-stage__tag {
+    padding: 3px 7px; border: 1px solid var(--border); border-radius: 4px;
+    font-family: var(--font-mono); font-size: .625rem; line-height: 1.4;
+    color: var(--secondary-surface);
+  }
   .pp-stage__controls { display: flex; align-items: center; justify-content: center; gap: 16px; margin-top: 16px; }
   .pp-stage__nav {
     display: inline-flex; align-items: center; justify-content: center;
@@ -438,383 +184,42 @@ const governanceFlow = [
   }
   .work-head__note { color: var(--secondary); }
 
-  /* DEXTRA: katalog vertikal. Permukaan silver → mist, bukan blok putih rata;
-     elevasi hanya 1px border, tanpa shadow dekoratif. */
-  .work-feature {
+  /* R-31: blok ringkas menggantikan katalog panjang supaya carousel tetap fokus. */
+  .work-notes {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: clamp(20px, 3vw, 32px);
-    padding: clamp(20px, 3vw, 40px);
-    background: var(--depth-card);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    min-width: 0;
-  }
-  .work-feature__head { min-width: 0; }
-  .work-feature__detail {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: clamp(24px, 4vw, 56px);
-    align-items: start;
-    min-width: 0;
-  }
-  .work-feature__gov-col {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-    min-width: 0;
-  }
-  .work-feature__evidence { min-width: 0; }
-
-  /* Marker editorial: nomor katalog besar dengan hairline biru 1px. */
-  .work-cat-num {
-    display: inline-flex;
-    flex-direction: column;
-    font-family: var(--font-display);
-    font-size: clamp(2.5rem, 4vw, 3.5rem);
-    line-height: 0.9;
-    letter-spacing: -0.06em;
-    color: var(--ink);
-    margin-bottom: 8px;
-  }
-  .work-cat-num__rule {
-    display: block;
-    width: 36px;
-    height: 1px;
-    margin-top: 10px;
-    background: var(--accent);
-  }
-
-  /* Strip charcoal → graphite halus, dot status jujur (bukan live indicator). */
-  .work-strip {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px 16px;
-    padding: 10px 14px;
-    background: var(--depth-strip);
-    color: var(--white);
-    border-radius: 6px;
-  }
-  .work-strip__label,
-  .work-strip__status {
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    letter-spacing: 0.08em;
-    line-height: 1.5;
-  }
-  .work-strip__status {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    color: var(--secondary-surface);
-  }
-  .work-strip__dot {
-    display: inline-block;
-    width: 5px;
-    height: 5px;
-    border-radius: 50%;
-    background: var(--accent);
-    flex: 0 0 auto;
-  }
-
-  .work-preview-host { min-width: 0; }
-  .work-feature__title {
-    font-family: var(--font-display);
-    font-weight: 700;
-    font-size: clamp(3.5rem, 6.2vw, 5.5rem);
-    line-height: 0.92;
-    letter-spacing: -0.05em;
-    overflow-wrap: normal;
-    word-break: keep-all;
-    color: var(--ink);
-    margin-bottom: 12px;
-  }
-
-  /* Hover preview konsep Farline tanpa 3D: satu baris meta yang muncul di
-     bawah judul. Hanya pointer presisi, ≤220ms, tanpa perubahan layout. */
-  .work-preview {
-    display: flex;
-    flex-wrap: nowrap;
-    align-items: center;
-    gap: 8px;
-    min-height: 20px;
-    max-width: 100%;
-    overflow: hidden;
-    font-family: var(--font-mono);
-    font-size: 0.6875rem;
-    letter-spacing: 0.06em;
-    white-space: nowrap;
-    color: var(--muted);
-    opacity: 0;
-    transform: translateY(4px);
-    transition: opacity 200ms var(--ease-out), transform 200ms var(--ease-out);
-  }
-  .work-preview__rule {
-    flex: 0 0 18px;
-    display: block;
-    width: 18px;
-    height: 1px;
-    background: var(--accent);
-  }
-  .work-preview__text { flex: 0 0 auto; color: var(--ink); }
-  .work-preview__status { overflow: hidden; text-overflow: ellipsis; }
-  .work-preview__dot {
-    width: 3px;
-    height: 3px;
-    background: var(--border);
-    border-radius: 50%;
-  }
-  @media (hover: hover) and (pointer: fine) {
-    @media (prefers-reduced-motion: no-preference) {
-      .work-preview-host:hover .work-preview { opacity: 1; transform: translateY(0); }
-    }
-  }
-  .work-feature__subtitle {
-    font-family: var(--font-display);
-    font-size: clamp(1.0625rem, 1.7vw, 1.375rem);
-    line-height: 1.3;
-    letter-spacing: -0.015em;
-    color: var(--muted);
-    max-width: 36ch;
-  }
-  .work-feature__desc { max-width: 66ch; color: var(--muted); }
-
-  .work-facts { margin: 0; }
-  .work-facts > div {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 4px 20px;
-    padding-block: 14px;
+    gap: clamp(16px, 2.5vw, 28px);
     border-top: 1px solid var(--border);
+    padding-top: clamp(24px, 3vw, 36px);
   }
-  .work-facts dt {
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--muted);
-  }
-  .work-facts dd {
-    font-size: 0.9375rem;
-    line-height: 1.65;
-    color: var(--ink);
-  }
-  .work-facts dd strong { font-weight: 700; }
-  .work-facts--intro { margin-top: 24px; }
-
-  /* Governance: permukaan mist → white, radio CSS-only, keyboard + sentuh. */
-  .work-flow {
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-    padding: clamp(16px, 2vw, 24px);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    background: var(--depth-panel);
-    min-width: 0;
-  }
-  .work-flow > .meta-label { color: var(--muted); }
-  .work-flow__interactive {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 18px;
-  }
-  .work-flow__fieldset {
-    border: 0;
-    margin: 0;
-    padding: 0;
-    min-width: 0;
-  }
-  .work-flow__step { display: block; }
-  .work-flow__label {
-    display: grid;
-    grid-template-columns: 40px minmax(0, 1fr) auto;
-    align-items: center;
-    gap: 10px;
-    min-height: 44px;
-    padding-block: 10px;
-    border-top: 1px solid var(--border);
-    cursor: pointer;
-    touch-action: manipulation;
-  }
-  .work-flow__step:first-child .work-flow__label { border-top: 0; }
-  .work-flow__num { color: var(--muted); font-size: 1.5rem; }
-  .work-flow__name {
+  .work-notes__item { min-width: 0; }
+  .work-notes__title {
     font-family: var(--font-display);
     font-weight: 600;
-    font-size: 1.0625rem;
+    font-size: 1.125rem;
     letter-spacing: -0.02em;
     color: var(--ink);
-    transition: transform var(--dur-ui) var(--ease-out);
   }
-  .work-flow__arrow { color: var(--muted); opacity: 0; }
-
-  /* State aktif: garis biru 1px, bukan pill berwarna. */
-  .work-flow__input:checked + .work-flow__label .work-flow__num,
-  .work-flow__input:checked + .work-flow__label .work-flow__name { color: var(--ink); }
-  .work-flow__input:checked + .work-flow__label {
-    border-bottom: 1px solid var(--accent);
-    padding-inline-start: 6px;
+  .work-notes__subtitle {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+    margin-top: 4px;
   }
-  .work-flow__input:checked + .work-flow__label .work-flow__arrow { opacity: 1; }
-  .work-flow__label:active { opacity: 0.74; }
-  /* Menimpa aturan global outline putih agar tetap terlihat di permukaan putih. */
-  .work-flow .work-flow__input:focus-visible + .work-flow__label {
-    outline: 2px solid var(--accent);
-    outline-offset: 2px;
-  }
-  @media (hover: hover) and (pointer: fine) {
-    .work-flow__label:hover .work-flow__name { transform: translateX(3px); }
-    .work-flow__label:hover .work-flow__arrow { opacity: 1; }
-  }
-
-  .work-flow__panels { min-width: 0; }
-  .work-flow__panel {
-    display: none;
-    flex-direction: column;
-    gap: 6px;
-    padding: 14px 16px;
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    background: var(--canvas);
+  .work-notes__summary {
+    max-width: 62ch;
     font-size: 0.9375rem;
     line-height: 1.6;
     color: var(--secondary);
-  }
-  .work-flow__panel-text { color: var(--ink); }
-
-  /* Urutan DOM: fieldset lalu panels, jadi ~ bekerja. */
-  .work-flow__fieldset:has(#gov-step-0:checked) ~ .work-flow__panels [data-step="0"],
-  .work-flow__fieldset:has(#gov-step-1:checked) ~ .work-flow__panels [data-step="1"],
-  .work-flow__fieldset:has(#gov-step-2:checked) ~ .work-flow__panels [data-step="2"],
-  .work-flow__fieldset:has(#gov-step-3:checked) ~ .work-flow__panels [data-step="3"],
-  .work-flow__fieldset:has(#gov-step-4:checked) ~ .work-flow__panels [data-step="4"],
-  .work-flow__fieldset:has(#gov-step-5:checked) ~ .work-flow__panels [data-step="5"] {
-    display: flex;
-  }
-  @supports not selector(:has(*)) {
-    .work-flow__panel[data-step="0"] { display: flex; }
-  }
-  .work-flow__note { color: var(--muted); max-width: 62ch; }
-
-  /* Screenshot asli: 16/9 penuh, caption sumber di bawah frame, tanpa overlay. */
-  .work-shot { margin: 0; min-width: 0; }
-  .work-shot__trigger {
-    display: block;
-    width: 100%;
-    padding: 0;
-    margin: 0;
-    background: none;
-    border: 0;
-    border-radius: 8px;
-    cursor: zoom-in;
-    touch-action: manipulation;
-    text-align: left;
-  }
-  .work-shot__trigger:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-  .work-shot__frame {
-    display: block;
-    aspect-ratio: 16 / 9;
-    /* Gradasi bentuk warna: silver -> mist, bukan blok abu-abu polos. */
-    background: linear-gradient(135deg, var(--depth-silver, #DDE1E7) 0%, var(--secondary-surface) 55%, var(--canvas) 100%);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    overflow: hidden;
-  }
-  .work-shot__frame img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-  }
-  /* Image reveal: clip-path dari bawah + 1.02 → 1.0. Hanya saat JS aktif
-     (html.has-motion) dan motion diizinkan; tidak menyentuh motion.css. */
-  @media (prefers-reduced-motion: no-preference) {
-    html.has-motion .work-shot__frame img {
-      clip-path: inset(0 0 100% 0);
-      transform: scale(1.02);
-      transition: clip-path 560ms var(--ease-out), transform 560ms var(--ease-out);
-      transition-delay: calc(var(--stagger, 0) * 80ms);
-    }
-    html.has-motion .reveal.is-visible .work-shot__frame img,
-    html.has-motion .section-enter.is-visible .work-shot__frame img {
-      clip-path: inset(0 0 0 0);
-      transform: scale(1);
-    }
-  }
-  .work-shot figcaption {
-    padding-top: 10px;
-    color: var(--muted);
-  }
-
-  /* Lightbox ringan: latar graphite via --ink, tanpa blur/glow/shadow. */
-  .shot-dialog {
-    width: min(940px, calc(100vw - 32px));
-    max-height: calc(100svh - 32px);
-    padding: 0;
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    background: var(--ink);
-    color: var(--white);
-    overscroll-behavior: contain;
-  }
-  .shot-dialog::backdrop { background: rgba(25, 29, 38, 0.88); }
-  .shot-dialog__inner { position: relative; padding: 12px; }
-  .shot-dialog__img {
-    display: block;
-    width: 100%;
-    height: auto;
-    max-height: calc(100svh - 120px);
-    object-fit: contain;
-    border-radius: 8px;
-    background: var(--secondary-surface);
-  }
-  .shot-dialog__caption { padding-top: 10px; color: var(--secondary-surface); }
-  .shot-dialog__close {
-    position: absolute;
-    top: 20px;
-    right: 20px;
-    z-index: 1;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 44px;
-    height: 44px;
-    padding: 0;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    background: var(--ink);
-    color: var(--white);
-    cursor: pointer;
-  }
-  .shot-dialog__close:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-  .shot-dialog__close span,
-  .shot-dialog__close span::before {
-    display: block;
-    width: 16px;
-    height: 1px;
-    background: var(--white);
-  }
-  .shot-dialog__close span { transform: rotate(45deg); }
-  .shot-dialog__close span::before { content: ""; transform: rotate(-90deg); }
-  @media (prefers-reduced-motion: no-preference) {
-    .shot-dialog[open] { animation: shot-in 200ms var(--ease-out) both; }
-  }
-  @keyframes shot-in {
-    from { opacity: 0; transform: scale(0.98); }
-    to { opacity: 1; transform: scale(1); }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .shot-dialog[open] { animation: none !important; }
+    margin-top: 10px;
   }
 
   .work-tags {
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
-    margin-top: 20px;
+    margin-top: 14px;
   }
   .work-tag {
     padding: 5px 10px;
@@ -825,14 +230,11 @@ const governanceFlow = [
     line-height: 1.5;
     color: var(--muted);
   }
-  .work-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px 28px;
-    margin-top: 24px;
+  .work-link {
+    display: inline-block;
+    margin-top: 14px;
+    border-bottom-color: var(--border);
   }
-  /* Link: underline biru 1px muncul di hover/fokus, panah bergeser 4px. */
-  .work-link { border-bottom-color: var(--border); }
   .section--work .work-link .text-link__arrow {
     transition: transform var(--dur-ui) var(--ease-out);
   }
@@ -841,121 +243,11 @@ const governanceFlow = [
   }
   .section--work .work-link:focus-visible .text-link__arrow { transform: translate(4px, -4px); }
 
-  /* AI Detector: blok kedua, permukaan putih, screenshot penuh. */
-  .work-detector {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: clamp(20px, 3vw, 32px);
-    padding: clamp(20px, 3vw, 40px);
-    margin-top: 24px;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    min-width: 0;
-  }
-  .work-detector__head { min-width: 0; }
-  .work-detector__title {
-    font-family: var(--font-display);
-    font-weight: 700;
-    font-size: clamp(2rem, 4vw, 3rem);
-    line-height: 1.02;
-    letter-spacing: -0.045em;
-    color: var(--ink);
-    margin-top: 8px;
-    overflow-wrap: normal;
-    word-break: keep-all;
-  }
-  .work-detector__subtitle {
-    font-size: 1.0625rem;
-    color: var(--secondary);
-    margin-top: 6px;
-  }
-  .work-detector__desc { max-width: 66ch; color: var(--secondary); }
-  .work-facts--detector { margin-top: 24px; }
-
-  /* Experiments: teks editorial, bukan kartu identik, tanpa screenshot. */
-  .work-notes {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 16px;
-    margin-top: clamp(32px, 4vw, 56px);
-    padding-block: clamp(24px, 3vw, 36px);
-    border-top: 1px solid var(--border);
-    border-bottom: 1px solid var(--border);
-  }
-  .work-notes__title { color: var(--ink); margin-top: 8px; }
-  .work-notes__content { min-width: 0; }
-  .work-notes__desc { max-width: 62ch; color: var(--secondary); }
-  .work-notes__note { margin-top: 14px; color: var(--secondary); }
-
-  @media (min-width: 768px) {
-    .work-feature__evidence .work-facts > div,
-    .work-facts--detector > div { grid-template-columns: 150px minmax(0, 1fr); }
-  }
-
   @media (min-width: 900px) {
-    /* Katalog DEXTRA: detail dua kolom seimbang, tidak ada blank column. */
-    .work-feature__detail { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-    .work-flow__interactive { grid-template-columns: minmax(0, 1fr); }
-    /* Katalog vertikal: head -> bukti penuh lebar -> narasi dua kolom. */
-    .work-detector {
-      grid-template-columns: minmax(0, 1fr);
-      grid-template-areas: 'head' 'shot' 'body';
-      gap: clamp(20px, 3vw, 32px);
-    }
-    .work-detector__head { grid-area: head; }
-    .work-detector__body {
-      grid-area: body;
-      display: grid;
-      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-      gap: clamp(24px, 4vw, 56px);
-      align-items: start;
-    }
-    .work-detector__body > .work-detector__desc { grid-column: 1 / -1; }
-    .work-shot--wide { grid-area: shot; }
-    .work-notes {
-      grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr);
-      gap: clamp(24px, 4vw, 56px);
-    }
+    .work-notes { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   }
 
-  @media (min-width: 1200px) {
-    .work-flow__interactive { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-  }
-
-  /* Hover lift sangat halus, hanya pointer presisi & motion diizinkan. */
-  @media (hover: hover) and (pointer: fine) {
-    @media (prefers-reduced-motion: no-preference) {
-      html.has-motion .work-feature:hover {
-        transform: translateY(-2px) scale(1.002);
-      }
-      .work-feature {
-        transition: transform 200ms var(--ease-out);
-      }
-    }
-  }
-
-  /* Mobile: satu kolom, gambar proporsional, tidak terpotong sembarangan. */
   @media (max-width: 620px) {
-    .work-feature,
-    .work-detector { padding: 18px; }
-    .work-feature__title { font-size: clamp(3rem, 12vw, 4.5rem); }
-    .work-strip { align-items: flex-start; flex-direction: column; }
-    .work-shot__frame { aspect-ratio: 4 / 3; }
-    .work-shot__frame img { object-fit: contain; }
     .work-tags { gap: 6px; }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .work-feature,
-    .work-flow__name,
-    .work-link .text-link__arrow,
-    .work-preview,
-    .work-shot__frame img {
-      transform: none !important;
-      clip-path: none !important;
-      transition: none !important;
-    }
-    .work-preview { display: none; }
   }
 </style>

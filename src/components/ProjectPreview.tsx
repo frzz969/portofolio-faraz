@@ -7,19 +7,24 @@ type Item = {
   meta: string;
   image: string;
   href: string;
+  summary?: string;
+  tags?: string[];
 };
 
 /**
  * Stage carousel yang bisa digeser kiri/kanan (drag mouse + swipe sentuh),
- * dengan dot dan keyboard sebagai jalur alternatif. Pola visual diadaptasi
- * dari referensi: kartu aktif scale 1, tetangga 0.68/0.5, easing
- * cubic-bezier(0.22,1,0.36,1) 600ms. Tetap tunduk pada reduced-motion Faras.
+ * dengan dot dan keyboard sebagai jalur alternatif. Kartu aktif scale 1,
+ * tetangga 0.68/0.5. R-30: hanya pola interaksi (geser + preview + ringkasan)
+ * yang dipakai; warna, font, dan token tetap oceanic Faras, bukan Vercel/Dannys.
  */
 export default function ProjectPreview({ items, base }: { items: Item[]; base: string }) {
   const [index, setIndex] = useState(0);
   const [drag, setDrag] = useState<{ x: number; dx: number } | null>(null);
   const pointer = useRef<{ x: number; id: number } | null>(null);
   const dragged = useRef(false);
+  // R-39: pointer capture hanya saat drag terdeteksi, supaya klik pada <a>
+  // tidak dialihkan ke viewport dan navigasi native tetap bekerja.
+  const viewport = useRef<HTMLElement | null>(null);
   const reduce = useReducedMotion();
   const count = items.length;
 
@@ -41,19 +46,25 @@ export default function ProjectPreview({ items, base }: { items: Item[]; base: s
     if (count < 2) return;
     pointer.current = { x: event.clientX, id: event.pointerId };
     dragged.current = false;
-    (event.currentTarget as HTMLElement).setPointerCapture?.(event.pointerId);
+    viewport.current = event.currentTarget as HTMLElement;
     setDrag({ x: event.clientX, dx: 0 });
   };
   const onMove = (event: React.PointerEvent) => {
     if (!pointer.current || pointer.current.id !== event.pointerId) return;
     const dx = event.clientX - pointer.current.x;
-    if (Math.abs(dx) > 8) dragged.current = true;
+    if (Math.abs(dx) > 8) {
+      if (!dragged.current) {
+        dragged.current = true;
+        viewport.current?.setPointerCapture?.(event.pointerId);
+      }
+    }
     setDrag({ x: pointer.current.x, dx });
   };
   const onUp = (event: React.PointerEvent) => {
     if (!pointer.current || pointer.current.id !== event.pointerId) return;
     const dx = event.clientX - pointer.current.x;
     pointer.current = null;
+    viewport.current = null;
     setDrag(null);
     if (Math.abs(dx) < 40) return;
     go(dx < 0 ? index + 1 : index - 1);
@@ -82,22 +93,22 @@ export default function ProjectPreview({ items, base }: { items: Item[]; base: s
           const distance = Math.abs(offset);
           const hidden = distance > 1;
           const shift = drag && distance <= 1 ? dragPercent : 0;
+          // R-39: nav asli, bukan div role=link + window.location.assign.
+          // Drag menekan navigasi native, klik biasa tetap membuka href.
           return (
-            <div
+            <a
               key={item.id}
               className="pp-stage__card"
-              role="link"
+              href={item.href}
               draggable={false}
               aria-hidden={hidden}
               tabIndex={hidden ? -1 : 0}
-              aria-label={`${item.title} — ${item.meta}`}
+              aria-label={`${item.title}, ${item.meta}`}
               onClick={(event) => {
-                event.preventDefault();
-                if (dragged.current) { dragged.current = false; return; }
-                window.location.assign(item.href);
-              }}
-              onKeyDown={(event) => {
-                if (event.key === 'Enter') window.location.assign(item.href);
+                if (dragged.current) {
+                  event.preventDefault();
+                  dragged.current = false;
+                }
               }}
               style={
                 {
@@ -110,7 +121,7 @@ export default function ProjectPreview({ items, base }: { items: Item[]; base: s
               }
             >
               <img
-                src={`${base}/screenshots/${item.image}`}
+                src={`${base}/${item.image}`}
                 alt=""
                 width="1440"
                 height="900"
@@ -118,10 +129,24 @@ export default function ProjectPreview({ items, base }: { items: Item[]; base: s
                 draggable={false}
               />
               <span className="pp-stage__caption">
-                <span className="pp-stage__title">{item.title}</span>
-                <span className="pp-stage__meta">{item.meta}</span>
+                <span className="pp-stage__caption-line">
+                  <span className="pp-stage__title">{item.title}</span>
+                  <span className="pp-stage__meta">{item.meta}</span>
+                </span>
+                {/* R-31: ringkasan hanya di kartu aktif supaya carousel tetap jadi fokus. */}
+                {distance === 0 && item.summary ? (
+                  <span className="pp-stage__summary">{item.summary}</span>
+                ) : null}
+                {/* R-31: tag stack dipakai sebagai pengganti daftar teknologi panjang. */}
+                {distance === 0 && item.tags && item.tags.length > 0 ? (
+                  <span className="pp-stage__tags">
+                    {item.tags.map((tag) => (
+                      <span className="pp-stage__tag" key={tag}>{tag}</span>
+                    ))}
+                  </span>
+                ) : null}
               </span>
-            </div>
+            </a>
           );
         })}
       </div>

@@ -3,7 +3,9 @@ export interface Project {
   title: string;
   subtitle: string;
   description: string;
+  summary: string;
   focus: string[];
+  tags: string[];
   status: string;
   visualPlaceholder: string;
   liveUrl?: string;
@@ -18,6 +20,8 @@ export const projects: Project[] = [
     subtitle: 'Governed Enterprise AI Workforce & Operations Platform',
     description:
       'An interactive prototype for exploring AI-assisted operations: specialized AI workers, human-defined authority, and accountable execution. It experiments with multi-agent orchestration, MCP integration, approval-based execution, deterministic policy validation, and audit trails — not a production enterprise system.',
+    summary:
+      'A prototype for governed AI-assisted operations with human approval, deterministic policy validation, and audit trails.',
     focus: [
       'AI Agents',
       'Next.js',
@@ -27,6 +31,7 @@ export const projects: Project[] = [
       'MCP',
       'System Integration',
     ],
+    tags: ['AI Agents', 'Next.js', 'Python', 'FastAPI', 'MCP'],
     status: 'BUILT',
     liveUrl: 'https://dextra-office-agent.vercel.app',
     liveLabel: 'Live demo (prototype / demo interaktif) ↗',
@@ -40,6 +45,8 @@ export const projects: Project[] = [
     subtitle: 'Indonesian Academic Writing Analyzer',
     description:
       'A live demo for exploring Indonesian academic writing with NLP. It reads pasted or uploaded txt, md, pdf, and docx files, surfaces 10 language patterns, and can run an optional local model around 130MB. It shows a score with highlighted text and a PDF report, in Indonesian and English. The score is an uncertain indicator — not proof of AI use or academic misconduct. The FAQ also states that no detector is 100% accurate, that this is not a replacement for Turnitin, and that text stays private in the browser.',
+    summary:
+      'A browser-based demo that analyzes Indonesian academic writing and shows an uncertain score with highlighted text and a PDF report.',
     focus: [
       'NLP',
       'Indonesian Language Analysis',
@@ -47,6 +54,7 @@ export const projects: Project[] = [
       'Text Classification',
       'Writing Quality',
     ],
+    tags: ['NLP', 'Indonesian Language Analysis', 'AI Evaluation', 'Text Classification', 'Writing Quality'],
     status: 'LIVE DEMO',
     liveUrl: 'https://ai-detector-mahasiswa.vercel.app',
     liveLabel: 'Live demo ↗',
@@ -60,6 +68,8 @@ export const projects: Project[] = [
     subtitle: 'Independent Learning & Exploration',
     description:
       'A collection of technical experiments involving AI tools, agentic workflows, API integration, MCP, and AI-assisted software development. This section documents ongoing learning, prototypes, technical explorations, and practical experiments.',
+    summary:
+      'Ongoing notes and prototypes from independent exploration of AI tools, agentic workflows, APIs, and MCP.',
     focus: [
       'AI Tools',
       'Agentic Workflows',
@@ -67,7 +77,11 @@ export const projects: Project[] = [
       'MCP',
       'AI-Assisted Development',
     ],
+    tags: ['AI Tools', 'Agentic Workflows', 'API Integration', 'MCP', 'AI-Assisted Development'],
     status: 'ONGOING EXPLORATION',
+    // R-26/R-38: tidak ada halaman case study untuk catatan yang masih
+    // berjalan. Arahkan ke section skills yang berisi alat yang dipakai.
+    caseStudyHref: '#skills',
     visualPlaceholder:
       'Dokumentasi eksperimen AI, MCP, API, dan workflow.',
   },

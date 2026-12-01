@@ -1,11 +1,6 @@
 ---
 import { skillGroups } from '../data/skills';
 
-// SKILLS - permukaan gelap. Empat grup memakai <details>/<summary> native:
-// keyboard accessible, tanpa JS, dan default open supaya konten tidak pernah
-// tersembunyi. Item konkret dari src/data/skills.ts dipertahankan apa adanya.
-// R-31: daftar ini dibaca sebagai inventaris teknis, jadi mono dipakai untuk
-// item, bukan untuk estetika terminal. Tidak ada progress bar atau persentase.
 const introductions = [
   'Models, assisted execution, and evaluation workflows.',
   'Runtimes, frameworks, and deterministic APIs.',
@@ -21,39 +16,27 @@ const introductions = [
         <span class="eyebrow"><span class="eyebrow__num">07</span> / Capabilities</span>
         <h2 class="h2">Skills &amp; Technologies</h2>
       </div>
-      <p class="mono section-head__note">Organized by discipline. Open a group to scan it.</p>
+      <p class="mono section-head__note">Organized by discipline. All groups visible.</p>
     </div>
 
-    <div class="skills__list-wrap">
+    <div class="skills__grid">
       {skillGroups.map((group, index) => (
-        <details
-          class="skills__group section-enter"
-          style={`--stagger:${index}`}
-          aria-labelledby={`skill-${index}`}
-          open
-        >
-          <summary class="skills__summary">
-            <span class="num skills__num" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
-            <span class="skills__heading">
-              <h3 class="h3 skills__title" id={`skill-${index}`}>{group.name}</h3>
-              <span class="body skills__desc">{introductions[index]}</span>
-            </span>
-            <span class="skills__toggle" aria-hidden="true"></span>
-          </summary>
-          <ul class="skills__items">
+        <article class="skills__card section-enter" style={`--stagger:${index}`}>
+          <span class="num skills__num" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+          <h3 class="h3 skills__title" id={`skill-${index}`}>{group.name}</h3>
+          <p class="body skills__desc">{introductions[index]}</p>
+          <ul class="skills__items" aria-labelledby={`skill-${index}`}>
             {group.items.map((item) => (
               <li class="skills__item">{item}</li>
             ))}
           </ul>
-        </details>
+        </article>
       ))}
     </div>
   </div>
 </section>
 
 <style>
-  /* R-31: hairline biru 1px menandai nomor grup, bukan badge; warna tetap
-     oceanic. R-25: teks nomor putih (16.87:1) di atas permukaan gelap. */
   .eyebrow__num {
     position: relative;
     color: var(--accent);
@@ -68,74 +51,45 @@ const introductions = [
     background: var(--accent);
   }
 
-  /* R-05/R-14: bukan grid empat kartu identik. Satu kolom baris memberi
-     ritme editorial dan memberi ruang bagi item untuk dibaca. */
-  .skills__list-wrap { border-top: 1px solid var(--strong); }
-  .skills__group { border-bottom: 1px solid var(--strong); }
-
-  /* R-39: seluruh baris adalah target klik >=44px; summary native tetap
-     menerima Tab/Enter/Space dan focus ring asli. */
-  .skills__summary {
+  .skills__grid {
     display: grid;
-    grid-template-columns: clamp(72px, 10vw, 128px) minmax(0, 1fr) 20px;
-    align-items: start;
-    gap: 12px 24px;
-    min-height: 44px;
-    padding-block: 32px 24px;
-    cursor: pointer;
-    list-style: none;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    border-top: 1px solid var(--strong);
+    padding-top: 24px;
   }
-  .skills__summary::-webkit-details-marker { display: none; }
-  .skills__summary:focus-visible { outline-color: var(--accent); outline-offset: -4px; }
+
+  .skills__card {
+    border: 1px solid var(--strong);
+    padding: 28px 24px;
+    background: transparent;
+  }
 
   .skills__num {
-    font-size: clamp(3.5rem, 7vw, 5.5rem);
+    font-size: clamp(2.5rem, 5vw, 3.5rem);
     line-height: 0.85;
     color: var(--accent);
+    display: block;
+    margin-bottom: 8px;
   }
-  .skills__heading { min-width: 0; }
   .skills__title {
-    font-size: clamp(1.5rem, 2.6vw, 2.25rem);
+    font-size: clamp(1.25rem, 2vw, 1.75rem);
     line-height: 1.1;
     color: var(--ink);
   }
   .skills__desc {
     display: block;
-    margin-top: 10px;
+    margin-top: 8px;
     max-width: 52ch;
-    font-size: 1.0625rem;
+    font-size: 0.95rem;
     color: var(--muted);
   }
 
-  /* Penanda buka/tutup dari garis 1px, bukan ikon library (R-04). */
-  .skills__toggle {
-    position: relative;
-    width: 16px;
-    height: 16px;
-    justify-self: end;
-    margin-top: 8px;
-  }
-  .skills__toggle::before,
-  .skills__toggle::after {
-    content: "";
-    position: absolute;
-    background: var(--muted);
-    transition: transform var(--dur-ui) var(--ease-ui), opacity var(--dur-ui) var(--ease-ui);
-  }
-  .skills__toggle::before { left: 0; right: 0; top: 7px; height: 1px; }
-  .skills__toggle::after { top: 0; bottom: 0; left: 7px; width: 1px; }
-  .skills__group[open] .skills__toggle::after { transform: scaleY(0); opacity: 0; }
-  .skills__summary:hover .skills__toggle::before,
-  .skills__summary:hover .skills__toggle::after { background: var(--white); }
-
-  /* R-31: item memakai mono lebih besar (0.9375rem -> 1rem) karena ini
-     daftar nama teknologi, bukan paragraf. Baris tipis memberi pemisah
-     tanpa mengubahnya jadi pill card (R-09, R-11). */
   .skills__items {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 0 32px;
-    margin: 0 0 36px clamp(72px, 10vw, 128px);
+    grid-template-columns: 1fr;
+    gap: 0;
+    margin: 16px 0 0;
     padding: 0;
     list-style: none;
   }
@@ -143,23 +97,15 @@ const introductions = [
     font-family: var(--font-mono);
     font-size: 1rem;
     line-height: 1.5;
-    padding-block: 12px;
+    padding-block: 10px;
     border-top: 1px solid var(--border);
     color: var(--ink);
   }
   .skills__item:first-child { border-top-color: var(--strong); }
 
   @media (max-width: 620px) {
-    .skills__summary {
-      grid-template-columns: 56px minmax(0, 1fr) 20px;
-      gap: 8px 14px;
-      padding-block: 24px 18px;
-    }
-    .skills__num { font-size: 3rem; }
-    .skills__items {
+    .skills__grid {
       grid-template-columns: 1fr;
-      margin-left: 0;
-      margin-bottom: 24px;
     }
   }
 </style>

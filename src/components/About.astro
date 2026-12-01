@@ -66,6 +66,15 @@
           Looking for work where infrastructure, data, and language meet practical problems.
         </p>
       </div>
+
+      <div class="about__foundation section-enter section-enter--left" style="--stagger:2">
+        <span class="eyebrow"><span class="eyebrow__num">02</span> / Professional Foundation</span>
+        <h3 class="about__foundation-title">IT Support / Hardware / Networking → AI / Language / Automation</h3>
+        <p class="body about__foundation-text">
+          Hands-on hardware and networking fundamentals, carried into AI-assisted
+          development, Indonesian text evaluation, and workflow automation.
+        </p>
+      </div>
     </div>
   </div>
 </section>
@@ -172,6 +181,23 @@
   .about__text > p + p { margin-top: 20px; }
   .about__text { max-width: 62ch; }
 
+  .about__foundation {
+    margin-top: 48px;
+    padding: 24px;
+    border: 1px solid var(--strong);
+    background: var(--white);
+    max-width: 72ch;
+  }
+  .about__foundation-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.125rem, 2vw, 1.5rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    color: var(--black);
+    margin: 10px 0 12px;
+  }
+  .about__foundation-text { max-width: 60ch; }
   @media (min-width: 900px) {
     .about__grid {
       grid-template-columns: minmax(280px, 0.9fr) minmax(0, 1.1fr);

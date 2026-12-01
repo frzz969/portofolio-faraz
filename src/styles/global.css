@@ -521,17 +521,6 @@ html .h1.hero__headline { font-size: clamp(1.75rem, 5.6vw, 4.75rem); }
   border-top: 0;
   position: relative;
 }
-.charcoal::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 0;
-  height: clamp(72px, 9vw, 120px);
-  pointer-events: none;
-  background: linear-gradient(to bottom, var(--depth-mist) 0%, var(--ink) 100%);
-  opacity: 0.9;
-}
 .charcoal .eyebrow { color: var(--white); }
 
 .charcoal .h2,

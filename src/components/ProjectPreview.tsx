@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { useReducedMotion } from 'motion/react';
 
 type Item = {
@@ -30,17 +30,13 @@ export default function ProjectPreview({ items, base }: { items: Item[]; base: s
 
   const go = (next: number) => setIndex(((next % count) + count) % count);
 
-  useEffect(() => {
+  const onKeyDown = (event: React.KeyboardEvent) => {
     if (count < 2) return;
-    const onKey = (event: KeyboardEvent) => {
-      const stage = document.getElementById('project-stage');
-      if (!stage || !stage.contains(document.activeElement)) return;
-      if (event.key === 'ArrowRight') { event.preventDefault(); go(index + 1); }
-      if (event.key === 'ArrowLeft') { event.preventDefault(); go(index - 1); }
-    };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [index, count]);
+    if (event.key === 'ArrowRight') { event.preventDefault(); go(index + 1); }
+    else if (event.key === 'ArrowLeft') { event.preventDefault(); go(index - 1); }
+    else if (event.key === 'Home') { event.preventDefault(); go(0); }
+    else if (event.key === 'End') { event.preventDefault(); go(count - 1); }
+  };
 
   const onDown = (event: React.PointerEvent) => {
     if (count < 2) return;
@@ -82,6 +78,9 @@ export default function ProjectPreview({ items, base }: { items: Item[]; base: s
     <div className="pp-stage" id="project-stage" role="group" aria-roledescription="carousel" aria-label="Project previews">
       <div
         className="pp-stage__viewport"
+        tabIndex={0}
+        aria-label="Project previews"
+        onKeyDown={onKeyDown}
         data-dragging={drag ? 'true' : 'false'}
         onPointerDown={onDown}
         onPointerMove={onMove}
@@ -126,6 +125,7 @@ export default function ProjectPreview({ items, base }: { items: Item[]; base: s
                 width="1440"
                 height="900"
                 loading={distance === 0 ? 'eager' : 'lazy'}
+                decoding="async"
                 draggable={false}
               />
               <span className="pp-stage__caption">
@@ -152,7 +152,7 @@ export default function ProjectPreview({ items, base }: { items: Item[]; base: s
       </div>
 
       <div className="pp-stage__controls">
-        <button type="button" className="pp-stage__nav" onClick={() => go(index - 1)} aria-label="Project sebelumnya">←</button>
+        <button type="button" className="pp-stage__nav" onClick={() => go(index - 1)} aria-label="Previous project">←</button>
         <div className="pp-stage__dots" role="tablist" aria-label="Pilih project">
           {items.map((item, i) => (
             <button
@@ -160,14 +160,14 @@ export default function ProjectPreview({ items, base }: { items: Item[]; base: s
               type="button"
               role="tab"
               aria-selected={i === index}
-              aria-label={`Tampilkan ${item.title}`}
+              aria-label={`Show ${item.title}`}
               className="pp-stage__dot"
               data-active={i === index}
               onClick={() => go(i)}
             />
           ))}
         </div>
-        <button type="button" className="pp-stage__nav" onClick={() => go(index + 1)} aria-label="Project berikutnya">→</button>
+        <button type="button" className="pp-stage__nav" onClick={() => go(index + 1)} aria-label="Next project">→</button>
       </div>
       <p className="sr-only" aria-live="polite">{items[index]?.title}</p>
       {reduce ? null : <span className="pp-stage__hint mono" aria-hidden="true">Geser kiri/kanan atau tekan ← →</span>}

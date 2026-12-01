@@ -18,7 +18,7 @@ const introductions = [
   <div class="container">
     <div class="section-head section-enter">
       <div>
-        <span class="eyebrow"><span class="eyebrow__num">05</span> / Capabilities</span>
+        <span class="eyebrow"><span class="eyebrow__num">07</span> / Capabilities</span>
         <h2 class="h2">Skills &amp; Technologies</h2>
       </div>
       <p class="mono section-head__note">Organized by discipline. Open a group to scan it.</p>
@@ -56,7 +56,7 @@ const introductions = [
      oceanic. R-25: teks nomor putih (16.87:1) di atas permukaan gelap. */
   .eyebrow__num {
     position: relative;
-    color: var(--white);
+    color: var(--accent);
   }
   .eyebrow__num::after {
     content: "";
@@ -86,18 +86,18 @@ const introductions = [
     list-style: none;
   }
   .skills__summary::-webkit-details-marker { display: none; }
-  .skills__summary:focus-visible { outline-color: var(--white); outline-offset: -4px; }
+  .skills__summary:focus-visible { outline-color: var(--accent); outline-offset: -4px; }
 
   .skills__num {
     font-size: clamp(3.5rem, 7vw, 5.5rem);
     line-height: 0.85;
-    color: var(--white);
+    color: var(--accent);
   }
   .skills__heading { min-width: 0; }
   .skills__title {
     font-size: clamp(1.5rem, 2.6vw, 2.25rem);
     line-height: 1.1;
-    color: var(--white);
+    color: var(--ink);
   }
   .skills__desc {
     display: block;
@@ -145,7 +145,7 @@ const introductions = [
     line-height: 1.5;
     padding-block: 12px;
     border-top: 1px solid var(--border);
-    color: var(--white);
+    color: var(--ink);
   }
   .skills__item:first-child { border-top-color: var(--strong); }
 

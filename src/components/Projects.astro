@@ -52,7 +52,7 @@ const notes = [dextra, detector, experiments].map((project) => ({
   <div class="container" id="projects">
     <div class="section-head work-head">
       <div class="work-head__title">
-        <span class="work-index mono" aria-hidden="true">03</span>
+        <span class="work-index mono" aria-hidden="true">04</span>
         <span class="eyebrow">Selected Work</span>
         <h2 class="h2 work-head__h2">Built to be examined, not just shown</h2>
       </div>
@@ -87,10 +87,12 @@ const notes = [dextra, detector, experiments].map((project) => ({
      tapi warna/permission mengikuti token oceanic + reduced-motion Faras. */
   .pp-stage { margin-bottom: clamp(24px, 4vw, 40px); }
   .pp-stage__viewport {
+  overflow: hidden;
     position: relative; height: clamp(200px, 30vw, 380px);
     perspective: 1000px; transform-style: preserve-3d; outline: none;
     touch-action: pan-y; cursor: grab; user-select: none;
   }
+  .pp-stage__viewport:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
   .pp-stage__viewport[data-dragging="true"] { cursor: grabbing; }
   .pp-stage__viewport[data-dragging="true"] .pp-stage__card { transition: none !important; }
   /* R-31: kartu dibatasi 610px supaya preview gambar mendominasi, bukan katalog. */
@@ -133,12 +135,16 @@ const notes = [dextra, detector, experiments].map((project) => ({
     background: var(--canvas); color: var(--ink); cursor: pointer;
   }
   .pp-stage__nav:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-  .pp-stage__dots { display: inline-flex; align-items: center; gap: 6px; }
+  .pp-stage__dots { display: inline-flex; align-items: center; gap: 0; }
   .pp-stage__dot {
-    width: 6px; height: 6px; padding: 0; border: 0; border-radius: 999px;
-    background: var(--border); cursor: pointer;
+    box-sizing: border-box; width: 6px; min-width: 44px; height: 6px; min-height: 44px;
+    padding: 0; border: 0; border-radius: 999px;
+    display: inline-flex; align-items: center; justify-content: center;
+    background-clip: content-box; background-color: var(--border); cursor: pointer;
   }
-  .pp-stage__dot[data-active="true"] { width: 24px; background: var(--accent); }
+  .pp-stage__dot[data-active="true"] {
+    width: 24px; min-width: 44px; background-color: var(--accent);
+  }
   .pp-stage__dot:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   .pp-stage__hint { display: block; margin-top: 8px; text-align: center; font-size: .6875rem; color: var(--muted); }
   @media (prefers-reduced-motion: no-preference) {
@@ -150,7 +156,8 @@ const notes = [dextra, detector, experiments].map((project) => ({
   }
   @media (prefers-reduced-motion: reduce) {
     .pp-stage__card { transform: none !important; opacity: 1 !important; position: relative; left: auto; width: 100%; height: auto; margin-bottom: 12px; }
-    .pp-stage__viewport { height: auto; perspective: none; }
+    .pp-stage__viewport {
+  overflow: hidden; height: auto; perspective: none; }
     .pp-stage__controls, .pp-stage__hint { display: none; }
   }
 </style>

@@ -54,15 +54,14 @@ const introductions = [
   .skills__grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 24px;
-    border-top: 1px solid var(--strong);
-    padding-top: 24px;
+    gap: 20px;
   }
 
   .skills__card {
-    border: 1px solid var(--strong);
+    border: 1px solid var(--border);
     padding: 28px 24px;
-    background: transparent;
+    background: var(--secondary-surface);
+    border-radius: 8px;
   }
 
   .skills__num {
@@ -71,6 +70,7 @@ const introductions = [
     color: var(--accent);
     display: block;
     margin-bottom: 8px;
+    letter-spacing: -0.04em;
   }
   .skills__title {
     font-size: clamp(1.25rem, 2vw, 1.75rem);
@@ -98,10 +98,10 @@ const introductions = [
     font-size: 1rem;
     line-height: 1.5;
     padding-block: 10px;
-    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
     color: var(--ink);
   }
-  .skills__item:first-child { border-top-color: var(--strong); }
+  .skills__item:last-child { border-bottom: 0; }
 
   @media (max-width: 620px) {
     .skills__grid {

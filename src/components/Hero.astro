@@ -4,7 +4,6 @@
 // dari /sdcard/Download/konten-porto-faras.md, bukan dari referensi visual.
 // Warna tetap Oceanic (owner decision). Tidak ada badge di atas H1, tidak ada
 // arrow di semua tombol, tidak ada statistik rekaan (R-09, R-08, R-17).
-const fields = ['Based in Indonesia', 'Open to Remote', 'Global Collaboration'];
 const cvHref = `${import.meta.env.BASE_URL}/cv-faras.pdf`;
 const headline = ['EXPLORING AI.', 'BUILDING IDEAS.', 'CREATING IMPACT.'];
 const ribbon = ['Next.js', 'React', 'Python', 'FastAPI', 'TypeScript', 'REST APIs', 'Playwright', 'MCP'];
@@ -101,11 +100,6 @@ const ribbon = ['Next.js', 'React', 'Python', 'FastAPI', 'TypeScript', 'REST API
     </ul>
   </div>
 
-  <div class="container hero__fields hero-fade hero-fade--fields">
-    <ul class="hero__fields-list">
-      {fields.map((field) => <li class="hero__field mono">{field}</li>)}
-    </ul>
-  </div>
 </section>
 
 <style>
@@ -118,7 +112,7 @@ const ribbon = ['Next.js', 'React', 'Python', 'FastAPI', 'TypeScript', 'REST API
     color: var(--ink);
     min-height: auto;
     overflow-x: clip;
-    padding-block: clamp(24px, 3vh, 40px) clamp(40px, 6vh, 64px);
+    padding-block: clamp(24px, 3vh, 40px) clamp(24px, 4vh, 40px);
   }
   .hero__grid { display: grid; grid-template-columns: minmax(0, 1fr); position: relative; }
   .hero__copy { position: relative; min-width: 0; max-width: 1100px; }
@@ -190,8 +184,8 @@ const ribbon = ['Next.js', 'React', 'Python', 'FastAPI', 'TypeScript', 'REST API
     flex-wrap: wrap;
     align-items: center;
     gap: 8px;
-    margin-top: 24px;
-    padding-top: 16px;
+    margin-top: 16px;
+    padding-top: 12px;
     border-top: 1px solid var(--border);
     font-family: var(--font-mono);
     font-size: 0.75rem;
@@ -247,8 +241,8 @@ const ribbon = ['Next.js', 'React', 'Python', 'FastAPI', 'TypeScript', 'REST API
     flex-wrap: wrap;
     align-items: center;
     gap: 8px 14px;
-    margin-top: clamp(32px, 5vh, 48px);
-    padding-block: 14px;
+    margin-top: clamp(20px, 3vh, 32px);
+    padding-block: 12px;
     border-top: 1px solid var(--border);
     border-bottom: 1px solid var(--border);
   }
@@ -261,24 +255,8 @@ const ribbon = ['Next.js', 'React', 'Python', 'FastAPI', 'TypeScript', 'REST API
     color: var(--border);
   }
 
-  .hero__fields { margin-top: clamp(24px, 4vh, 40px); }
-  .hero__fields-list { display: grid; grid-template-columns: 1fr; border-top: 1px solid var(--border); }
-  .hero__field {
-    display: flex;
-    align-items: center;
-    min-height: 44px;
-    padding-block: 10px;
-    border-bottom: 1px solid var(--border);
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--muted);
-  }
-
   @media (min-width: 600px) {
     .hero__meta { grid-template-columns: repeat(2, auto); justify-content: space-between; }
-    .hero__fields-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    .hero__field { padding-inline: 16px; border-left: 1px solid var(--border); }
-    .hero__field:first-child { padding-left: 0; border-left: 0; }
   }
 
   @media (min-width: 900px) {

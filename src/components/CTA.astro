@@ -78,18 +78,7 @@ const arrangements = ['Remote', 'Work from anywhere', 'Hybrid', 'On-site in Indo
   const label = document.getElementById('copyBtnText');
   // Fallback untuk konteks tanpa Clipboard API: tetap menyalin, bukan hanya
   // menampilkan alamat. Label tombol diperbarui agar hasilnya terdengar.
-  const fallbackCopy = () => {
-    const field = document.createElement('textarea');
-    field.value = email;
-    field.setAttribute('readonly', '');
-    field.style.position = 'fixed';
-    field.style.opacity = '0';
-    document.body.appendChild(field);
-    field.select();
-    const ok = document.execCommand('copy');
-    field.remove();
-    return ok;
-  };
+  const fallbackCopy = () => false;
   btn?.addEventListener('click', async () => {
     let copied = false;
     if (navigator.clipboard?.writeText) {

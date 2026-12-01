@@ -98,6 +98,7 @@ export default function ProjectPreview({ items, base }: { items: Item[]; base: s
             <a
               key={item.id}
               className="pp-stage__card"
+              data-id={item.id}
               href={item.href}
               draggable={false}
               aria-hidden={hidden}

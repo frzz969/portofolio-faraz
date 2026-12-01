@@ -65,7 +65,7 @@ const notes = [dextra, detector, experiments].map((project) => ({
     <!-- Penjelasan ringkas: satu blok pendek per project, di bawah carousel. -->
     <div class="work-notes">
       {notes.map((note) => (
-        <div class="work-notes__item">
+        <div class={`work-notes__item${note.id === dextra.id ? ' work-notes__item--featured' : ''}${note.id === experiments.id ? ' work-notes__item--exploration' : ''}`}>
           <h3 class="work-notes__title">{note.title}</h3>
           <p class="work-notes__subtitle">{note.subtitle}</p>
           <p class="work-notes__summary">{note.summary}</p>
@@ -200,6 +200,16 @@ const notes = [dextra, detector, experiments].map((project) => ({
     padding-top: clamp(24px, 3vw, 36px);
   }
   .work-notes__item { min-width: 0; }
+  /* DEXTRA featured: baris penuh editorial dengan judul lebih besar. */
+  .work-notes__item--featured { grid-column: 1 / -1; }
+  .work-notes__item--featured .work-notes__title { font-size: clamp(1.5rem, 2.4vw, 2rem); }
+  .work-notes__item--featured .work-notes__summary { max-width: 72ch; }
+  /* Eksperimen: gaya eksplorasi jelas beda dari proyek selesai. */
+  .work-notes__item--exploration {
+    border: 1px dashed var(--border);
+    background: var(--secondary-surface);
+    padding: 20px;
+  }
   .work-notes__title {
     font-family: var(--font-display);
     font-weight: 600;
@@ -252,6 +262,7 @@ const notes = [dextra, detector, experiments].map((project) => ({
 
   @media (min-width: 900px) {
     .work-notes { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .work-notes__item--featured { grid-column: span 2; }
   }
 
   @media (max-width: 620px) {

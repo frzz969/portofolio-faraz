@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { motion, useReducedMotion } from 'motion/react';
+import React, { useEffect, useRef, useState } from 'react';
+import { useReducedMotion } from 'motion/react';
 
 type Item = {
   id: string;
@@ -10,51 +10,142 @@ type Item = {
 };
 
 /**
- * Katalog interaktif ringan: hover/focus pada baris project menampilkan
- * preview gambar asli dengan spring halus. Touch & reduced-motion memakai
- * state statis (tanpa gerak), sesuai PRD §10.5.
+ * Stage carousel yang bisa digeser kiri/kanan (drag mouse + swipe sentuh),
+ * dengan dot dan keyboard sebagai jalur alternatif. Pola visual diadaptasi
+ * dari referensi: kartu aktif scale 1, tetangga 0.68/0.5, easing
+ * cubic-bezier(0.22,1,0.36,1) 600ms. Tetap tunduk pada reduced-motion Faras.
  */
 export default function ProjectPreview({ items, base }: { items: Item[]; base: string }) {
-  const [active, setActive] = useState<string | null>(null);
+  const [index, setIndex] = useState(0);
+  const [drag, setDrag] = useState<{ x: number; dx: number } | null>(null);
+  const pointer = useRef<{ x: number; id: number } | null>(null);
+  const dragged = useRef(false);
   const reduce = useReducedMotion();
+  const count = items.length;
+
+  const go = (next: number) => setIndex(((next % count) + count) % count);
+
+  useEffect(() => {
+    if (count < 2) return;
+    const onKey = (event: KeyboardEvent) => {
+      const stage = document.getElementById('project-stage');
+      if (!stage || !stage.contains(document.activeElement)) return;
+      if (event.key === 'ArrowRight') { event.preventDefault(); go(index + 1); }
+      if (event.key === 'ArrowLeft') { event.preventDefault(); go(index - 1); }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [index, count]);
+
+  const onDown = (event: React.PointerEvent) => {
+    if (count < 2) return;
+    pointer.current = { x: event.clientX, id: event.pointerId };
+    dragged.current = false;
+    (event.currentTarget as HTMLElement).setPointerCapture?.(event.pointerId);
+    setDrag({ x: event.clientX, dx: 0 });
+  };
+  const onMove = (event: React.PointerEvent) => {
+    if (!pointer.current || pointer.current.id !== event.pointerId) return;
+    const dx = event.clientX - pointer.current.x;
+    if (Math.abs(dx) > 8) dragged.current = true;
+    setDrag({ x: pointer.current.x, dx });
+  };
+  const onUp = (event: React.PointerEvent) => {
+    if (!pointer.current || pointer.current.id !== event.pointerId) return;
+    const dx = event.clientX - pointer.current.x;
+    pointer.current = null;
+    setDrag(null);
+    if (Math.abs(dx) < 40) return;
+    go(dx < 0 ? index + 1 : index - 1);
+  };
+  const offsetOf = (i: number) => {
+    const delta = i - index;
+    if (delta > count / 2) return delta - count;
+    if (delta < -count / 2) return delta + count;
+    return delta;
+  };
+
+  const dragPercent = drag ? Math.max(-12, Math.min(12, (drag.dx / 480) * 12)) : 0;
 
   return (
-    <div className="pp-index" role="list">
-      {items.map((item, i) => (
-        <a
-          key={item.id}
-          role="listitem"
-          className="pp-index__row"
-          href={item.href}
-          onMouseEnter={() => setActive(item.id)}
-          onMouseLeave={() => setActive(null)}
-          onFocus={() => setActive(item.id)}
-          onBlur={() => setActive(null)}
-        >
-          <span className="pp-index__num">{String(i + 1).padStart(2, '0')}</span>
-          <span className="pp-index__title">{item.title}</span>
-          <span className="pp-index__meta">{item.meta}</span>
-          <span className="pp-index__arrow" aria-hidden="true">↗</span>
-
-          {active === item.id && (
-            <motion.span
-              className="pp-index__preview"
-              aria-hidden="true"
-              initial={reduce ? false : { opacity: 0, y: 8, scale: 0.98 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              transition={reduce ? { duration: 0 } : { type: 'spring', stiffness: 320, damping: 30 }}
+    <div className="pp-stage" id="project-stage" role="group" aria-roledescription="carousel" aria-label="Project previews">
+      <div
+        className="pp-stage__viewport"
+        data-dragging={drag ? 'true' : 'false'}
+        onPointerDown={onDown}
+        onPointerMove={onMove}
+        onPointerUp={onUp}
+        onPointerCancel={onUp}
+      >
+        {items.map((item, i) => {
+          const offset = offsetOf(i);
+          const distance = Math.abs(offset);
+          const hidden = distance > 1;
+          const shift = drag && distance <= 1 ? dragPercent : 0;
+          return (
+            <div
+              key={item.id}
+              className="pp-stage__card"
+              role="link"
+              draggable={false}
+              aria-hidden={hidden}
+              tabIndex={hidden ? -1 : 0}
+              aria-label={`${item.title} — ${item.meta}`}
+              onClick={(event) => {
+                event.preventDefault();
+                if (dragged.current) { dragged.current = false; return; }
+                window.location.assign(item.href);
+              }}
+              onKeyDown={(event) => {
+                if (event.key === 'Enter') window.location.assign(item.href);
+              }}
+              style={
+                {
+                  '--pp-x': `calc(${offset * 62}% + ${shift}%)`,
+                  '--pp-scale': distance === 0 ? 1 : distance === 1 ? 0.68 : 0.5,
+                  '--pp-opacity': distance === 0 ? 1 : distance === 1 ? 0.5 : 0,
+                  '--pp-z': String(count - distance),
+                  pointerEvents: hidden ? 'none' : 'auto',
+                } as React.CSSProperties
+              }
             >
               <img
                 src={`${base}/screenshots/${item.image}`}
                 alt=""
                 width="1440"
                 height="900"
-                loading="lazy"
+                loading={distance === 0 ? 'eager' : 'lazy'}
+                draggable={false}
               />
-            </motion.span>
-          )}
-        </a>
-      ))}
+              <span className="pp-stage__caption">
+                <span className="pp-stage__title">{item.title}</span>
+                <span className="pp-stage__meta">{item.meta}</span>
+              </span>
+            </div>
+          );
+        })}
+      </div>
+
+      <div className="pp-stage__controls">
+        <button type="button" className="pp-stage__nav" onClick={() => go(index - 1)} aria-label="Project sebelumnya">←</button>
+        <div className="pp-stage__dots" role="tablist" aria-label="Pilih project">
+          {items.map((item, i) => (
+            <button
+              key={item.id}
+              type="button"
+              role="tab"
+              aria-selected={i === index}
+              aria-label={`Tampilkan ${item.title}`}
+              className="pp-stage__dot"
+              data-active={i === index}
+              onClick={() => go(i)}
+            />
+          ))}
+        </div>
+        <button type="button" className="pp-stage__nav" onClick={() => go(index + 1)} aria-label="Project berikutnya">→</button>
+      </div>
+      <p className="sr-only" aria-live="polite">{items[index]?.title}</p>
+      {reduce ? null : <span className="pp-stage__hint mono" aria-hidden="true">Geser kiri/kanan atau tekan ← →</span>}
     </div>
   );
 }

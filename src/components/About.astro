@@ -14,6 +14,29 @@
     </div>
 
     <div class="about__grid">
+      <!-- ID card: foto + identitas ringkas. Pola kartu identitas diadaptasi
+           dari referensi; data tetap dari konten pemilik, bukan rekaan. -->
+      <div class="id-card section-enter section-enter--left" style="--stagger:0">
+        <div class="id-card__photo">
+          <img
+            src={`${import.meta.env.BASE_URL}/portrait-faras.svg`}
+            width="400"
+            height="500"
+            loading="lazy"
+            alt="Potret Faras Fadhil Firdaus"
+          />
+        </div>
+        <div class="id-card__body">
+          <span class="id-card__label mono">IDENTITY / 2026</span>
+          <p class="id-card__name">Faras Fadhil Firdaus</p>
+          <dl class="id-card__fields">
+            <div><dt>FOCUS</dt><dd>AI-assisted development</dd></div>
+            <div><dt>STACK</dt><dd>Next.js · Python · MCP</dd></div>
+            <div><dt>BASE</dt><dd>Indonesia · Remote</dd></div>
+          </dl>
+        </div>
+      </div>
+
       <div class="about__quote section-enter section-enter--left">
         <span class="num about__num" aria-hidden="true">02</span>
         <blockquote>
@@ -68,6 +91,57 @@
     grid-template-columns: 1fr;
     gap: 48px;
   }
+  /* ID card: foto + tiga field. Foto memakai aset lokal yang sudah ada;
+     cukup ganti public/portrait-faras.svg dengan foto asli bila tersedia. */
+  .id-card {
+    display: grid;
+    grid-template-columns: 96px minmax(0, 1fr);
+    gap: 18px;
+    align-items: center;
+    padding: 16px;
+    border: 1px solid var(--strong);
+    background: var(--white);
+  }
+  .id-card__photo {
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    background: var(--secondary-surface);
+    border: 1px solid var(--border);
+  }
+  .id-card__photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .id-card__label { display: block; font-size: .6875rem; letter-spacing: .12em; color: var(--accent); margin-bottom: 6px; }
+  .id-card__name {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: -.03em;
+    line-height: 1.1;
+    color: var(--black);
+  }
+  .id-card__fields { margin: 12px 0 0; }
+  .id-card__fields > div {
+    display: grid;
+    grid-template-columns: 52px minmax(0, 1fr);
+    gap: 10px;
+    padding-block: 6px;
+    border-top: 1px solid var(--border);
+  }
+  .id-card__fields dt { font-family: var(--font-mono); font-size: .625rem; letter-spacing: .1em; color: var(--muted); }
+  .id-card__fields dd { font-size: .8125rem; color: var(--ink); }
+  @media (prefers-reduced-motion: no-preference) {
+    html.has-motion .id-card {
+      opacity: 0;
+      transform: rotateY(-8deg) translateY(12px);
+      transform-origin: left center;
+      transition: opacity var(--dur-reveal) var(--ease-reveal),
+                  transform var(--dur-reveal) var(--ease-reveal);
+    }
+    html.has-motion .id-card.is-visible { opacity: 1; transform: rotateY(0) translateY(0); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .id-card { opacity: 1 !important; transform: none !important; }
+  }
+
   .about__quote {
     position: relative;
     padding: 28px 24px 20px;

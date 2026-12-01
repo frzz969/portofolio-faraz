@@ -301,6 +301,31 @@ a:active, button:active, summary:active { opacity: 0.74; }
   }
 }
 
+/* --- Meteor: aksen latar dari referensi Dannys, diterjemahkan ke oceanic ---
+   Particle jatuh diagonal memakai --accent, bukan oranye. Hanya dekorasi,
+   pointer-events:none, dan tidak berjalan saat reduced-motion. */
+.meteor-field {
+  position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none;
+}
+.meteor {
+  position: absolute; top: -10%; left: var(--x, 50%);
+  width: 2px; height: 2px; border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 8px 1px color-mix(in srgb, var(--accent) 55%, transparent);
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html.has-motion .meteor {
+    animation: meteor-fall var(--dur, 5s) linear var(--delay, 0s) infinite;
+  }
+}
+@keyframes meteor-fall {
+  0%   { opacity: 0; transform: translate3d(0, -10vh, 0) rotate(var(--angle, 215deg)) scale(0.6); }
+  12%  { opacity: 0.85; }
+  70%  { opacity: 0.35; }
+  100% { opacity: 0; transform: translate3d(-28vw, 115vh, 0) rotate(var(--angle, 215deg)) scale(1); }
+}
+
 /* --- Reduced motion: matikan seluruh motion non-essential -----------------
    Blok ini additive dan menutup SEMUA animasi/transisi yang didefinisikan
    di file ini maupun yang dipakai komponen/Layout (hero mask, marquee,
@@ -350,6 +375,7 @@ a:active, button:active, summary:active { opacity: 0.74; }
   .work-flow__arrow,
   .text-link__arrow { transform: none !important; }
   .marquee-track { animation: none !important; }
+  .meteor-field { display: none !important; }
   .timeline__progress { height: calc(100% - 12px) !important; transform: none !important; }
   .timeline__dot { background: var(--ink) !important; }
   ::view-transition-old(root),

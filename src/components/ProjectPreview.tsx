@@ -31,6 +31,7 @@ export default function ProjectPreview({ items, base }: { items: Item[]; base: s
   const go = (next: number) => setIndex(((next % count) + count) % count);
 
   const onKeyDown = (event: React.KeyboardEvent) => {
+    dragged.current = false;
     if (count < 2) return;
     if (event.key === 'ArrowRight') { event.preventDefault(); go(index + 1); }
     else if (event.key === 'ArrowLeft') { event.preventDefault(); go(index - 1); }
@@ -65,6 +66,13 @@ export default function ProjectPreview({ items, base }: { items: Item[]; base: s
     if (Math.abs(dx) < 40) return;
     go(dx < 0 ? index + 1 : index - 1);
   };
+  const onCancel = (event: React.PointerEvent) => {
+    if (!pointer.current || pointer.current.id !== event.pointerId) return;
+    pointer.current = null;
+    viewport.current = null;
+    setDrag(null);
+    dragged.current = false;
+  };
   const offsetOf = (i: number) => {
     const delta = i - index;
     if (delta > count / 2) return delta - count;
@@ -85,7 +93,7 @@ export default function ProjectPreview({ items, base }: { items: Item[]; base: s
         onPointerDown={onDown}
         onPointerMove={onMove}
         onPointerUp={onUp}
-        onPointerCancel={onUp}
+        onPointerCancel={onCancel}
       >
         {items.map((item, i) => {
           const offset = offsetOf(i);

@@ -106,4 +106,22 @@ const areas = [
     margin: 0;
     overflow-wrap: break-word;
   }
+
+  /* Desktop zig-zag: rows 2 & 4 shift one column right. */
+  @media (min-width: 1024px) {
+    .focus-card {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 24px;
+      align-items: baseline;
+    }
+    .focus-card__num { grid-column: 1; }
+    .focus-card__title {
+      grid-column: 3 / span 5;
+      margin-bottom: 0;
+    }
+    .focus-card__desc { grid-column: 8 / span 5; }
+    .focus-card:nth-child(2n) .focus-card__title { grid-column: 4 / span 5; }
+    .focus-card:nth-child(2n) .focus-card__desc { grid-column: 9 / span 4; }
+  }
 </style>

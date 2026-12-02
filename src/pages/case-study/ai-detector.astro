@@ -34,8 +34,8 @@ const home = `${import.meta.env.BASE_URL}/#work`;
       </header>
 
       <section class="case__section" aria-labelledby="case-problem">
-        <span class="case__number num" aria-hidden="true">01</span>
         <div class="case__content">
+          <span class="case__number mono" aria-hidden="true">01</span>
           <h2 id="case-problem" class="case__h2 h3">The Problem</h2>
           <p class="body">
             Students writing in Indonesian get little explanatory feedback on the shape of their
@@ -46,8 +46,8 @@ const home = `${import.meta.env.BASE_URL}/#work`;
       </section>
 
       <section class="case__section" aria-labelledby="case-approach">
-        <span class="case__number num" aria-hidden="true">02</span>
         <div class="case__content">
+          <span class="case__number mono" aria-hidden="true">02</span>
           <h2 id="case-approach" class="case__h2 h3">The Approach</h2>
           <p class="body">
             Look at language quality, repetition and coherence across ten writing patterns, then show
@@ -63,8 +63,8 @@ const home = `${import.meta.env.BASE_URL}/#work`;
       </section>
 
       <section class="case__section" aria-labelledby="case-architecture">
-        <span class="case__number num" aria-hidden="true">03</span>
         <div class="case__content">
+          <span class="case__number mono" aria-hidden="true">03</span>
           <h2 id="case-architecture" class="case__h2 h3">Architecture</h2>
           <p class="body">
             The demo keeps the analysis close to the text. A reader pastes text or uploads a file;
@@ -82,8 +82,8 @@ const home = `${import.meta.env.BASE_URL}/#work`;
       </section>
 
       <section class="case__section" aria-labelledby="case-implementation">
-        <span class="case__number num" aria-hidden="true">04</span>
         <div class="case__content">
+          <span class="case__number mono" aria-hidden="true">04</span>
           <h2 id="case-implementation" class="case__h2 h3">Implementation</h2>
           <p class="body">
             A live prototype built around NLP and text classification for Indonesian academic
@@ -102,8 +102,8 @@ const home = `${import.meta.env.BASE_URL}/#work`;
       </section>
 
       <section class="case__section" aria-labelledby="case-evidence">
-        <span class="case__number num" aria-hidden="true">05</span>
         <div class="case__content">
+          <span class="case__number mono" aria-hidden="true">05</span>
           <h2 id="case-evidence" class="case__h2 h3">Evidence</h2>
           <figure class="case__figure">
             <button class="case__shot-trigger" type="button" data-case-shot-open aria-label="Open the original AI Detector Mahasiswa screenshot in a larger view">
@@ -235,7 +235,7 @@ const home = `${import.meta.env.BASE_URL}/#work`;
       border-top: 1px solid var(--border);
     }
     .case__section:first-of-type { border-top: 0; }
-    .case__number { font-size: 2rem; color: var(--accent); }
+    .case__number { display: block; margin-bottom: 8px; font-size: 0.75rem; letter-spacing: 0.08em; color: var(--accent); }
     .case__content { min-width: 0; }
     .case__h2 { margin-bottom: 14px; }
     .case__content .body { max-width: 66ch; color: var(--secondary); }
@@ -379,12 +379,7 @@ const home = `${import.meta.env.BASE_URL}/#work`;
       border-top: 1px solid var(--border);
     }
 
-    @media (min-width: 768px) {
-      .case__section {
-        grid-template-columns: 80px minmax(0, 1fr);
-        gap: 24px;
-      }
-    }
+
     @media (max-width: 620px) {
       .case__title { font-size: clamp(2.5rem, 11vw, 3.75rem); }
       .case__frame { aspect-ratio: 4 / 3; }

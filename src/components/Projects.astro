@@ -63,9 +63,11 @@ const notes = [dextra, detector, experiments].map((project) => ({
     <ProjectPreview client:visible base={import.meta.env.BASE_URL} items={items} />
 
     <!-- Penjelasan ringkas: satu blok pendek per project, di bawah carousel. -->
+    <!-- Asimetri editorial: DEXTRA terbesar, detector sekunder, eksperimen pendukung;
+         urutan DOM tetap sama supaya pembaca layar ikut urutan project. -->
     <div class="work-notes">
-      {notes.map((note) => (
-        <div class={`work-notes__item${note.id === dextra.id ? ' work-notes__item--featured' : ''}${note.id === experiments.id ? ' work-notes__item--exploration' : ''}`}>
+      {notes.map((note, index) => (
+        <div class={`work-notes__item ${index === 0 ? 'work-notes__item--lead' : index === 1 ? 'work-notes__item--secondary' : 'work-notes__item--support'}${note.id === dextra.id ? ' work-notes__item--featured' : ''}${note.id === experiments.id ? ' work-notes__item--exploration' : ''}`}>
           <h3 class="work-notes__title">{note.title}</h3>
           <p class="work-notes__subtitle">{note.subtitle}</p>
           <p class="work-notes__summary">{note.summary}</p>
@@ -167,12 +169,21 @@ const notes = [dextra, detector, experiments].map((project) => ({
     background: var(--canvas);
     border-top-color: var(--border);
   }
+  /* Ritme editorial header: spasi lebih lega, h2 seimbang, note sejajar bawah.
+     Angka 04, eyebrow, dan seluruh teks tetap; tidak ada warna/font baru. */
   .work-head {
-    gap: 18px;
-    margin-bottom: clamp(32px, 4vw, 56px);
+    gap: clamp(14px, 1.6vw, 22px);
+    margin-bottom: clamp(40px, 5vw, 64px);
+    align-items: end;
   }
   .work-head__title { min-width: 0; }
-  .work-head__h2 { font-size: clamp(2rem, 3.4vw, 3rem); line-height: 1.05; }
+  .work-head__h2 {
+    font-size: clamp(2rem, 3.4vw, 3rem);
+    line-height: 1.08;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+    max-width: 24ch;
+  }
   .work-index {
     display: block;
     color: var(--accent);
@@ -189,13 +200,13 @@ const notes = [dextra, detector, experiments].map((project) => ({
     margin-top: 8px;
     background: var(--accent);
   }
-  .work-head__note { color: var(--secondary); }
+  .work-head__note { color: var(--secondary); text-wrap: pretty; max-width: 46ch; }
 
   /* R-31: blok ringkas menggantikan katalog panjang supaya carousel tetap fokus. */
   .work-notes {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: clamp(16px, 2.5vw, 28px);
+    gap: clamp(24px, 3vw, 40px);
     border-top: 1px solid var(--border);
     padding-top: clamp(24px, 3vw, 36px);
   }
@@ -214,8 +225,10 @@ const notes = [dextra, detector, experiments].map((project) => ({
     font-family: var(--font-display);
     font-weight: 600;
     font-size: 1.125rem;
+    line-height: 1.15;
     letter-spacing: -0.02em;
     color: var(--ink);
+    text-wrap: balance;
   }
   .work-notes__subtitle {
     font-family: var(--font-mono);
@@ -238,17 +251,23 @@ const notes = [dextra, detector, experiments].map((project) => ({
     gap: 8px;
     margin-top: 14px;
   }
+  /* Tag understated: hairline, mono kecil, muted; tanpa warna baru. */
   .work-tag {
-    padding: 5px 10px;
+    padding: 3px 7px;
     border: 1px solid var(--border);
     border-radius: 4px;
     font-family: var(--font-mono);
-    font-size: 0.75rem;
+    font-size: 0.6875rem;
     line-height: 1.5;
+    letter-spacing: 0.02em;
     color: var(--muted);
   }
+  /* Target 44px sambil mempertahankan border bawah halus. */
   .work-link {
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    min-height: 44px;
     margin-top: 14px;
     border-bottom-color: var(--border);
   }
@@ -256,13 +275,45 @@ const notes = [dextra, detector, experiments].map((project) => ({
     transition: transform var(--dur-ui) var(--ease-out);
   }
   @media (hover: hover) and (pointer: fine) {
+    .section--work .work-link:hover { border-bottom-color: var(--accent); }
     .section--work .work-link:hover .text-link__arrow { transform: translate(4px, -4px); }
   }
+  /* Feedback active + focus-visible; reduced-motion menonaktifkan gerak panah. */
+  .section--work .work-link:active { border-bottom-color: var(--accent); }
+  .section--work .work-link:focus-visible { border-bottom-color: var(--accent); }
   .section--work .work-link:focus-visible .text-link__arrow { transform: translate(4px, -4px); }
 
+  /* Asimetri editorial, bukan tiga kartu identik. Urutan DOM tetap:
+     DEXTRA (lead) paling besar, AI Detector sekunder, Eksperimen pendukung.
+     Tanpa warna baru; hierarki lewat kolom, ukuran tipo, dan spasi. */
+  .work-notes__item--lead .work-notes__title {
+    font-size: clamp(1.375rem, 2.2vw, 1.875rem);
+    line-height: 1.1;
+  }
+  .work-notes__item--lead .work-notes__summary { font-size: 1rem; }
+  .work-notes__item--secondary .work-notes__title { font-size: 1.125rem; }
+  .work-notes__item--support .work-notes__title { font-size: 1.0625rem; }
+  .work-notes__item--support .work-notes__summary { font-size: 0.875rem; color: var(--muted); }
+  .work-notes__item--support .work-tag { font-size: 0.6875rem; }
+
+  /* Tablet: DEXTRA lebar penuh di atas, sekunder + pendukung berbagi baris;
+     hierarki ukuran tetap, urutan tetap. */
+  @media (min-width: 640px) and (max-width: 899px) {
+    .work-notes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .work-notes__item--lead { grid-column: 1 / -1; }
+  }
+
+  /* Desktop: grid 12 kolom asimetris; DEXTRA membentang 2 baris (terbesar),
+     AI Detector sekunder, Eksperimen area pendukung lebih kecil. */
   @media (min-width: 900px) {
-    .work-notes { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    .work-notes__item--featured { grid-column: span 2; }
+    .work-notes {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: clamp(24px, 3vw, 44px);
+      align-items: start;
+    }
+    .work-notes__item--lead { grid-column: span 7; grid-row: span 2; }
+    .work-notes__item--secondary { grid-column: span 5; }
+    .work-notes__item--support { grid-column: span 5; }
   }
 
   @media (max-width: 620px) {

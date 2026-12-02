@@ -154,13 +154,14 @@ export default function ProjectPreview({ items, base }: { items: Item[]; base: s
 
       <div className="pp-stage__controls">
         <button type="button" className="pp-stage__nav" onClick={() => go(index - 1)} aria-label="Previous project">←</button>
-        <div className="pp-stage__dots" role="tablist" aria-label="Pilih project">
+        {/* Paginasi sederhana: tombol biasa + aria-pressed, bukan tablist tanpa
+            pola tab penuh. Keyboard panah/Home/End tetap di viewport, target 44px. */}
+        <div className="pp-stage__dots" role="group" aria-label="Pilih project">
           {items.map((item, i) => (
             <button
               key={item.id}
               type="button"
-              role="tab"
-              aria-selected={i === index}
+              aria-pressed={i === index}
               aria-label={`Show ${item.title}`}
               className="pp-stage__dot"
               data-active={i === index}

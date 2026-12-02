@@ -159,7 +159,7 @@ const ribbon = ['Next.js', 'React', 'Python', 'FastAPI', 'TypeScript', 'REST API
     overflow-wrap: normal;
     word-break: keep-all;
     hyphens: none;
-    text-wrap: nowrap;
+    text-wrap: balance;
   }
   .hero__eyebrow {
     margin-top: 22px;
@@ -172,7 +172,7 @@ const ribbon = ['Next.js', 'React', 'Python', 'FastAPI', 'TypeScript', 'REST API
   .hero-line-wrap { display: block; }
   /* Setiap baris adalah satu unit baca, tidak boleh pecah di breakpoint
      mana pun. Ukuran fluid mengikuti viewport, bukan daftar device (R-03). */
-  .hero-line { display: block; white-space: nowrap; }
+  .hero-line { display: block; white-space: normal; overflow-wrap: anywhere; }
   /* Satu baris aksen, bukan seluruh headline: satu focal point warna. */
   .hero-line--headline { color: var(--accent); }
   .hero .lead { color: var(--muted); max-width: 62ch; margin-top: 20px; }
@@ -271,7 +271,7 @@ const ribbon = ['Next.js', 'React', 'Python', 'FastAPI', 'TypeScript', 'REST API
       grid-row: 1;
       width: 100%;
       max-width: 320px;
-      margin: 0;
+      margin: clamp(64px, 7vw, 96px) 0 0;
       transform: translate3d(var(--hero-px, 0px), var(--hero-py, 0px), 0);
       will-change: transform;
     }

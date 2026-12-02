@@ -131,21 +131,29 @@ const notes = [dextra, detector, experiments].map((project) => ({
     color: var(--secondary-surface);
   }
   .pp-stage__controls { display: flex; align-items: center; justify-content: center; gap: 16px; margin-top: 16px; }
+  /* Panah tebal tanpa kotak: area sentuh 44px tetap, bidang visual kosong. */
   .pp-stage__nav {
     display: inline-flex; align-items: center; justify-content: center;
-    width: 44px; height: 44px; border: 1px solid var(--border); border-radius: 50%;
-    background: var(--canvas); color: var(--ink); cursor: pointer;
+    width: 44px; height: 44px; border: 0; border-radius: 0;
+    background: transparent; color: var(--ink);
+    font-size: 1.5rem; font-weight: 700; line-height: 1; cursor: pointer;
   }
   .pp-stage__nav:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   .pp-stage__dots { display: inline-flex; align-items: center; gap: 0; }
   .pp-stage__dot {
-    box-sizing: border-box; width: 6px; min-width: 44px; height: 6px; min-height: 44px;
+    position: relative; box-sizing: border-box; width: 44px; height: 44px;
     padding: 0; border: 0; border-radius: 999px;
     display: inline-flex; align-items: center; justify-content: center;
-    background-clip: content-box; background-color: var(--border); cursor: pointer;
+    background: transparent; cursor: pointer;
   }
-  .pp-stage__dot[data-active="true"] {
-    width: 24px; min-width: 44px; background-color: var(--accent);
+  /* Tanda kecil digambar pseudo-element supaya area sentuh tetap 44px
+     sementara bentuknya dot bulat / batang aktif, bukan lingkaran raksasa. */
+  .pp-stage__dot::before {
+    content: ""; display: block; width: 10px; height: 10px;
+    border-radius: 999px; background: var(--border);
+  }
+  .pp-stage__dot[data-active="true"]::before {
+    width: 34px; background: var(--accent);
   }
   .pp-stage__dot:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   .pp-stage__hint { display: block; margin-top: 8px; text-align: center; font-size: .6875rem; color: var(--muted); }
@@ -154,7 +162,7 @@ const notes = [dextra, detector, experiments].map((project) => ({
       transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1),
                   opacity 600ms cubic-bezier(0.22, 1, 0.36, 1);
     }
-    html.has-motion .pp-stage__dot { transition: width 300ms var(--ease-out), background-color 300ms var(--ease-out); }
+    html.has-motion .pp-stage__dot::before { transition: width 300ms var(--ease-out), background-color 300ms var(--ease-out); }
   }
   @media (prefers-reduced-motion: reduce) {
     .pp-stage__card { transform: none !important; opacity: 1 !important; position: relative; left: auto; width: 100%; height: auto; margin-bottom: 12px; }

@@ -228,9 +228,6 @@ const home = `${import.meta.env.BASE_URL}/#work`;
     .case__strip-link:hover { color: var(--secondary-surface); }
 
     .case__section {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      gap: 12px;
       padding-block: clamp(28px, 4vw, 44px);
       border-top: 1px solid var(--border);
     }
@@ -244,7 +241,9 @@ const home = `${import.meta.env.BASE_URL}/#work`;
 
     .case__flow {
       counter-reset: step;
-      margin-top: 20px;
+      margin: 20px 0 0;
+      padding: 0;
+      list-style: none;
       max-width: 66ch;
     }
     .case__flow li {
@@ -266,7 +265,7 @@ const home = `${import.meta.env.BASE_URL}/#work`;
     }
     .case__flow li .mono { font-weight: 600; }
 
-    .case__tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+    .case__tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 0; padding: 0; list-style: none; }
     .case__tag {
       padding: 5px 10px;
       border: 1px solid var(--border);

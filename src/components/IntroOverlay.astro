@@ -25,6 +25,18 @@
   </button>
 
   <div class="intro__scene intro__scene--loading" id="intro-loading">
+    <div class="intro__welcome-frame" aria-hidden="true">
+      <div class="intro__welcome-frame-row intro__welcome-frame-row--top">
+        <span class="mono">DIGITAL INITIALIZATION</span>
+        <span class="intro__welcome-frame-line"></span>
+        <span class="mono">SYSTEM READY</span>
+      </div>
+      <div class="intro__welcome-frame-row intro__welcome-frame-row--bottom">
+        <span class="mono">FARAS FADHIL FIRDAUS</span>
+        <span class="intro__welcome-frame-line"></span>
+        <span class="mono">PORTFOLIO 2026</span>
+      </div>
+    </div>
     <div class="intro__loading-inner">
       <p class="intro__eyebrow mono">DIGITAL INITIALIZATION</p>
       <div class="intro__brand">
@@ -37,9 +49,14 @@
 
       <div class="intro__counter-wrap" aria-live="polite" aria-atomic="true">
         <div class="intro__counter-shell">
-          <span class="intro__counter" id="intro-counter">000</span>
+          <span class="intro__counter" id="intro-counter">01</span>
           <span class="intro__counter-identity" id="intro-counter-identity" aria-hidden="true">FFF</span>
         </div>
+        <p class="intro__phase mono" id="intro-phase">
+          <span class="intro__phase-text" id="intro-phase-text">PREPARING INTERFACE</span>
+          <span class="intro__phase-sep" aria-hidden="true">/</span>
+          <span class="intro__phase-index" id="intro-phase-index">01/04</span>
+        </p>
         <div class="intro__progress" role="progressbar" aria-label="Loading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="intro-progressbar">
           <div class="intro__progress-fill" id="intro-progress-fill"></div>
         </div>
@@ -219,6 +236,8 @@
     width: min(100%, 960px);
     margin-inline: auto;
     text-align: center;
+    position: relative;
+    z-index: 2;
   }
 
   .intro__eyebrow {
@@ -309,6 +328,27 @@
     font-size: clamp(4.5rem, 16vw, 10rem);
     opacity: 0;
     transform: translateY(12px);
+  }
+
+  .intro__phase {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin: 0 0 20px;
+    color: var(--muted);
+    font-size: 0.6875rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .intro__phase-sep {
+    color: var(--border);
+  }
+
+  .intro__phase-index {
+    color: var(--secondary);
+    font-variant-numeric: tabular-nums;
   }
 
   .intro__progress {
@@ -456,6 +496,9 @@
     const counterIdentity = document.getElementById('intro-counter-identity');
     const progressFill = document.getElementById('intro-progress-fill');
     const progressBar = document.getElementById('intro-progressbar');
+    const phaseWrap = document.getElementById('intro-phase');
+    const phaseText = document.getElementById('intro-phase-text');
+    const phaseIndexEl = document.getElementById('intro-phase-index');
     const loadingScene = document.getElementById('intro-loading');
     const welcomeScene = document.getElementById('intro-welcome');
     const curtainLeft = document.getElementById('intro-curtain-left');
@@ -463,6 +506,13 @@
     const welcomeWords = Array.from(overlay.querySelectorAll('.intro__welcome-word'));
     const welcomeName = overlay.querySelector('.intro__welcome-name-text');
     const welcomeSupport = overlay.querySelector('.intro__welcome-support');
+
+    const phases = [
+      'PREPARING INTERFACE',
+      'LOADING ASSETS',
+      'COMPOSING LAYOUT',
+      'READY',
+    ];
 
     const STORAGE_KEY = 'fff-intro-seen';
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -596,7 +646,10 @@
     const renderProgress = (value) => {
       const v = Math.max(0, Math.min(100, value));
       const rounded = Math.round(v);
-      if (counterEl) counterEl.textContent = String(rounded).padStart(3, '0');
+      const phaseIdx = Math.min(phases.length - 1, Math.floor(v / 25));
+      if (counterEl) counterEl.textContent = String(phaseIdx + 1).padStart(2, '0');
+      if (phaseText) phaseText.textContent = phases[phaseIdx];
+      if (phaseIndexEl) phaseIndexEl.textContent = `${String(phaseIdx + 1).padStart(2, '0')}/0${phases.length}`;
       if (progressFill) progressFill.style.transform = `scaleX(${v / 100})`;
       if (progressBar) progressBar.setAttribute('aria-valuenow', String(rounded));
     };
@@ -650,10 +703,16 @@
       await wait(320);
       if (stopped) return;
 
-      await animateEl(counterEl, [
-        { opacity: 1, transform: 'translateY(0) scale(1)' },
-        { opacity: 0, transform: 'translateY(-12px) scale(0.98)' },
-      ], { duration: 320, easing: 'cubic-bezier(0.4, 0, 1, 1)', fill: 'forwards' });
+      await Promise.all([
+        animateEl(counterEl, [
+          { opacity: 1, transform: 'translateY(0) scale(1)' },
+          { opacity: 0, transform: 'translateY(-12px) scale(0.98)' },
+        ], { duration: 320, easing: 'cubic-bezier(0.4, 0, 1, 1)', fill: 'forwards' }),
+        animateEl(phaseWrap, [
+          { opacity: 1, transform: 'translateY(0)' },
+          { opacity: 0, transform: 'translateY(-8px)' },
+        ], { duration: 280, easing: 'cubic-bezier(0.4, 0, 1, 1)', fill: 'forwards' }),
+      ]);
 
       if (counterIdentity) counterIdentity.setAttribute('aria-hidden', 'false');
       await animateEl(counterIdentity, [

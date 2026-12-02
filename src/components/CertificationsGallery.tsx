@@ -105,6 +105,29 @@ export default function CertificationsGallery({ items, filters, base = '' }: Pro
       if (event.key === 'Escape') {
         event.preventDefault();
         setModalItem(null);
+        return;
+      }
+      if (event.key !== 'Tab') return;
+      const dialog = modalCloseRef.current?.closest('[role="dialog"]') as HTMLElement | null;
+      if (!dialog) return;
+      const focusable = Array.from(
+        dialog.querySelectorAll<HTMLElement>('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])')
+      ).filter((el) => !el.hasAttribute('disabled') && el.getAttribute('aria-hidden') !== 'true');
+      if (focusable.length === 0) {
+        event.preventDefault();
+        return;
+      }
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      const active = document.activeElement as HTMLElement | null;
+      if (event.shiftKey) {
+        if (active === first || !dialog.contains(active)) {
+          event.preventDefault();
+          last.focus();
+        }
+      } else if (active === last) {
+        event.preventDefault();
+        first.focus();
       }
     };
     window.addEventListener('keydown', onKey);

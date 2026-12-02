@@ -1,11 +1,13 @@
 export interface SkillGroup {
   name: string;
+  intro: string;
   items: string[];
 }
 
 export const skillGroups: SkillGroup[] = [
   {
     name: 'AI & Modern Technologies',
+    intro: 'Models, assisted execution, and evaluation workflows.',
     items: [
       'AI Tools',
       'AI-Assisted Development',
@@ -17,6 +19,7 @@ export const skillGroups: SkillGroup[] = [
   },
   {
     name: 'Software & Integration',
+    intro: 'Runtimes, frameworks, and deterministic APIs.',
     items: [
       'Next.js',
       'React',
@@ -29,6 +32,7 @@ export const skillGroups: SkillGroup[] = [
   },
   {
     name: 'IT & Networking',
+    intro: 'Infrastructure, wiring, and diagnostics.',
     items: [
       'Computer Troubleshooting',
       'Computer Hardware',
@@ -39,6 +43,7 @@ export const skillGroups: SkillGroup[] = [
   },
   {
     name: 'Office & Productivity',
+    intro: 'Structured administration and reporting.',
     items: [
       'Microsoft Word, Excel, PowerPoint',
       'Document Formatting & SOP Documentation',

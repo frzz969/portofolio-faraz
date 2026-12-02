@@ -76,9 +76,28 @@ const arrangements = ['Remote', 'Work from anywhere', 'Hybrid', 'On-site in Indo
 <script is:inline define:vars={{ email }}>
   const btn = document.getElementById('copyEmailBtn');
   const label = document.getElementById('copyBtnText');
-  // Fallback untuk konteks tanpa Clipboard API: tetap menyalin, bukan hanya
-  // menampilkan alamat. Label tombol diperbarui agar hasilnya terdengar.
-  const fallbackCopy = () => false;
+  // Fallback untuk konteks tanpa Clipboard API. Jangan klaim sukses kalau copy gagal.
+  const fallbackCopy = (text) => {
+    const area = document.createElement('textarea');
+    area.value = text;
+    area.setAttribute('readonly', '');
+    area.style.position = 'fixed';
+    area.style.top = '0';
+    area.style.left = '0';
+    area.style.width = '1px';
+    area.style.height = '1px';
+    area.style.opacity = '0';
+    document.body.appendChild(area);
+    area.select();
+    area.setSelectionRange(0, text.length);
+    let ok = false;
+    try {
+      const doc = /** @type {any} */ (document);
+      ok = doc.execCommand('copy');
+    } catch { ok = false; }
+    area.remove();
+    return ok;
+  };
   btn?.addEventListener('click', async () => {
     let copied = false;
     if (navigator.clipboard?.writeText) {
@@ -87,28 +106,13 @@ const arrangements = ['Remote', 'Work from anywhere', 'Hybrid', 'On-site in Indo
         copied = true;
       } catch { /* lanjut ke fallback */ }
     }
-    if (!copied) copied = fallbackCopy();
+    if (!copied) copied = fallbackCopy(email);
     if (label) label.textContent = copied ? 'Copied to clipboard' : email;
     btn?.setAttribute('aria-label', copied ? 'Email address copied' : `Email address: ${email}`);
   });
 </script>
 
 <style>
-  /* Nomor putih di dark surface; hairline biru 1px, bukan badge. */
-  .eyebrow__num {
-    position: relative;
-    color: var(--white);
-  }
-  .eyebrow__num::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    bottom: -6px;
-    width: 28px;
-    height: 1px;
-    background: var(--accent);
-  }
-
   .contact { padding-block: clamp(80px, 11vw, 140px) clamp(56px, 8vw, 88px); }
   .contact__head { max-width: 100%; min-width: 0; }
 
@@ -137,8 +141,7 @@ const arrangements = ['Remote', 'Work from anywhere', 'Hybrid', 'On-site in Indo
     margin-block: 20px 28px;
     font-size: clamp(1.75rem, 4vw, 3rem);
     line-height: 1.1;
-    overflow-wrap: normal;
-    word-break: keep-all;
+    overflow-wrap: break-word;
     hyphens: none;
   }
   .contact__title .cta-line { display: block; color: var(--white); }

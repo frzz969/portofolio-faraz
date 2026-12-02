@@ -117,10 +117,6 @@ html.has-motion .site-header.is-ready {
     --hero-fade-delay: var(--hero-delay-fields);
     --hero-fade-dur: 400ms;
   }
-  html.has-motion .hero-fade--scroll  {
-    --hero-fade-delay: var(--hero-delay-scroll);
-    --hero-fade-dur: 380ms;
-  }
   html.has-motion .hero-fade--meta    {
     --hero-fade-delay: var(--hero-delay-meta);
     --hero-fade-dur: 380ms;
@@ -211,26 +207,6 @@ html.has-motion .site-header.is-ready {
   }
 }
 
-/* --- Project hover: border/background tipis + scale gambar ringan ----------
-   Image reveal (clip-path) sudah ada di Projects.astro pada .work-shot__frame
-   img — tidak diduplikasi di sini. Hover scale hanya pointer presisi, 200ms,
-   1.03, dan tidak berjalan di touch/reduced-motion. */
-@media (prefers-reduced-motion: no-preference) {
-  html.has-motion .project-card {
-    transition: border-color var(--dur-ui) var(--ease-ui),
-                background-color var(--dur-ui) var(--ease-ui);
-  }
-  @media (hover: hover) and (pointer: fine) {
-    html.has-motion .project-card:hover {
-      border-color: var(--ink);
-      background: var(--panel);
-    }
-    html.has-motion .project-card--feature:hover { background: var(--black); }
-    html.has-motion .screenshot-frame:hover img { transform: scale(1.03); }
-  }
-}
-.project-card:active { transform: none; }
-
 /* Magnetic sengaja tidak dipakai: tidak ada interaksi cursor-dependent di
    perangkat sentuh. Feedback sentuh tetap ada tanpa hover. */
 a:active, button:active, summary:active { opacity: 0.74; }
@@ -240,27 +216,6 @@ a:active, button:active, summary:active { opacity: 0.74; }
 @media (prefers-reduced-motion: no-preference) {
   html.has-motion .screenshot-frame img {
     transition: transform var(--dur-ui) var(--ease-ui);
-  }
-}
-
-/* --- Project showcase: reveal clip-path halus, sekali ----------------------
-   Tanpa zoom berlebih: translate 20px + clip-path inset, 520ms, stagger 80ms. */
-@media (prefers-reduced-motion: no-preference) {
-  html.has-motion .project-card--feature,
-  html.has-motion .project-pair .project-card {
-    opacity: 0;
-    clip-path: inset(0 0 12% 0);
-    transform: translateY(20px);
-    transition: opacity var(--dur-reveal) var(--ease-reveal),
-                clip-path var(--dur-reveal) var(--ease-reveal),
-                transform var(--dur-reveal) var(--ease-reveal);
-    transition-delay: calc(var(--stagger, 0) * 80ms);
-  }
-  html.has-motion .project-card--feature.is-visible,
-  html.has-motion .project-pair .project-card.is-visible {
-    opacity: 1;
-    clip-path: inset(0 0 0 0);
-    transform: translateY(0);
   }
 }
 
@@ -301,31 +256,6 @@ a:active, button:active, summary:active { opacity: 0.74; }
   }
 }
 
-/* --- Meteor: aksen latar dari referensi Dannys, diterjemahkan ke oceanic ---
-   Particle jatuh diagonal memakai --accent, bukan oranye. Hanya dekorasi,
-   pointer-events:none, dan tidak berjalan saat reduced-motion. */
-.meteor-field {
-  position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none;
-}
-.meteor {
-  position: absolute; top: -10%; left: var(--x, 50%);
-  width: 2px; height: 2px; border-radius: 50%;
-  background: var(--accent);
-  box-shadow: 0 0 8px 1px color-mix(in srgb, var(--accent) 55%, transparent);
-  opacity: 0;
-}
-@media (prefers-reduced-motion: no-preference) {
-  html.has-motion .meteor {
-    animation: meteor-fall var(--dur, 5s) linear var(--delay, 0s) infinite;
-  }
-}
-@keyframes meteor-fall {
-  0%   { opacity: 0; transform: translate3d(0, -10vh, 0) rotate(var(--angle, 215deg)) scale(0.6); }
-  12%  { opacity: 0.85; }
-  70%  { opacity: 0.35; }
-  100% { opacity: 0; transform: translate3d(-28vw, 115vh, 0) rotate(var(--angle, 215deg)) scale(1); }
-}
-
 /* --- Reduced motion: matikan seluruh motion non-essential -----------------
    Blok ini additive dan menutup SEMUA animasi/transisi yang didefinisikan
    di file ini maupun yang dipakai komponen/Layout (hero mask, marquee,
@@ -344,9 +274,7 @@ a:active, button:active, summary:active { opacity: 0.74; }
   .hero-line--headline,
   .cta-line,
   .reveal,
-  .section-enter,
-  .project-card--feature,
-  .project-pair .project-card {
+  .section-enter {
     opacity: 1 !important;
     transform: none !important;
     clip-path: none !important;
@@ -371,36 +299,18 @@ a:active, button:active, summary:active { opacity: 0.74; }
   /* Progress bar tetap informasi: hanya transisinya yang dimatikan. */
   .reading-progress { transition: none !important; }
   .about__num { transform: none !important; }
-  .work-flow__name,
-  .work-flow__arrow,
   .text-link__arrow { transform: none !important; }
   .marquee-track { animation: none !important; }
-  .meteor-field { display: none !important; }
   .timeline__progress { height: calc(100% - 12px) !important; transform: none !important; }
   .timeline__dot { background: var(--ink) !important; }
   ::view-transition-old(root),
   ::view-transition-new(root) { animation: none !important; }
 
   /* Project card hover & image reveal: state tetap terbaca, tanpa gerak. */
-  .project-card,
-  .project-card:hover,
-  .project-card--feature:hover,
   .screenshot-frame img,
-  .screenshot-frame:hover img,
-  .work-shot__frame img,
-  .work-feature,
-  .work-feature:hover {
+  .screenshot-frame:hover img {
     transform: none !important;
     clip-path: none !important;
-    transition: none !important;
-  }
-
-  /* Feedback skills tidak bergerak saat motion dimatikan. Konten grup tetap
-     terbuka (atribut open di markup), jadi tidak ada yang tersembunyi. */
-  .skills__item,
-  .skills__toggle::before,
-  .skills__toggle::after {
-    transform: none !important;
     transition: none !important;
   }
 

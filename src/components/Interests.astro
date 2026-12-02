@@ -14,7 +14,7 @@ const detail = interests.areas.join(' · ');
 const honestyNote = interests.note.replace(/\s*[\u2014\u2013]\s*/g, ' · ');
 ---
 
-<section class="section section--interests surface-dark" id="interests">
+<section class="section section--interests section--plain" id="interests">
   <div class="container">
     <div class="section-head section-enter section-enter--across">
       <div>
@@ -82,6 +82,4 @@ const honestyNote = interests.note.replace(/\s*[\u2014\u2013]\s*/g, ' · ');
     .interest-detail,
     .interest-note { margin-left: 140px; }
   }
-.eyebrow__num { position: relative; color: var(--accent); }
-.eyebrow__num::after { content: ""; position: absolute; left: 0; bottom: -6px; width: 28px; height: 1px; background: var(--accent); }
 </style>

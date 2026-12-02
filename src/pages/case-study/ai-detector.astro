@@ -10,7 +10,7 @@ const home = `${import.meta.env.BASE_URL}/#work`;
 <Layout
   title="AI Detector Mahasiswa case study · Faras Fadhil Firdaus"
   description="How the AI Detector Mahasiswa live prototype analyzes Indonesian academic writing, and why its score stays an uncertain indicator."
-  canonical={new URL('case-study/ai-detector', Astro.site ?? 'https://frzz969.github.io').href}
+  canonical={new URL(Astro.url.pathname, Astro.site ?? 'https://frzz969.github.io').href}
 >
   <article class="section section--case">
     <div class="container case">
@@ -227,18 +227,37 @@ const home = `${import.meta.env.BASE_URL}/#work`;
     .case__strip-link { color: var(--white); min-height: 44px; display: inline-flex; align-items: center; }
     .case__strip-link:hover { color: var(--secondary-surface); }
 
+    /* Satu tepi kiri untuk seluruh halaman: nomor menjadi label kecil di atas
+       judul, bukan kolom 80px yang mendorong body 104px ke kanan. */
     .case__section {
       display: grid;
       grid-template-columns: minmax(0, 1fr);
-      gap: 12px;
-      padding-block: clamp(28px, 4vw, 44px);
+      gap: 0;
+      padding-block: clamp(32px, 4.5vw, 52px);
       border-top: 1px solid var(--border);
     }
     .case__section:first-of-type { border-top: 0; }
-    .case__number { font-size: 2rem; color: var(--accent); }
+    .case__number {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.6875rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      line-height: 1;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+    .case__number::after {
+      content: "";
+      width: 20px;
+      height: 1px;
+      background: var(--accent);
+    }
     .case__content { min-width: 0; }
     .case__h2 { margin-bottom: 14px; }
-    .case__content .body { max-width: 66ch; color: var(--secondary); }
+    .case__content .body { max-width: 68ch; color: var(--secondary); }
     .case__small { margin-top: 12px; font-size: 0.9375rem; }
     .case__content .body strong { color: var(--ink); font-weight: 700; }
 
@@ -379,12 +398,6 @@ const home = `${import.meta.env.BASE_URL}/#work`;
       border-top: 1px solid var(--border);
     }
 
-    @media (min-width: 768px) {
-      .case__section {
-        grid-template-columns: 80px minmax(0, 1fr);
-        gap: 24px;
-      }
-    }
     @media (max-width: 620px) {
       .case__title { font-size: clamp(2.5rem, 11vw, 3.75rem); }
       .case__frame { aspect-ratio: 4 / 3; }

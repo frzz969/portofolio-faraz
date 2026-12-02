@@ -51,6 +51,9 @@ const navItems = [
   { id: 'about', label: 'About' },
   { id: 'projects', label: 'Projects' },
   { id: 'experience', label: 'Experience' },
+  { id: 'education', label: 'Education' },
+  { id: 'skills', label: 'Skills' },
+  { id: 'interests', label: 'Interests' },
   { id: 'contact', label: 'Contact' },
 ];
 ---
@@ -69,11 +72,11 @@ const navItems = [
          hreflang id dihapus: tidak ada halaman /id/ palsu yang bisa ditunjuk. -->
     <link rel="alternate" hreflang="en" href={canonical} />
     <link rel="alternate" hreflang="x-default" href={canonical} />
-    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="icon" type="image/svg+xml" href={`${import.meta.env.BASE_URL}/favicon.svg`} />
     <!-- Tiga face aktif: display Syne, body Plus Jakarta Sans, mono JetBrains Mono. -->
-    <link rel="preload" as="font" type="font/woff2" href="./fonts/syne-latin.woff2" crossorigin />
-    <link rel="preload" as="font" type="font/woff2" href="./fonts/plus-jakarta-sans-latin.woff2" crossorigin />
-    <link rel="preload" as="font" type="font/woff2" href="./fonts/jetbrains-mono-latin.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href={`${import.meta.env.BASE_URL}/fonts/syne-latin.woff2`} crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href={`${import.meta.env.BASE_URL}/fonts/plus-jakarta-sans-latin.woff2`} crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href={`${import.meta.env.BASE_URL}/fonts/jetbrains-mono-latin.woff2`} crossorigin />
     <!-- Hint render-blocking untuk #main sengaja tidak dipakai: menunggu
          konten utama menunda first paint tanpa manfaat di halaman ini. -->
     <!-- Motion hanya diaktifkan kalau JS benar-benar jalan. Teks default terlihat. -->
@@ -88,14 +91,14 @@ const navItems = [
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    <meta property="og:image" content="https://frzz969.github.io/portofolio-faraz/og-image.svg" />
+    <meta property="og:image" content="https://frzz969.github.io/portofolio-faraz/og-image.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Faras Fadhil Firdaus, technology enthusiast dan AI-assisted developer." />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content="https://frzz969.github.io/portofolio-faraz/og-image.svg" />
+    <meta name="twitter:image" content="https://frzz969.github.io/portofolio-faraz/og-image.png" />
 
     <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd)} />
   <noscript><style>.reveal,.section-enter,.section-enter--left,.section-enter--right,.section-enter--across{opacity:1;transform:none}</style></noscript>
@@ -107,14 +110,14 @@ const navItems = [
 
     <header class="site-header" id="siteHeader">
       <div class="container site-header__inner">
-        <a class="wordmark" href="#hero" aria-label="Faras Fadhil Firdaus, back to top">
+        <a class="wordmark" href={`${import.meta.env.BASE_URL}/#hero`} aria-label="Faras Fadhil Firdaus, back to top">
           <span class="wordmark__mono">FFF</span>
           <span class="wordmark__name">Faras Fadhil Firdaus</span>
         </a>
 
         <nav class="site-nav" aria-label="Main navigation">
           {navItems.map((item) => (
-            <a class="site-nav__link" href={`#${item.id}`} data-nav={item.id} data-magnetic>{item.label}</a>
+            <a class="site-nav__link" href={`${import.meta.env.BASE_URL}/#${item.id}`} data-nav={item.id} data-magnetic>{item.label}</a>
           ))}
         </nav>
 
@@ -126,13 +129,9 @@ const navItems = [
           <details class="mobile-nav">
             <summary><span class="mobile-nav__state">Open</span> menu</summary>
             <nav aria-label="Mobile sections">
-              <a href="#about">About</a>
-              <a href="#projects">Projects</a>
-              <a href="#experience">Experience</a>
-              <a href="#education">Education</a>
-              <a href="#skills">Skills</a>
-              <a href="#interests">Interests</a>
-              <a href="#contact">Contact</a>
+              {navItems.map((item) => (
+                <a href={`${import.meta.env.BASE_URL}/#${item.id}`}>{item.label}</a>
+              ))}
             </nav>
           </details>
         </div>
@@ -609,23 +608,9 @@ const navItems = [
         color: var(--muted);
         transition: color var(--dur-ui) var(--ease-out);
       }
-      .site-nav__link::after {
-        content: "";
-        position: absolute;
-        left: 14px;
-        right: 14px;
-        bottom: 10px;
-        height: 1px;
-        background: var(--accent);
-        transform: scaleX(0);
-        transform-origin: left;
-        transition: transform var(--dur-ui) var(--ease-out);
-      }
       .site-nav__link:hover,
       .site-nav__link.is-active { color: var(--ink); }
-      /* FLIP hairline menggantikan ::after statis: satu garis biru yang
-         meluncur antar link aktif (sumber: hexagoncircle/scrollspy-nav, MIT). */
-      .site-nav__link::after { display: none; }
+      /* FLIP hairline meluncur antar link aktif. */
       .site-nav__marker {
         position: absolute;
         bottom: 10px;
@@ -654,8 +639,8 @@ const navItems = [
         background: var(--accent);
         border-radius: 50%;
       }
-      @media (min-width: 768px) { .availability { display: inline-flex; } }
-      @media (min-width: 900px) {
+      @media (min-width: 1200px) { .availability { display: inline-flex; } }
+      @media (min-width: 1200px) {
         .site-nav { display: inline-flex; }
         .mobile-nav { display: none; }
       }
@@ -666,6 +651,7 @@ const navItems = [
         display: inline-flex;
         align-items: center;
         justify-content: center;
+        gap: 5px;
         min-height: 44px;
         padding-inline: 14px;
         border: 1px solid var(--border);

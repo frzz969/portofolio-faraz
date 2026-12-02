@@ -1,15 +1,8 @@
 ---
 import { skillGroups } from '../data/skills';
-
-const introductions = [
-  'Models, assisted execution, and evaluation workflows.',
-  'Runtimes, frameworks, and deterministic APIs.',
-  'Infrastructure, wiring, and diagnostics.',
-  'Structured administration and reporting.',
-];
 ---
 
-<section class="section surface-dark" id="skills">
+<section class="section section--plain" id="skills">
   <div class="container">
     <div class="section-head section-enter">
       <div>
@@ -24,7 +17,7 @@ const introductions = [
         <article class="skills__card section-enter" style={`--stagger:${index}`}>
           <span class="num skills__num" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
           <h3 class="h3 skills__title" id={`skill-${index}`}>{group.name}</h3>
-          <p class="body skills__desc">{introductions[index]}</p>
+          <p class="body skills__desc">{group.intro}</p>
           <ul class="skills__items" aria-labelledby={`skill-${index}`}>
             {group.items.map((item) => (
               <li class="skills__item">{item}</li>
@@ -37,20 +30,6 @@ const introductions = [
 </section>
 
 <style>
-  .eyebrow__num {
-    position: relative;
-    color: var(--accent);
-  }
-  .eyebrow__num::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    bottom: -6px;
-    width: 28px;
-    height: 1px;
-    background: var(--accent);
-  }
-
   .skills__grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -73,8 +52,8 @@ const introductions = [
     letter-spacing: -0.04em;
   }
   .skills__title {
-    font-size: clamp(1.25rem, 2vw, 1.75rem);
-    line-height: 1.1;
+    font-size: clamp(1.25rem, 1.6vw, 1.5rem);
+    line-height: 1.2;
     color: var(--ink);
   }
   .skills__desc {
@@ -105,7 +84,7 @@ const introductions = [
 
   @media (max-width: 620px) {
     .skills__grid {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
     }
   }
 </style>

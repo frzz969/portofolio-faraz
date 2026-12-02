@@ -5,6 +5,12 @@ import { experiences } from '../data/experience';
 // organisasi di kanan. Garis progresif dan .section-enter dari P3 dipertahankan;
 // state "dibaca" memakai .is-reached yang sudah ditulis IO di Layout. Nama
 // organisasi Inggris dari data dipertahankan apa adanya (R-31).
+const labels: Record<string, string> = {
+  'it-support-intern': 'Vocational internship',
+  'poa-bpvp': 'Vocational training',
+  pmr: 'Activities & logistics',
+  'dewan-ambalan': 'Activities & coordination',
+};
 ---
 
 <section class="section section--experience" id="experience">
@@ -22,10 +28,10 @@ import { experiences } from '../data/experience';
       {experiences.map((item, index) => (
         <article class="timeline__item" style={`--stagger:${index}`}>
           <span class="timeline__dot" aria-hidden="true"></span>
-          <div class="timeline__meta">
-            <span class="timeline__ordinal" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
-            <span class="meta-label">{item.label}</span>
-            <span class="mono timeline__period">{item.period}</span>
+          <div class="timeline__date">
+            <span class="timeline__ordinal num" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+            <span class="meta-label">{labels[item.id] ?? 'Role'}</span>
+            <time class="mono">{item.period}</time>
           </div>
           <div class="timeline__content">
             <h3 class="h3">{item.role}</h3>
@@ -43,6 +49,21 @@ import { experiences } from '../data/experience';
 </section>
 
 <style>
+  /* Penanda section: hairline biru 1px, bukan badge (R-31). */
+  .eyebrow__num {
+    position: relative;
+    color: var(--accent);
+  }
+  .eyebrow__num::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -6px;
+    width: 28px;
+    height: 1px;
+    background: var(--accent);
+  }
+
   /* Satu ikon penanda topik, searah dengan ikon di Contact. Teks note tetap. */
   .section-head__icon {
     display: inline-block;
@@ -53,83 +74,82 @@ import { experiences } from '../data/experience';
     color: var(--accent);
   }
 
-  .timeline {
-    position: relative;
-    border-bottom: 1px solid var(--border);
-  }
-
-  /* Mobile: tanpa rail; garis atas item = pemisah antar item. */
-  .timeline::before { display: none; }
-  .timeline__progress { display: none; }
-
   .timeline__item {
     position: relative;
-    border-top: 1px solid var(--border);
-    padding: 20px 0 32px;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+    padding: 0 0 40px 28px;
   }
-  .timeline__item:last-child { padding-bottom: 28px; }
-
-  .timeline__dot { display: none; }
-
-  .timeline__meta {
+  .timeline__item:last-child { padding-bottom: 0; }
+  .timeline__dot {
+    position: absolute;
+    left: 1px;
+    top: 8px;
+    width: 9px;
+    height: 9px;
+    background: var(--white);
+    border: 1px solid var(--black);
+  }
+  .timeline__date {
     display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 8px;
+    flex-direction: column;
+    gap: 6px;
   }
-  .timeline__meta .timeline__ordinal {
-    font-family: var(--font-mono);
-    font-size: 11px;
-    letter-spacing: 0.03em;
-    color: var(--accent);
-    font-variant-numeric: tabular-nums;
-    line-height: 1.4;
-    border-right: 1px solid var(--border);
-    padding-right: 12px;
+  /* Ordinal adalah penanda urutan baca, bukan data baru: angka diambil dari
+     indeks entri yang sudah ada (R-31). */
+  .timeline__ordinal {
+    font-size: clamp(2.25rem, 4vw, 3rem);
+    line-height: 1;
+    margin-bottom: 4px;
   }
-  .timeline__meta .meta-label {
-    font-family: var(--font-mono);
-    font-size: 10px;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--secondary);
-  }
-  .timeline__meta .timeline__period {
-    font-family: var(--font-mono);
-    font-size: 12px;
-    color: var(--ink);
+  .timeline__date .mono { color: var(--strong); }
+  .timeline__org { color: var(--strong); margin-top: 4px; }
+
+  /* Item yang sedang dibaca ditekankan dengan kontras penuh (--ink di
+     atas permukaan terang), bukan dengan putih yang akan hilang.
+     .is-reached berasal dari observer yang sudah ada (R-31). */
+  .timeline__item.is-reached .timeline__date .mono,
+  .timeline__item.is-reached .timeline__org,
+  .timeline__item.is-reached .timeline__ordinal { color: var(--black); }
+  .timeline__item.is-reached .timeline__date .meta-label { color: var(--black); }
+  .timeline__item .timeline__date .mono,
+  .timeline__item .timeline__org,
+  .timeline__item .timeline__ordinal {
+    transition: color var(--dur-ui) var(--ease-ui);
   }
 
-  .timeline__content .h3 { font-size: 20px; }
-  .timeline__org { font-size: 15px; color: var(--secondary); margin-top: 4px; }
-  .timeline__bullets { margin-top: 16px; display: flex; flex-direction: column; gap: 6px; max-width: 60ch; }
-  .timeline__bullets li { position: relative; padding-left: 18px; font-size: 15px; line-height: 1.6; color: var(--secondary); }
-  .timeline__bullets li::before { content: ""; position: absolute; left: 0; top: 0.7em; width: 5px; height: 1px; background: var(--secondary); }
+  .timeline__bullets {
+    margin-top: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-width: 68ch;
+  }
+  .timeline__bullets li {
+    position: relative;
+    padding-left: 18px;
+  }
+  .timeline__bullets li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.7em;
+    width: 6px;
+    height: 1px;
+    background: var(--black);
+  }
 
   @media (min-width: 768px) {
-    .timeline::before { display: block; content: ""; position: absolute; left: 192px; top: 8px; bottom: 0; width: 1px; background: var(--border); }
-    .timeline__progress { display: block; left: 192px; top: 8px; height: 100%; }
-    .timeline__item { display: grid; grid-template-columns: minmax(160px, auto) minmax(0, 1fr); column-gap: 32px; border-top: 0; padding: 0 0 48px; }
-    .timeline__item:first-child { padding-top: 8px; }
-    .timeline__item:last-child { padding-bottom: 0; }
-    .timeline__dot { display: block; position: absolute; top: -4.5px; left: calc(192px - 4.5px); width: 9px; height: 9px; background: var(--surface); border: 1px solid var(--ink); }
-    .timeline__meta { display: block; border-right: 0; padding-right: 0; text-align: right; }
-    .timeline__meta .timeline__ordinal { display: block; border-right: 0; padding-right: 0; margin-bottom: 6px; font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.03em; color: var(--accent); font-variant-numeric: tabular-nums; }
-    .timeline__meta .meta-label { display: block; margin-bottom: 4px; font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--secondary); }
-    .timeline__meta .timeline__period { display: block; font-family: var(--font-mono); font-size: 13px; color: var(--ink); }
-    .timeline__bullets li { line-height: 1.65; }
-    .timeline__bullets li::before { width: 6px; }
-  }
-
-  @media (min-width: 1024px) {
-    .timeline__item { display: grid; grid-template-columns: repeat(12, 1fr); padding: 0 0 48px; }
-    .timeline__item:first-child { padding-top: 8px; }
-    .timeline__item:last-child { padding-bottom: 0; }
-    .timeline__meta { grid-column: 1 / span 3; grid-row: 1; justify-self: end; display: flex; flex-direction: column; text-align: right; border-right: 1px solid var(--border); padding-right: 24px; }
-    .timeline__content { grid-column: 5 / span 8; grid-row: 1; max-width: 62ch; min-width: 0; }
-    .timeline__content .h3 { font-size: 24px; }
-    .timeline__dot { left: calc(33.3333% - 4.5px); }
-    .timeline::before { left: 33.3333%; }
-    .timeline__progress { left: 33.3333%; }
+    .timeline__item {
+      grid-template-columns: minmax(180px, 0.42fr) minmax(0, 1fr);
+      gap: clamp(32px, 5vw, 72px);
+      padding-left: 36px;
+      padding-bottom: 56px;
+    }
+    .timeline__dot { left: 1px; }
+    /* Kolom tanggal rata kanan: angka dan tanggal menjadi margin editorial,
+       konten tetap satu blok yang mudah diikuti. */
+    .timeline__date { align-items: flex-end; text-align: right; }
   }
 </style>

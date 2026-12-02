@@ -14,7 +14,7 @@ https://linkedin.com/in/faras-fadhil-firdaus <!-- GANTI: konfirmasi slug LinkedI
 
 ## RINGKASAN
 
-Fresh graduate Teknik Jaringan Komputer dan Telekomunikasi (TJKT), SMKN 1 Sukoharjo, 2026, dengan pengalaman praktik 4 bulan di IT support: troubleshooting, instalasi sistem operasi dan aplikasi perkantoran, diagnosa jaringan dasar, serta dokumentasi teknis. Bersertifikat MTCNA 2025 dan BNSP Junior Fiber Optic Cable Jointer 2026, serta menyelesaikan pelatihan Practical Office Advance. Asesmen SiapLatih (Kemnaker) menunjukkan Kemampuan Verbal 93 (Sangat Tinggi). Saat ini tertarik pada AI language evaluation, search evaluation, dan digital operations remote.
+Fresh graduate Teknik Jaringan Komputer dan Telekomunikasi (TJKT), SMKN 1 Sukoharjo, 2026, dengan pengalaman praktik 4 bulan di IT support: troubleshooting, instalasi sistem operasi dan aplikasi perkantoran, diagnosa jaringan dasar, serta dokumentasi teknis. Bersertifikat MTCNA 2025 dan dua sertifikasi BNSP. Asesmen SiapLatih (Kemnaker) menunjukkan Kemampuan Verbal 93 (Sangat Tinggi). Saat ini tertarik pada AI language evaluation, search evaluation, dan digital operations remote.
 
 ## PENGALAMAN
 

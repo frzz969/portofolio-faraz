@@ -151,6 +151,7 @@ ul, ol { padding: 0; list-style: none; }
   outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
+.surface-dark :focus-visible,
 .charcoal :focus-visible {
   outline-color: var(--white);
 }
@@ -177,23 +178,14 @@ ul, ol { padding: 0; list-style: none; }
 .section--experience,
 .section--approach { background: var(--surface); }
 
-/* --- Tipografi editorial ------------------------------------------------- */
+.section-divider {
+  border: 0;
+  border-top: 1px solid var(--border);
+  margin: 0;
+  width: 100%;
+}
 
-.eyebrow__num {
-  position: relative;
-  display: inline-block;
-  color: var(--accent);
-}
-/* Garis 1px di bawah angka section; satu resep untuk semua section. */
-.eyebrow__num::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  bottom: -6px;
-  width: 20px;
-  height: 1px;
-  background: var(--accent);
-}
+/* --- Tipografi editorial ------------------------------------------------- */
 
 .eyebrow {
   display: block;
@@ -214,7 +206,8 @@ ul, ol { padding: 0; list-style: none; }
   font-size: clamp(4rem, 6.2vw, 5.5rem);
   line-height: 1.02;
   letter-spacing: -0.045em;
-  overflow-wrap: break-word;
+  overflow-wrap: normal;
+  word-break: keep-all;
   hyphens: none;
   text-wrap: balance;
 }
@@ -223,19 +216,20 @@ html .h1.hero__headline { font-size: clamp(1.75rem, 5.6vw, 4.75rem); }
 .h2 {
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: clamp(2rem, 3.4vw, 2.75rem);
-  line-height: 1.06;
+  font-size: clamp(2.5rem, 4vw, 3.25rem);
+  line-height: 1.08;
   letter-spacing: -0.035em;
-  overflow-wrap: break-word;
+  overflow-wrap: normal;
+  word-break: keep-all;
   hyphens: none;
   text-wrap: balance;
 }
 .h3 {
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: clamp(1.25rem, 1.6vw, 1.5rem);
-  line-height: 1.2;
-  letter-spacing: -0.02em;
+  font-size: clamp(1.75rem, 2.8vw, 2.25rem);
+  line-height: 1.18;
+  letter-spacing: -0.025em;
 }
 .h4 {
   font-family: var(--font-display);
@@ -400,6 +394,20 @@ html .h1.hero__headline { font-size: clamp(1.75rem, 5.6vw, 4.75rem); }
   border-style: dashed;
 }
 
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+}
+.tag {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  letter-spacing: 0.03em;
+  color: var(--muted);
+  padding-block: 2px;
+  border-bottom: 1px solid var(--border);
+}
+
 /* --- Marquee monokrom tunggal -------------------------------------------- */
 
 .marquee-band {
@@ -449,9 +457,11 @@ html .h1.hero__headline { font-size: clamp(1.75rem, 5.6vw, 4.75rem); }
    tetap polos. Tanpa blur/glow; kontras diukur terhadap layer terangnya. */
 
 .depth-surface,
+.project-card--feature,
 .contact { position: relative; isolation: isolate; }
 
 .depth-surface::after,
+.project-card--feature::after,
 .contact::after {
   content: "";
   position: absolute;
@@ -494,7 +504,7 @@ html .h1.hero__headline { font-size: clamp(1.75rem, 5.6vw, 4.75rem); }
 /* Skills & Interests dibaca di permukaan terang: hitam tidak boleh beruntun
    sebelum Contact (R-31: kontras dipakai sekali di penutup, bukan per section). */
 
-.section--plain {
+.surface-dark {
   background: var(--surface);
   color: var(--ink);
   border-top: 1px solid var(--border);
@@ -512,23 +522,23 @@ html .h1.hero__headline { font-size: clamp(1.75rem, 5.6vw, 4.75rem); }
   position: relative;
 }
 .charcoal .eyebrow { color: var(--white); }
-.charcoal .eyebrow__num { color: var(--white); }
-.charcoal .eyebrow__num::after { background: var(--white); }
 
 .charcoal .h2,
 .charcoal .h3 { color: var(--white); }
 .charcoal .num { color: var(--secondary-surface); }
 .charcoal .status,
+.charcoal .tag,
 .charcoal .text-link { border-color: var(--border); color: var(--white); }
 .charcoal .status--solid { background: var(--white); border-color: var(--white); color: var(--ink); }
 
 /* Skills & Interests di permukaan terang: teks gelap, nomor pakai secondary,
    garis tetap 1px supaya konsisten dengan section terang lainnya. */
-.section--plain .h2,
-.section--plain .h3 { color: var(--ink); }
-.section--plain .num { color: var(--secondary); }
-.section--plain .status,
-.section--plain .text-link { border-color: var(--border); color: var(--ink); }
+.surface-dark .h2,
+.surface-dark .h3 { color: var(--ink); }
+.surface-dark .num { color: var(--secondary); }
+.surface-dark .status,
+.surface-dark .tag,
+.surface-dark .text-link { border-color: var(--border); color: var(--ink); }
 
 /* --- Utilitas ------------------------------------------------------------- */
 
@@ -569,9 +579,17 @@ section[id], div[id] { scroll-margin-top: calc(var(--header-h) + 16px); }
   }
 }
 
+/* --- Project showcase ---------------------------------------------------- */
+/* Layout & motion alur governance dimiliki Projects.astro (.work-flow__*);
+   tidak ada aturan project-flow__* lagi di sini. */
+
 /* --- Ritme section ------------------------------------------------------- */
 
-.section { padding-block: clamp(64px, 8vw, 112px); }
+.section--about { padding-block: clamp(56px, 7vw, 96px) clamp(72px, 8vw, 112px); }
+.section--approach { padding-block: clamp(56px, 7vw, 88px); }
+.section--experience { padding-block: clamp(80px, 9vw, 120px); }
+.section--education { padding-block: clamp(72px, 8vw, 104px); }
+.section--interests { padding-block: clamp(96px, 11vw, 144px); }
 
 .about__quote { position: static; }
 @media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
@@ -587,6 +605,7 @@ section[id], div[id] { scroll-margin-top: calc(var(--header-h) + 16px); }
 /* --- Timeline aktif & kontrol skills ------------------------------------- */
 
 .timeline__item.is-reached .timeline__bullets li::before { background: var(--ink); }
+.skills__summary { touch-action: manipulation; }
 
 /* --- Micro-interaction & mobile polish ----------------------------------- */
 
@@ -607,7 +626,7 @@ section[id], div[id] { scroll-margin-top: calc(var(--header-h) + 16px); }
 .text-link:focus-visible::after { transform: scaleX(1); }
 .text-link:hover,
 .text-link:focus-visible { border-bottom-color: transparent; }
-.section--plain .text-link::after { background: var(--accent); }
+.surface-dark .text-link::after { background: var(--accent); }
 .charcoal .text-link::after { background: var(--white); }
 
 .btn:focus-visible,
@@ -620,13 +639,14 @@ section[id], div[id] { scroll-margin-top: calc(var(--header-h) + 16px); }
 .charcoal .contact__copy:focus-visible {
   outline-color: var(--white);
 }
-.section--plain .btn:focus-visible { outline-color: var(--accent); }
+.surface-dark .btn:focus-visible { outline-color: var(--accent); }
 .btn--ghost:active,
 .btn--light:active { transform: translateY(1px); }
-a, button, summary, label { touch-action: manipulation; }
+a, button, summary, label, .work-flow__label { touch-action: manipulation; }
 
-.h1, .h2, .h3 { overflow-wrap: break-word; }
+.h1, .h2, .h3 { overflow-wrap: normal; word-break: keep-all; }
 .contact__head { max-width: 100%; min-width: 0; }
+.charcoal .contact__title { word-break: keep-all; overflow-wrap: normal; hyphens: none; }
 /* Padding hero dimiliki Hero.astro; jangan timpa di sini. */
 
 @media (max-width: 419px) {
@@ -637,8 +657,8 @@ a, button, summary, label { touch-action: manipulation; }
 @media (max-width: 599px) {
   .h1 { font-size: clamp(2.5rem, 11vw, 3.25rem); text-wrap: wrap; }
   html .h1.hero__headline { font-size: clamp(1.75rem, 7.1vw, 2.75rem); }
-  .h2 { font-size: clamp(1.75rem, 7.5vw, 2rem); }
-  .h3 { font-size: clamp(1.25rem, 5.5vw, 1.5rem); }
+  .h2 { font-size: clamp(2rem, 8.5vw, 2.375rem); }
+  .h3 { font-size: clamp(1.5625rem, 6.5vw, 1.875rem); }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -648,3 +668,24 @@ a, button, summary, label { touch-action: manipulation; }
     }
   }
 }
+
+/* Screenshot proyek asli: frame 16/9, 1px border, tanpa shadow. */
+.project-screenshot { margin: 0 0 24px; min-width: 0; }
+.screenshot-frame {
+  aspect-ratio: 16 / 9;
+  background: var(--ink);
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+.screenshot-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.project-screenshot figcaption {
+  padding-top: 10px;
+  color: var(--secondary-surface);
+}
+.charcoal .project-screenshot figcaption,
+.surface-dark .project-screenshot figcaption { color: var(--secondary-surface); }

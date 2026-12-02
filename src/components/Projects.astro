@@ -36,21 +36,25 @@ const items = [
   },
 ];
 
-// Tautan data-driven: eksperimen (status ongoing) tanpa live demo → arah ke
-// section skills. Proyek dengan case study + live demo → dua tautan.
-const dextraCaseStudyHref = dextra.caseStudyHref ?? '#';
-const dextraLiveUrl = dextra.liveUrl ?? '#';
-const detectorCaseStudyHref = detector.caseStudyHref ?? '#';
-const detectorLiveUrl = detector.liveUrl ?? '#';
-const experimentsHref = experiments.caseStudyHref ?? experiments.liveUrl ?? '#';
+// Ringkasan singkat di bawah carousel: subtitle + satu kalimat dari data,
+// tanpa paragraf panjang dari katalog lama.
+const notes = [dextra, detector, experiments].map((project) => ({
+  id: project.id,
+  title: project.title,
+  subtitle: project.subtitle,
+  summary: project.summary,
+  tags: project.tags,
+  href: project.caseStudyHref ?? project.liveUrl ?? '#',
+}));
 ---
 
 <section class="section section--work" id="work">
   <div class="container" id="projects">
-    <div class="section-head section-enter section-enter--left">
-      <div>
-        <span class="eyebrow"><span class="eyebrow__num">04</span> / Selected Work</span>
-        <h2 class="h2">Built to be examined, not just shown</h2>
+    <div class="section-head work-head">
+      <div class="work-head__title">
+        <span class="work-index mono" aria-hidden="true">04</span>
+        <span class="eyebrow">Selected Work</span>
+        <h2 class="h2 work-head__h2">Built to be examined, not just shown</h2>
       </div>
       <p class="mono section-head__note">Three things I built · prototypes, a live demo, and ongoing notes</p>
     </div>
@@ -58,60 +62,24 @@ const experimentsHref = experiments.caseStudyHref ?? experiments.liveUrl ?? '#';
     <!-- React island: carousel pratinjau yang bisa digeser kiri/kanan. -->
     <ProjectPreview client:visible base={import.meta.env.BASE_URL} items={items} />
 
-    <ol class="project-index">
-      <li class="pi pi--dextra section-enter" style="--stagger:1">
-        <article class="pi__article">
-          <p class="pi__meta">
-            <span class="pi__status-mark pi__status-mark--prototype" aria-hidden="true"></span>
-            <span class="pi__status">{dextra.status}</span>
-          </p>
-          <h3 class="pi__title">{dextra.title}</h3>
-          <p class="pi__subtitle">{dextra.subtitle}</p>
-          <p class="pi__summary">{dextra.summary}</p>
-          <ul class="pi__tags">
-            {dextra.tags.map((tag) => <li>{tag}</li>)}
+    <!-- Penjelasan ringkas: satu blok pendek per project, di bawah carousel. -->
+    <!-- Asimetri editorial: DEXTRA terbesar, detector sekunder, eksperimen pendukung;
+         urutan DOM tetap sama supaya pembaca layar ikut urutan project. -->
+    <div class="work-notes">
+      {notes.map((note, index) => (
+        <div class={`work-notes__item ${index === 0 ? 'work-notes__item--lead' : index === 1 ? 'work-notes__item--secondary' : 'work-notes__item--support'}${note.id === dextra.id ? ' work-notes__item--featured' : ''}${note.id === experiments.id ? ' work-notes__item--exploration' : ''}`}>
+          <h3 class="work-notes__title">{note.title}</h3>
+          <p class="work-notes__subtitle">{note.subtitle}</p>
+          <p class="work-notes__summary">{note.summary}</p>
+          <ul class="work-tags">
+            {note.tags.map((tag) => <li class="work-tag">{tag}</li>)}
           </ul>
-          <div class="pi__links">
-            <a class="text-link" href={dextraCaseStudyHref}>Case study<span class="text-link__arrow arrow-glyph" aria-hidden="true">↗</span></a>
-            <a class="text-link" href={dextraLiveUrl}>Live demo<span class="text-link__arrow arrow-glyph" aria-hidden="true">↗</span></a>
-          </div>
-        </article>
-      </li>
-      <li class="pi pi--detector section-enter" style="--stagger:2">
-        <article class="pi__article">
-          <p class="pi__meta">
-            <span class="pi__status-mark pi__status-mark--live" aria-hidden="true"></span>
-            <span class="pi__status">{detector.status}</span>
-          </p>
-          <h3 class="pi__title">{detector.title}</h3>
-          <p class="pi__subtitle">{detector.subtitle}</p>
-          <p class="pi__summary">{detector.summary}</p>
-          <ul class="pi__tags">
-            {detector.tags.map((tag) => <li>{tag}</li>)}
-          </ul>
-          <div class="pi__links">
-            <a class="text-link" href={detectorCaseStudyHref}>Case study<span class="text-link__arrow arrow-glyph" aria-hidden="true">↗</span></a>
-            <a class="text-link" href={detectorLiveUrl}>Live demo<span class="text-link__arrow arrow-glyph" aria-hidden="true">↗</span></a>
-          </div>
-        </article>
-      </li>
-    </ol>
-
-    <div class="experiment">
-      <div class="experiment__row">
-        <p class="experiment__label">
-          <span class="pi__status-mark pi__status-mark--ongoing" aria-hidden="true"></span>
-          ONGOING
-        </p>
-        <h4 class="experiment__title">{experiments.title}</h4>
-        <p class="experiment__summary">{experiments.summary}</p>
-        <div class="experiment__meta">
-          <ul class="experiment__tags">
-            {experiments.tags.map((tag) => <li>{tag}</li>)}
-          </ul>
-          <a class="text-link" href={experimentsHref}>See related skills<span class="text-link__arrow arrow-glyph" aria-hidden="true">↗</span></a>
+          <a class="text-link work-link" href={note.href}>
+            {note.id === 'ai-technical-experiments' ? 'See related skills' : 'View case study'}
+            <span class="text-link__arrow arrow-glyph" aria-hidden="true">↗</span>
+          </a>
         </div>
-      </div>
+      ))}
     </div>
   </div>
 </section>
@@ -209,88 +177,154 @@ const experimentsHref = experiments.caseStudyHref ?? experiments.liveUrl ?? '#';
     background: var(--canvas);
     border-top-color: var(--border);
   }
+  /* Ritme editorial header: spasi lebih lega, h2 seimbang, note sejajar bawah.
+     Angka 04, eyebrow, dan seluruh teks tetap; tidak ada warna/font baru. */
+  .work-head {
+    gap: clamp(14px, 1.6vw, 22px);
+    margin-bottom: clamp(40px, 5vw, 64px);
+    align-items: end;
+  }
+  .work-head__title { min-width: 0; }
+  .work-head__h2 {
+    font-size: clamp(2rem, 3.4vw, 3rem);
+    line-height: 1.08;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+    max-width: 24ch;
+  }
+  .work-index {
+    display: block;
+    color: var(--accent);
+    font-size: 0.8125rem;
+    letter-spacing: 0.12em;
+    margin-bottom: 8px;
+  }
+  /* Garis tipis biru 1px di bawah angka section, bukan blok warna. */
+  .work-index::after {
+    content: "";
+    display: block;
+    width: 28px;
+    height: 1px;
+    margin-top: 8px;
+    background: var(--accent);
+  }
+  .work-head__note { color: var(--secondary); text-wrap: pretty; max-width: 46ch; }
 
-  /* --- Project index: asimetris editorial ---------------------------------- */
-
-  .project-index {
+  /* R-31: blok ringkas menggantikan katalog panjang supaya carousel tetap fokus. */
+  .work-notes {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: 0;
-    border-top: 0;
-    padding-top: 0;
-  }
-  /* Subgrid: dua unit berbagi baris dasar; fallback min-height bila tidak didukung. */
-  .project-index__item { display: grid; grid-template-rows: subgrid; }
-
-  .pi {
-    grid-column: auto;
+    gap: clamp(24px, 3vw, 40px);
     border-top: 1px solid var(--border);
-    padding-top: 24px;
-    padding-bottom: 28px;
+    padding-top: clamp(24px, 3vw, 36px);
   }
-  .pi--dextra { grid-column: auto; padding-right: 0; border-right: 0; }
-  .pi--detector { grid-column: auto; }
+  .work-notes__item { min-width: 0; }
+  /* DEXTRA featured: baris penuh editorial dengan judul lebih besar. */
+  .work-notes__item--featured { grid-column: 1 / -1; }
+  .work-notes__item--featured .work-notes__title { font-size: clamp(1.5rem, 2.4vw, 2rem); }
+  .work-notes__item--featured .work-notes__summary { max-width: 72ch; }
+  /* Eksperimen: gaya eksplorasi jelas beda dari proyek selesai. */
+  .work-notes__item--exploration {
+    border: 1px dashed var(--border);
+    background: var(--secondary-surface);
+    padding: 20px;
+  }
+  .work-notes__title {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1.125rem;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    text-wrap: balance;
+  }
+  .work-notes__subtitle {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+  .work-notes__summary {
+    max-width: 62ch;
+    font-size: 0.9375rem;
+    line-height: 1.6;
+    color: var(--secondary);
+    margin-top: 10px;
+  }
 
-  .pi__meta { display: flex; align-items: center; gap: 8px; font-family: var(--font-mono); min-height: 24px; margin-bottom: 12px; }
-  .pi__status-mark { width: 6px; height: 6px; border: 1px solid var(--ink); background: transparent; }
-  .pi__status-mark--live { background: var(--accent); border-color: var(--accent); }
-  .pi__status-mark--prototype { background: transparent; border: 1px solid var(--ink); }
-  .pi__status-mark--ongoing { width: 12px; height: 1px; background: var(--accent); border: 0; }
-  .pi__status { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+  .work-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 14px;
+  }
+  /* Tag understated: hairline, mono kecil, muted; tanpa warna baru. */
+  .work-tag {
+    padding: 3px 7px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    line-height: 1.5;
+    letter-spacing: 0.02em;
+    color: var(--muted);
+  }
+  /* Target 44px sambil mempertahankan border bawah halus. */
+  .work-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    min-height: 44px;
+    margin-top: 14px;
+    border-bottom-color: var(--border);
+  }
+  .section--work .work-link .text-link__arrow {
+    transition: transform var(--dur-ui) var(--ease-out);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .section--work .work-link:hover { border-bottom-color: var(--accent); }
+    .section--work .work-link:hover .text-link__arrow { transform: translate(4px, -4px); }
+  }
+  /* Feedback active + focus-visible; reduced-motion menonaktifkan gerak panah. */
+  .section--work .work-link:active { border-bottom-color: var(--accent); }
+  .section--work .work-link:focus-visible { border-bottom-color: var(--accent); }
+  .section--work .work-link:focus-visible .text-link__arrow { transform: translate(4px, -4px); }
 
-  .pi__title { font-family: var(--font-display); font-weight: 600; color: var(--ink); text-wrap: balance; overflow-wrap: break-word; margin-bottom: 12px; }
-  .pi--dextra .pi__title { font-size: 24px; line-height: 1.15; min-height: 68px; -webkit-line-clamp: 2; -webkit-box-orient: vertical; display: -webkit-box; overflow: hidden; }
-  .pi--detector .pi__title { font-size: 20px; }
+  /* Asimetri editorial, bukan tiga kartu identik. Urutan DOM tetap:
+     DEXTRA (lead) paling besar, AI Detector sekunder, Eksperimen pendukung.
+     Tanpa warna baru; hierarki lewat kolom, ukuran tipo, dan spasi. */
+  .work-notes__item--lead .work-notes__title {
+    font-size: clamp(1.375rem, 2.2vw, 1.875rem);
+    line-height: 1.1;
+  }
+  .work-notes__item--lead .work-notes__summary { font-size: 1rem; }
+  .work-notes__item--secondary .work-notes__title { font-size: 1.125rem; }
+  .work-notes__item--support .work-notes__title { font-size: 1.0625rem; }
+  .work-notes__item--support .work-notes__summary { font-size: 0.875rem; color: var(--muted); }
+  .work-notes__item--support .work-tag { font-size: 0.6875rem; }
 
-  .pi__subtitle { font-family: var(--font-body); color: var(--secondary); margin-bottom: 12px; }
-  .pi--dextra .pi__subtitle { font-size: 14px; }
-  .pi--detector .pi__subtitle { font-size: 13px; }
-
-  .pi__summary { color: var(--secondary); margin-bottom: 12px; }
-  .pi--dextra .pi__summary { font-size: 16px; line-height: 1.65; max-width: 44ch; min-height: 80px; }
-  .pi--detector .pi__summary { font-size: 14px; line-height: 1.6; max-width: 40ch; min-height: 40px; }
-
-  .pi__tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 12px; padding: 0; list-style: none; }
-  .pi__tags li { font-family: var(--font-mono); color: var(--secondary); overflow-wrap: break-word; }
-  .pi--dextra .pi__tags li { font-size: 12px; }
-  .pi--detector .pi__tags li { font-size: 11px; }
-  .pi__tags li + li::before { content: "·"; margin: 0 10px; }
-
-  .pi__links { display: flex; align-items: center; gap: 24px; min-height: 44px; }
-  .pi--dextra .pi__links { min-height: 44px; }
-  .pi--detector .pi__links .text-link { font-size: 14px; }
-
-  .experiment { margin-top: 40px; border-top: 1px solid var(--border); padding-top: 24px; }
-  .experiment__row { display: grid; grid-template-columns: 120px 240px minmax(0, 1fr) auto; align-items: start; }
-  .experiment__label { display: flex; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
-  .experiment__title { font-family: var(--font-display); font-weight: 600; font-size: 18px; color: var(--ink); }
-  .experiment__summary { font-size: 14px; color: var(--secondary); max-width: 56ch; }
-  .experiment__meta { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
-  .experiment__tags { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; font-family: var(--font-mono); color: var(--secondary); }
-
-  /* Tablet 640–899: DEXTRA full width, detector full width + 32px gap, divider hilang. */
+  /* Tablet: DEXTRA lebar penuh di atas, sekunder + pendukung berbagi baris;
+     hierarki ukuran tetap, urutan tetap. */
   @media (min-width: 640px) and (max-width: 899px) {
-    .project-index { grid-template-columns: minmax(0, 1fr); gap: 0; }
-    .pi--dextra { grid-column: 1 / -1; padding-right: 0; border-right: 0; }
-    .pi--detector { grid-column: 1 / -1; margin-top: 32px; }
+    .work-notes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .work-notes__item--lead { grid-column: 1 / -1; }
   }
 
-  /* Desktop ≥900: grid 12 kolom, DEXTRA kolom 1–7, detector kolom 9–12. */
+  /* Desktop: grid 12 kolom asimetris; DEXTRA membentang 2 baris (terbesar),
+     AI Detector sekunder, Eksperimen area pendukung lebih kecil. */
   @media (min-width: 900px) {
-    .project-index {
+    .work-notes {
       grid-template-columns: repeat(12, minmax(0, 1fr));
-      gap: 24px;
-      border-top: 1px solid var(--border);
-      padding-top: 32px;
+      gap: clamp(24px, 3vw, 44px);
+      align-items: start;
     }
-    .pi { border-top: 0; padding-top: 0; padding-bottom: 0; }
-    .pi--dextra { grid-column: 1 / span 7; padding-right: 40px; border-right: 1px solid var(--border); }
-    .pi--detector { grid-column: 9 / span 4; margin-top: 0; }
-    .experiment { margin-top: 56px; }
-    .pi--dextra .pi__title { font-size: 32px; }
+    .work-notes__item--lead { grid-column: span 7; grid-row: span 2; }
+    .work-notes__item--secondary { grid-column: span 5; }
+    .work-notes__item--support { grid-column: span 5; }
   }
 
   @media (max-width: 620px) {
-    .experiment__row { grid-template-columns: minmax(0, 1fr); }
+    .work-tags { gap: 6px; }
   }
 </style>

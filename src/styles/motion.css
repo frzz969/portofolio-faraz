@@ -80,6 +80,16 @@ html.has-motion .site-header.is-ready {
   }
 }
 
+/* Intro overlay aktif: tahan animasi hero agar tidak selesai di balik overlay. */
+@media (prefers-reduced-motion: no-preference) {
+  html.has-motion.intro-active .hero-line,
+  html.has-motion.intro-active .hero-fade,
+  html.has-motion.intro-active .hero__portrait-frame,
+  html.has-motion.intro-active .meteor {
+    animation-play-state: paused !important;
+  }
+}
+
 /* --- Hero: satu gerak per elemen, selesai <= 900ms ------------------------
    PROGRESSIVE ENHANCEMENT: teks terlihat secara default. Animasi hanya aktif
    setelah JS menambahkan .has-motion di <html>. Tanpa JS / reduced-motion

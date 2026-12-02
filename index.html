@@ -175,7 +175,7 @@ section[id],div[id]{scroll-margin-top:calc(var(--header-h) + 16px)}
 .hero__field{display:flex;align-items:center;min-height:44px;padding-block:10px;border-bottom:1px solid var(--border);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 @media(min-width:600px){.hero__fields-list{grid-template-columns:repeat(3,minmax(0,1fr))}.hero__field{padding-inline:16px;border-left:1px solid var(--border)}.hero__field:first-child{padding-left:0;border-left:0}}
 /* Split nyata: portrait di kolom grid, bukan overlay yang menimpa fields. */
-@media(min-width:900px){.hero__grid{grid-template-columns:minmax(0,1fr) minmax(0,260px);column-gap:clamp(40px,5vw,80px);align-items:start}.hero__copy{grid-column:1;grid-row:1}.hero__portrait{grid-column:2;grid-row:1;width:100%;max-width:260px;margin:0;transform:translate3d(var(--hero-px,0px),var(--hero-py,0px),0);will-change:transform}.hero__portrait-frame{margin-inline:0}}
+@media(min-width:900px){.hero__grid{grid-template-columns:minmax(0,1fr) minmax(0,260px);column-gap:clamp(40px,5vw,80px);align-items:start}.hero__copy{grid-column:1;grid-row:1}.hero__portrait{grid-column:2;grid-row:1;width:100%;max-width:260px;margin:clamp(64px,7vw,96px) 0 0;transform:translate3d(var(--hero-px,0px),var(--hero-py,0px),0);will-change:transform}.hero__portrait-frame{margin-inline:0}}
 @media(max-width:599px){.hero__headline{font-size:clamp(2.5rem,11vw,3.25rem);text-wrap:wrap}}
 @media(max-width:420px){.hero__actions .btn{flex:1 1 100%}}
 

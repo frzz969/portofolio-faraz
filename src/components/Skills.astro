@@ -2,10 +2,10 @@
 import { skillGroups } from '../data/skills';
 
 const introductions = [
-  'Models, assisted execution, and evaluation workflows.',
-  'Runtimes, frameworks, and deterministic APIs.',
-  'Infrastructure, wiring, and diagnostics.',
-  'Structured administration and reporting.',
+  'AI tools, intelligent workflows, and modern automation.',
+  'Programming, web development, and system integration.',
+  'Technical support, network infrastructure, and diagnostics.',
+  'Document management, administrative operations, and productivity.',
 ];
 ---
 
@@ -22,9 +22,13 @@ const introductions = [
     <div class="skills__grid">
       {skillGroups.map((group, index) => (
         <article class="skills__card section-enter" style={`--stagger:${index}`}>
-          <span class="num skills__num" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
-          <h3 class="h3 skills__title" id={`skill-${index}`}>{group.name}</h3>
-          <p class="body skills__desc">{introductions[index]}</p>
+          <div class="skills__top">
+            <span class="mono skills__num" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+            <div class="skills__heading">
+              <h3 class="h3 skills__title" id={`skill-${index}`}>{group.name}</h3>
+              <p class="body skills__desc">{introductions[index]}</p>
+            </div>
+          </div>
           <ul class="skills__items" aria-labelledby={`skill-${index}`}>
             {group.items.map((item) => (
               <li class="skills__item">{item}</li>
@@ -54,58 +58,106 @@ const introductions = [
   .skills__grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 20px;
+    gap: 24px;
   }
 
   .skills__card {
     border: 1px solid var(--border);
-    padding: 28px 24px;
-    background: var(--secondary-surface);
-    border-radius: 8px;
+    padding: 28px;
+    background: color-mix(in srgb, var(--secondary-surface) 52%, transparent);
+    transition: border-color var(--dur-ui) var(--ease-out), background-color var(--dur-ui) var(--ease-out);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .skills__card:hover {
+      border-color: color-mix(in srgb, var(--accent) 36%, var(--border));
+      background: color-mix(in srgb, var(--secondary-surface) 72%, transparent);
+    }
+  }
+
+  .skills__card:focus-within {
+    border-color: color-mix(in srgb, var(--accent) 36%, var(--border));
+    background: color-mix(in srgb, var(--secondary-surface) 72%, transparent);
+  }
+
+  .skills__top {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 16px;
+    align-items: start;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border);
   }
 
   .skills__num {
-    font-size: clamp(2.5rem, 5vw, 3.5rem);
-    line-height: 0.85;
+    font-size: 0.8125rem;
+    line-height: 1;
+    letter-spacing: 0.12em;
     color: var(--accent);
-    display: block;
-    margin-bottom: 8px;
-    letter-spacing: -0.04em;
+    padding-top: 0.2em;
   }
+
   .skills__title {
-    font-size: clamp(1.25rem, 2vw, 1.75rem);
-    line-height: 1.1;
+    font-size: clamp(1.25rem, 1.8vw, 1.625rem);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
     color: var(--ink);
   }
+
   .skills__desc {
-    display: block;
     margin-top: 8px;
     max-width: 52ch;
-    font-size: 0.95rem;
+    font-size: 0.9375rem;
+    line-height: 1.6;
     color: var(--muted);
   }
 
   .skills__items {
     display: grid;
-    grid-template-columns: 1fr;
-    gap: 0;
-    margin: 16px 0 0;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 20px;
+    margin: 20px 0 0;
     padding: 0;
     list-style: none;
   }
+
   .skills__item {
-    font-family: var(--font-mono);
-    font-size: 1rem;
+    position: relative;
+    padding-left: 14px;
+    font-size: 0.9375rem;
     line-height: 1.5;
-    padding-block: 10px;
-    border-bottom: 1px solid var(--border);
     color: var(--ink);
   }
-  .skills__item:last-child { border-bottom: 0; }
+
+  .skills__item::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.7em;
+    width: 5px;
+    height: 1px;
+    background: var(--accent);
+  }
+
+  @media (max-width: 760px) {
+    .skills__items {
+      grid-template-columns: 1fr;
+    }
+  }
 
   @media (max-width: 620px) {
     .skills__grid {
       grid-template-columns: 1fr;
+    }
+
+    .skills__card {
+      padding: 24px 20px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .skills__card {
+      transition: none;
     }
   }
 </style>

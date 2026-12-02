@@ -1,85 +1,57 @@
 # FARAS FADHIL FIRDAUS
 
-> Sumber kebenaran CV. Edit di sini, lalu sinkronkan ke `cv-faras.html` dan `cv-faras.pdf`.
-> Prinsip: jujur, satu kolom, ATS-friendly, satu halaman. Experience = nyata. Projects = dikerjakan. Interest = minat.
-> GANTI: konfirmasi slug LinkedIn
+IT Support & Networking | Office Administration | Exploring AI, Data & Automation | Open to Remote Tech Opportunities
 
-**Technology Enthusiast & AI-Assisted Developer**
-Open to Remote Data Annotation, Search Evaluation & Data Entry
+Sukoharjo, Central Java, Indonesia | +62 882-3834-9814 | farasfirdaus564@gmail.com  
+LinkedIn: https://www.linkedin.com/in/faras-fadhil-firdaus-1a4777425 | GitHub: https://github.com/frzz969
 
-Sukoharjo, Jawa Tengah, Indonesia | +62 882-3834-9814 | farasfirdaus564@gmail.com
-https://linkedin.com/in/faras-fadhil-firdaus <!-- GANTI: konfirmasi slug LinkedIn -->
+## Professional Summary
+Recent Computer and Network Engineering (TJKT) graduate from SMK Negeri 1 Sukoharjo (Vocational High School) with four months of IT support internship experience. Skilled in hardware and software troubleshooting, operating system installation, network diagnosis, office administration, and online research. Certified in MTCNA, BNSP Junior Fiber Optic Cable Jointer, and Practical Office Advance. Open to entry-level remote opportunities across IT support, data entry, web research, search evaluation, AI response evaluation, and administrative operations. Native Indonesian speaker with working English proficiency.
 
----
+## Education
+**SMK Negeri 1 Sukoharjo (Vocational High School)**  
+Vocational High School Diploma in Computer and Network Engineering (TJKT) | Graduated 2026
 
-## RINGKASAN
+## Relevant Experience
+**IT Support Intern (Practical Work Experience / PKL)** | Soerya Global Komputer, Sukoharjo  
+January 2025 to April 2025 (4 months)
+- Handled troubleshooting for PCs, laptops, and printers, from initial diagnosis to repair.
+- Installed operating systems and software, including driver and supporting application setup.
+- Diagnosed network issues such as connectivity, IP addressing, and printer sharing; escalated cases needing advanced handling.
+- Checked device condition and recorded results so follow-up work was clear.
+- Explained technical problems and solutions to users in plain language.
 
-Fresh graduate Teknik Jaringan Komputer dan Telekomunikasi (TJKT), SMKN 1 Sukoharjo, 2026, dengan pengalaman praktik 4 bulan di IT support: troubleshooting, instalasi sistem operasi dan aplikasi perkantoran, diagnosa jaringan dasar, serta dokumentasi teknis. Bersertifikat MTCNA 2025 dan dua sertifikasi BNSP. Asesmen SiapLatih (Kemnaker) menunjukkan Kemampuan Verbal 93 (Sangat Tinggi). Saat ini tertarik pada AI language evaluation, search evaluation, dan digital operations remote.
+**Practical Office Advance (POA) Training** | BPVP Surakarta  
+2026 (2 months)
+- Completed practical training in office productivity, administrative tasks, and computer applications.
+- Practiced document preparation, spreadsheet processing, and office productivity software under set instructions and deadlines.
+- Training completed; BNSP competency certificate in issuance.
 
-## PENGALAMAN
+## Project
+**AI Detector Mahasiswa (Indonesian Academic Writing Analyzer)** | October 2026 to Present
+- Built a web application that analyzes Indonesian academic writing patterns, readability, repetition, and consistency.
+- Integrated AI and NLP features for text analysis, including input handling, response display, and error handling.
+- Live demo: https://ai-detector-mahasiswa.vercel.app
+- Source code: https://github.com/frzz969/ai-detector-mahasiswa
 
-**IT Support Intern (PKL)** | Soerya Global Komputer | 4 bulan, 2025 | Sukoharjo, Jawa Tengah
+## Organizations
+**Indonesian Red Cross Youth, High School Level (PMR Wira)**, Member, Activities Section | SMK Negeri 1 Sukoharjo | 2022 to 2025
+- Helped plan and run social and training activities; prepared equipment and coordinated with other sections.
 
-- Menangani troubleshooting hardware dan software pada PC, laptop, dan printer, dari diagnosa awal sampai perbaikan.
-- Melakukan instalasi ulang sistem operasi dan aplikasi perkantoran beserta konfigurasi driver dan aplikasi pendukung.
-- Mendiagnosa gangguan jaringan dasar (koneksi, alamat IP, sharing printer) dan mengeskalasi kasus yang membutuhkan penanganan lanjutan.
-- Memeriksa kondisi perangkat secara berkala dan mencatat hasil pemeriksaan untuk tindak lanjut.
-- Menjelaskan masalah dan solusi kepada pengguna dengan bahasa yang mudah dipahami.
+**Scout Troop Council (Dewan Ambalan Pramuka)**, Member, Activities Section | SMK Negeri 1 Sukoharjo | 2023 to 2025
+- Helped plan and carry out troop programs; handled technical and logistical preparation with other members.
 
-## ORGANISASI
+## Certifications
+- MikroTik Certified Network Associate (MTCNA), MikroTik, 2025
+- Junior Fiber Optic Cable Jointer (Junior Jointer Kabel Fiber Optik), BNSP, 2026
+- Practical Office Advance (POA), BPVP Surakarta, 2026. Training completed; BNSP competency certificate in issuance.
 
-**Anggota, Seksi Kegiatan** | Palang Merah Remaja (PMR) Wira, SMKN 1 Sukoharjo | 2023 - 2025
+## Skills
+IT Support | Hardware and Software Troubleshooting | Windows Installation | Computer Networking | MikroTik (MTCNA) | Microsoft Word, Excel, PowerPoint | Data Entry | Web Research | Attention to Detail | Following Written Guidelines | Communication | Teamwork | Time Management | Canva | AI Tools: ChatGPT, Gemini, OpenCode, WorkBuddy, Google Antigravity, Hermes
 
-- Membantu perencanaan dan pelaksanaan kegiatan sosial serta pelatihan dasar PMR.
-- Menyusun kebutuhan perlengkapan dan membantu kelancaran rundown acara bersama anggota lintas seksi.
-- Berkoordinasi dengan pengurus dan peserta agar kegiatan berjalan sesuai rencana.
+## Languages
+- Indonesian: Native
+- English: Working proficiency
 
-**Anggota, Seksi Kegiatan** | Dewan Ambalan Pramuka, SMKN 1 Sukoharjo | 2023 - 2025
-
-- Membantu merancang dan menjalankan program kegiatan ambalan, termasuk kegiatan rutin dan acara besar.
-- Menangani persiapan teknis dan logistik kegiatan bersama anggota seksi lain.
-- Berkoordinasi dengan pembina dan anggota agar kegiatan selesai tepat waktu.
-
-## PENDIDIKAN
-
-**SMKN 1 Sukoharjo** - Teknik Jaringan Komputer dan Telekomunikasi (TJKT) | 2023 - 2026
-
-## SERTIFIKASI
-
-- **MikroTik Certified Network Associate (MTCNA)** - MikroTik, 2025. Credential ID: [if available] | URL: [if available]
-- **Junior Fiber Optic Cable Jointer** - BNSP, 2026. Credential ID: [if available] | URL: [if available]
-- **Practical Office Advance (POA)** - BPVP Surakarta, 2026. 33 hari pelatihan kerja setelah lulus sekolah, sertifikat diperoleh setelah pelatihan. Sertifikat BNSP dalam proses penerbitan. Credential ID: [if available] | URL: [if available]
-
-## PROYEK
-
-- **DEXTRA** - platform operasi AI berbasis AI agents, dibangun dengan Next.js, React, Python, FastAPI, dan MCP. Status: BUILT, live demo prototype: https://dextra-office-agent.vercel.app
-- **AI Detector Mahasiswa** - penganalisis tulisan akademik Bahasa Indonesia berbasis NLP. Tempel/upload txt, md, pdf, docx; 10 pola bahasa; model lokal opsional; skor, highlight, laporan PDF; ID dan EN. Status: LIVE DEMO: https://ai-detector-mahasiswa.vercel.app. Hasil bukan vonis, bukan pengganti Turnitin, teks privat di browser.
-- **AI & Technical Experiments** - eksperimen AI tools, API, MCP, dan AI-assisted development. Status: berjalan.
-
-## KETERAMPILAN
-
-**IT & Operations:** IT Support, Troubleshooting, Instalasi OS & Software, Basic Networking, MikroTik, PC/Laptop/Printer, Microsoft Office (Word, Excel, PowerPoint), Data Entry, Web Research, Dokumentasi, Ketelitian, Guideline Compliance.
-
-**AI & Development:** AI Tools, Prompt Engineering, AI-Assisted Development, AI Agents, MCP, Next.js, React, Python, FastAPI, TypeScript, REST APIs, Playwright, Git/GitHub.
-
-## BAHASA
-
-- Indonesia: native
-- English: Limited working / membaca teknis
-
-## KETERSEDIAAN
-
-Remote / WFA / Hybrid / On-site. 10-20 jam per minggu. Indonesia. Siap mengikuti tes kualifikasi dan belajar guideline tertulis.
-
----
-
-### Catatan edit (tidak untuk dicetak)
-
-- GANTI: konfirmasi slug LinkedIn (https://linkedin.com/in/faras-fadhil-firdaus).
-- GANTI: isi Credential ID/URL sertifikasi jika sudah tersedia, hapus placeholder `[if available]`.
-- Tahun lulus 2026 mengikuti data profil terbaru dan portofolio.
-- Nama perusahaan memakai "Soerya Global Komputer" (bentuk paling lengkap).
-- POA tanpa tanggal spesifik karena ada konflik 24-08 vs 18-09; BNSP status "dalam proses penerbitan".
-- Tidak ada klaim pengalaman berbayar di bidang AI/data. Semua hal related AI ditulis sebagai minat atau open to.
-- Tidak ada data sensitif (tanggal lahir, NIK, agama), foto, atau kalimat standar soal referensi.
-- Hindari tanda hubung panjang (em dash) di seluruh teks CV, pakai koma, titik koma, pipa, atau tanda hubung biasa.
+## Availability
+Remote, part-time, or freelance. Available 10 to 20 hours per week, depending on project requirements. Based in Sukoharjo, Central Java, Indonesia.

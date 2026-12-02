@@ -1,209 +1,54 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CV Faras Fadhil Firdaus</title>
-<!-- GANTI: konfirmasi slug LinkedIn (https://linkedin.com/in/faras-fadhil-firdaus) -->
 <style>
-  :root{
-    --paper:#FFFFFF;
-    --ink:#111111;
-    --accent:#111111;
-    --brass:#555555;
-    --muted:#555555;
-  }
-  *{box-sizing:border-box;}
-  html,body{margin:0;padding:0;}
-  body{
-    background:#FFFFFF;
-    color:var(--ink);
-    font-family:Arial,Calibri,"Helvetica Neue",Helvetica,sans-serif;
-    font-size:10.5pt;
-    line-height:1.34;
-    -webkit-print-color-adjust:exact;
-    print-color-adjust:exact;
-  }
-  .toolbar{
-    max-width:210mm;
-    margin:12px auto;
-    padding:10px 14px;
-    font-size:10pt;
-    color:var(--muted);
-    background:#111111;
-    border:1px solid #111111;
-    border-radius:6px;
-  }
-  .toolbar button{
-    font:inherit;
-    cursor:pointer;
-    padding:5px 12px;
-    color:#FFFFFF;
-    background:var(--accent);
-    border:0;
-    border-radius:4px;
-  }
-  .page{
-    width:210mm;
-    min-height:297mm;
-    margin:12px auto 32px;
-    padding:16mm 17mm;
-    background:var(--paper);
-    box-shadow:0 2px 14px rgba(0,0,0,.14);
-  }
+  :root{--paper:#FFFFFF;--ink:#111111;--accent:#111111;--muted:#555555;}
+  *{box-sizing:border-box;} html,body{margin:0;padding:0;}
+  body{background:#FFF;color:var(--ink);font-family:Arial,Calibri,"Helvetica Neue",Helvetica,sans-serif;font-size:10.5pt;line-height:1.34;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  .toolbar{max-width:210mm;margin:12px auto;padding:10px 14px;font-size:10pt;color:var(--muted);background:#111;border:1px solid #111;border-radius:6px;}
+  .toolbar button{font:inherit;cursor:pointer;padding:5px 12px;color:#FFF;background:#111;border:0;border-radius:4px;}
+  .page{width:210mm;min-height:297mm;margin:12px auto 32px;padding:16mm 17mm;background:var(--paper);box-shadow:0 2px 14px rgba(0,0,0,.14);}
   header{border-bottom:2px solid var(--accent);padding-bottom:7px;margin-bottom:9px;}
-  header::after{content:"";display:block;height:2px;background:var(--brass);margin-top:3px;width:64px;}
+  header::after{content:"";display:block;height:2px;background:#555;margin-top:3px;width:64px;}
   h1{font-size:17pt;letter-spacing:.5px;margin:0 0 2px;color:var(--ink);}
   .headline{font-size:10.5pt;font-weight:bold;color:var(--accent);margin:0 0 1px;}
-  .tagline{font-size:9.5pt;color:var(--muted);margin:0 0 3px;}
   .contact{font-size:9.5pt;color:var(--muted);margin:0;}
-  .contact a{color:var(--muted);text-decoration:none;cursor:pointer;}
-  .contact a:hover{text-decoration:underline;color:var(--accent);}
-  .toolbar button{cursor:pointer;}
-  .toolbar button:focus-visible,
-  .contact a:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+  .contact a{color:var(--muted);text-decoration:none;}
   section{margin:0 0 8px;}
-  h2{
-    font-size:10.5pt;
-    text-transform:uppercase;
-    letter-spacing:.8px;
-    color:var(--accent);
-    margin:0 0 3px;
-    padding-bottom:2px;
-    border-bottom:1px solid var(--accent);
-    page-break-after:avoid;
-  }
-  p{margin:0 0 3px;}
-  .summary{margin:0;}
-  .item{margin:0 0 5px;page-break-inside:avoid;}
-  .item-title{font-weight:bold;margin:0;}
-  .meta{font-size:9.5pt;color:var(--muted);margin:0 0 1px;}
-  ul{margin:2px 0 0;padding-left:15px;}
-  li{margin:0 0 1px;}
-  .skills p{margin:0 0 2px;}
-  .skills strong{color:var(--ink);}
-  .available p{margin:0;}
-  .no-print-note{display:none;}
-
-  @media (max-width:640px){
-    body{font-size:10.5pt;}
-    .page{width:100%;min-height:0;margin:0;padding:18px 16px;box-shadow:none;}
-    .toolbar{margin:8px;border-radius:6px;}
-    h1{font-size:18pt;}
-  }
-
-  @media print{
-    @page{size:A4;margin:1.5cm;}
-    html,body{background:#FFFFFF;}
-    body{font-size:10.5pt;line-height:1.3;}
-    .toolbar{display:none !important;}
-    .page{width:auto;min-height:0;margin:0;padding:0;box-shadow:none;background:var(--paper);}
-    section,.item{page-break-inside:avoid;}
-    h2{page-break-after:avoid;}
-    header{page-break-inside:avoid;}
-    a{text-decoration:none;color:inherit;}
-  }
+  h2{font-size:10.5pt;text-transform:uppercase;letter-spacing:.8px;color:var(--accent);margin:0 0 3px;padding-bottom:2px;border-bottom:1px solid var(--accent);}
+  p{margin:0 0 3px;} .item{margin:0 0 5px;} .item-title{font-weight:bold;margin:0;} .meta{font-size:9.5pt;color:var(--muted);margin:0 0 1px;}
+  ul{margin:2px 0 0;padding-left:15px;} li{margin:0 0 1px;}
+  @media print{@page{size:A4;margin:1.5cm;} .toolbar{display:none!important;} .page{width:auto;min-height:0;margin:0;padding:0;box-shadow:none;} a{text-decoration:none;color:inherit;}}
 </style>
 </head>
 <body>
-
-<div class="toolbar">
-  <button type="button" onclick="window.print()">Print / Simpan sebagai PDF (A4, 1 halaman)</button>
-  <span> Resume standar: hitam di atas putih. Sumber teks: CV-FARAS.md.</span>
-</div>
-
+<div class="toolbar"><button type="button" onclick="window.print()">Print / Save as PDF (A4, 1 page)</button><span> Standard resume: black on white. Source: LOKER reference data.</span></div>
 <main class="page">
   <header>
     <h1>FARAS FADHIL FIRDAUS</h1>
-    <p class="headline">Technology Enthusiast &amp; AI-Assisted Developer</p>
-    <p class="tagline">Open to Remote Data Annotation, Search Evaluation &amp; Data Entry</p>
-    <p class="contact">Sukoharjo, Jawa Tengah, Indonesia | +62 882-3834-9814 | farasfirdaus564@gmail.com | https://linkedin.com/in/faras-fadhil-firdaus <!-- GANTI: konfirmasi slug LinkedIn --></p>
+    <p class="headline">IT Support &amp; Networking | Office Administration | Exploring AI, Data &amp; Automation | Open to Remote Tech Opportunities</p>
+    <p class="contact">Sukoharjo, Central Java, Indonesia | +62 882-3834-9814 | <a href="mailto:farasfirdaus564@gmail.com">farasfirdaus564@gmail.com</a> | <a href="https://www.linkedin.com/in/faras-fadhil-firdaus-1a4777425">linkedin.com/in/faras-fadhil-firdaus-1a4777425</a> | <a href="https://github.com/frzz969">github.com/frzz969</a></p>
   </header>
-
-  <section>
-    <h2>Ringkasan</h2>
-    <p class="summary">Fresh graduate Teknik Jaringan Komputer dan Telekomunikasi (TJKT), SMKN 1 Sukoharjo, 2026, dengan pengalaman praktik 4 bulan di IT support: troubleshooting, instalasi sistem operasi dan aplikasi perkantoran, diagnosa jaringan dasar, serta dokumentasi teknis. Bersertifikat MTCNA 2025 dan dua sertifikasi BNSP. Asesmen SiapLatih (Kemnaker) menunjukkan Kemampuan Verbal 93 (Sangat Tinggi). Saat ini tertarik pada AI language evaluation, search evaluation, dan digital operations remote.</p>
+  <section><h2>Professional Summary</h2><p>Recent Computer and Network Engineering (TJKT) graduate from SMK Negeri 1 Sukoharjo (Vocational High School) with four months of IT support internship experience. Skilled in hardware and software troubleshooting, operating system installation, network diagnosis, office administration, and online research. Certified in MTCNA, BNSP Junior Fiber Optic Cable Jointer, and Practical Office Advance. Open to entry-level remote opportunities across IT support, data entry, web research, search evaluation, AI response evaluation, and administrative operations. Native Indonesian speaker with working English proficiency.</p></section>
+  <section><h2>Education</h2><div class="item"><p class="item-title">SMK Negeri 1 Sukoharjo (Vocational High School)</p><p class="meta">Vocational High School Diploma in Computer and Network Engineering (TJKT) | Graduated 2026</p></div></section>
+  <section><h2>Relevant Experience</h2>
+    <div class="item"><p class="item-title">IT Support Intern (Practical Work Experience / PKL) | Soerya Global Komputer, Sukoharjo</p><p class="meta">January 2025 to April 2025 (4 months)</p><ul><li>Handled troubleshooting for PCs, laptops, and printers, from initial diagnosis to repair.</li><li>Installed operating systems and software, including driver and supporting application setup.</li><li>Diagnosed network issues such as connectivity, IP addressing, and printer sharing; escalated cases needing advanced handling.</li><li>Checked device condition and recorded results so follow-up work was clear.</li><li>Explained technical problems and solutions to users in plain language.</li></ul></div>
+    <div class="item"><p class="item-title">Practical Office Advance (POA) Training | BPVP Surakarta</p><p class="meta">2026 (2 months)</p><ul><li>Completed practical training in office productivity, administrative tasks, and computer applications.</li><li>Practiced document preparation, spreadsheet processing, and office productivity software under set instructions and deadlines.</li><li>Training completed; BNSP competency certificate in issuance.</li></ul></div>
   </section>
-
-  <section>
-    <h2>Pengalaman</h2>
-    <div class="item">
-      <p class="item-title">IT Support Intern (PKL), Soerya Global Komputer</p>
-      <p class="meta">4 bulan, 2025 | Sukoharjo, Jawa Tengah</p>
-      <ul>
-        <li>Menangani troubleshooting hardware dan software pada PC, laptop, dan printer, dari diagnosa awal sampai perbaikan.</li>
-        <li>Melakukan instalasi ulang sistem operasi dan aplikasi perkantoran beserta konfigurasi driver dan aplikasi pendukung.</li>
-        <li>Mendiagnosa gangguan jaringan dasar (koneksi, alamat IP, sharing printer) dan mengeskalasi kasus yang membutuhkan penanganan lanjutan.</li>
-        <li>Memeriksa kondisi perangkat secara berkala dan mencatat hasil pemeriksaan untuk tindak lanjut.</li>
-        <li>Menjelaskan masalah dan solusi kepada pengguna dengan bahasa yang mudah dipahami.</li>
-      </ul>
-    </div>
+  <section><h2>Project</h2>
+    <div class="item"><p class="item-title">AI Detector Mahasiswa (Indonesian Academic Writing Analyzer)</p><p class="meta">October 2026 to Present</p><ul><li>Built a web application that analyzes Indonesian academic writing patterns, readability, repetition, and consistency.</li><li>Integrated AI and NLP features for text analysis, including input handling, response display, and error handling.</li><li>Live demo: <a href="https://ai-detector-mahasiswa.vercel.app">ai-detector-mahasiswa.vercel.app</a> | Source: <a href="https://github.com/frzz969/ai-detector-mahasiswa">github.com/frzz969/ai-detector-mahasiswa</a></li></ul></div>
   </section>
-
-  <section>
-    <h2>Organisasi</h2>
-    <div class="item">
-      <p class="item-title">Anggota, Seksi Kegiatan, Palang Merah Remaja (PMR) Wira, SMKN 1 Sukoharjo</p>
-      <p class="meta">2023 - 2025</p>
-      <ul>
-        <li>Membantu perencanaan dan pelaksanaan kegiatan sosial serta pelatihan dasar PMR.</li>
-        <li>Menyusun kebutuhan perlengkapan dan membantu kelancaran rundown acara bersama anggota lintas seksi.</li>
-        <li>Berkoordinasi dengan pengurus dan peserta agar kegiatan berjalan sesuai rencana.</li>
-      </ul>
-    </div>
-    <div class="item">
-      <p class="item-title">Anggota, Seksi Kegiatan, Dewan Ambalan Pramuka, SMKN 1 Sukoharjo</p>
-      <p class="meta">2023 - 2025</p>
-      <ul>
-        <li>Membantu merancang dan menjalankan program kegiatan ambalan, termasuk kegiatan rutin dan acara besar.</li>
-        <li>Menangani persiapan teknis dan logistik kegiatan bersama anggota seksi lain.</li>
-        <li>Berkoordinasi dengan pembina dan anggota agar kegiatan selesai tepat waktu.</li>
-      </ul>
-    </div>
+  <section><h2>Organizations</h2>
+    <div class="item"><p class="item-title">Indonesian Red Cross Youth, High School Level (PMR Wira), Member, Activities Section | SMK Negeri 1 Sukoharjo</p><p class="meta">2022 to 2025</p><ul><li>Helped plan and run social and training activities; prepared equipment and coordinated with other sections.</li></ul></div>
+    <div class="item"><p class="item-title">Scout Troop Council (Dewan Ambalan Pramuka), Member, Activities Section | SMK Negeri 1 Sukoharjo</p><p class="meta">2023 to 2025</p><ul><li>Helped plan and carry out troop programs; handled technical and logistical preparation with other members.</li></ul></div>
   </section>
-
-  <section>
-    <h2>Pendidikan</h2>
-    <div class="item">
-      <p class="item-title">SMKN 1 Sukoharjo, Teknik Jaringan Komputer dan Telekomunikasi (TJKT)</p>
-      <p class="meta">2023 - 2026</p>
-    </div>
-  </section>
-
-  <section>
-    <h2>Sertifikasi</h2>
-    <ul>
-      <li>MikroTik Certified Network Associate (MTCNA), MikroTik, 2025. Credential ID: [if available] | URL: [if available]</li>
-      <li>Junior Fiber Optic Cable Jointer, BNSP, 2026. Credential ID: [if available] | URL: [if available]</li>
-      <li>Practical Office Advance (POA), BPVP Surakarta, 2026. 33 hari pelatihan kerja setelah lulus sekolah, sertifikat diperoleh setelah pelatihan. Sertifikat BNSP dalam proses penerbitan. Credential ID: [if available] | URL: [if available]</li>
-    </ul>
-  </section>
-
-  <section>
-    <h2>Proyek</h2>
-    <ul>
-      <li>DEXTRA, platform operasi AI berbasis AI agents, dibangun dengan Next.js, React, Python, FastAPI, dan MCP. Status: BUILT, live demo prototype: <a href="https://dextra-office-agent.vercel.app" target="_blank" rel="noopener noreferrer">https://dextra-office-agent.vercel.app</a></li>
-      <li>AI Detector Mahasiswa, penganalisis tulisan akademik Bahasa Indonesia berbasis NLP. Tempel/upload txt, md, pdf, docx; 10 pola bahasa; model lokal opsional; skor, highlight, laporan PDF; ID dan EN. Status: LIVE DEMO: <a href="https://ai-detector-mahasiswa.vercel.app" target="_blank" rel="noopener noreferrer">https://ai-detector-mahasiswa.vercel.app</a>. Hasil bukan vonis, bukan pengganti Turnitin, teks privat di browser.</li>
-      <li>AI &amp; Technical Experiments, eksperimen AI tools, API, MCP, dan AI-assisted development. Status: berjalan.</li>
-    </ul>
-  </section>
-
-  <section class="skills">
-    <h2>Keterampilan</h2>
-    <p><strong>IT &amp; Operations:</strong> IT Support, Troubleshooting, Instalasi OS &amp; Software, Basic Networking, MikroTik, PC/Laptop/Printer, Microsoft Office (Word, Excel, PowerPoint), Data Entry, Web Research, Dokumentasi, Ketelitian, Guideline Compliance.</p>
-    <p><strong>AI &amp; Development:</strong> AI Tools, Prompt Engineering, AI-Assisted Development, AI Agents, MCP, Next.js, React, Python, FastAPI, TypeScript, REST APIs, Playwright, Git/GitHub.</p>
-  </section>
-
-  <section>
-    <h2>Bahasa</h2>
-    <p>Indonesia (native) | English (Limited working / membaca teknis)</p>
-  </section>
-
-  <section class="available">
-    <h2>Ketersediaan</h2>
-    <p>Remote / WFA / Hybrid / On-site. 10-20 jam per minggu. Indonesia. Siap mengikuti tes kualifikasi dan belajar guideline tertulis.</p>
-  </section>
+  <section><h2>Certifications</h2><ul><li>MikroTik Certified Network Associate (MTCNA), MikroTik, 2025</li><li>Junior Fiber Optic Cable Jointer (Junior Jointer Kabel Fiber Optik), BNSP, 2026</li><li>Practical Office Advance (POA), BPVP Surakarta, 2026. Training completed; BNSP competency certificate in issuance.</li></ul></section>
+  <section><h2>Skills</h2><p>IT Support | Hardware and Software Troubleshooting | Windows Installation | Computer Networking | MikroTik (MTCNA) | Microsoft Word, Excel, PowerPoint | Data Entry | Web Research | Attention to Detail | Following Written Guidelines | Communication | Teamwork | Time Management | Canva | AI Tools: ChatGPT, Gemini, OpenCode, WorkBuddy, Google Antigravity, Hermes</p></section>
+  <section><h2>Languages</h2><p>Indonesian: Native | English: Working proficiency</p></section>
+  <section><h2>Availability</h2><p>Remote, part-time, or freelance. Available 10 to 20 hours per week, depending on project requirements. Based in Sukoharjo, Central Java, Indonesia.</p></section>
 </main>
-
 </body>
 </html>

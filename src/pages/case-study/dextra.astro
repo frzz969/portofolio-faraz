@@ -70,12 +70,12 @@ const home = `${import.meta.env.BASE_URL}/#work`;
             The same six-step path shown in the selected-work section, described here as a flow:
           </p>
           <ol class="case__flow">
-            <li><span class="mono">Request</span> A task or operational action enters the platform.</li>
-            <li><span class="mono">Plan</span> Specialized workers read context and propose a plan.</li>
-            <li><span class="mono">Approval</span> A human reviews the proposal; the Policy Validator checks it against policy.</li>
-            <li><span class="mono">Mandate</span> A human authorizes the specific action to run.</li>
-            <li><span class="mono">Execution</span> Only after approval and mandate may data or an outside system change.</li>
-            <li><span class="mono">Audit</span> The request, approval, run and mandate are recorded.</li>
+            <li><div class="case__flow-body"><span class="mono">Request</span> A task or operational action enters the platform.</div></li>
+            <li><div class="case__flow-body"><span class="mono">Plan</span> Specialized workers read context and propose a plan.</div></li>
+            <li><div class="case__flow-body"><span class="mono">Approval</span> A human reviews the proposal; the Policy Validator checks it against policy.</div></li>
+            <li><div class="case__flow-body"><span class="mono">Mandate</span> A human authorizes the specific action to run.</div></li>
+            <li><div class="case__flow-body"><span class="mono">Execution</span> Only after approval and mandate may data or an outside system change.</div></li>
+            <li><div class="case__flow-body"><span class="mono">Audit</span> The request, approval, run and mandate are recorded.</div></li>
           </ol>
         </div>
       </section>
@@ -255,13 +255,14 @@ const home = `${import.meta.env.BASE_URL}/#work`;
       line-height: 1.6;
       color: var(--ink);
     }
+    .case__flow-body { min-width: 0; }
+    .case__flow-body .mono { display: block; margin-bottom: 2px; color: var(--ink); }
     .case__flow li::before {
       content: counter(step, decimal-leading-zero);
       font-family: var(--font-mono);
       font-size: 0.75rem;
       color: var(--accent);
     }
-    .case__flow li .mono { font-weight: 600; }
 
     .case__tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 0; padding: 0; list-style: none; }
     .case__tag {

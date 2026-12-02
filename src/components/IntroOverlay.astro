@@ -49,15 +49,13 @@
 
       <div class="intro__counter-wrap" aria-live="polite" aria-atomic="true">
         <div class="intro__counter-shell">
-          <span class="intro__counter" id="intro-counter">01</span>
+          <span class="intro__counter" id="intro-counter">00</span>
           <span class="intro__counter-identity" id="intro-counter-identity" aria-hidden="true">FFF</span>
         </div>
         <p class="intro__phase mono" id="intro-phase">
           <span class="intro__phase-text" id="intro-phase-text">PREPARING INTERFACE</span>
           <span class="intro__phase-sep" aria-hidden="true">/</span>
           <span class="intro__phase-index" id="intro-phase-index">01/06</span>
-          <span class="intro__phase-sep" aria-hidden="true">·</span>
-          <span class="intro__phase-percent" id="intro-phase-percent">00%</span>
         </p>
         <div class="intro__progress" role="progressbar" aria-label="Loading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="intro-progressbar">
           <div class="intro__progress-fill" id="intro-progress-fill"></div>
@@ -640,7 +638,7 @@
 
     const readiness = Promise.race([
       Promise.all([windowLoad, fontsReady]).then(() => true),
-      wait(5200).then(() => false),
+      wait(7600).then(() => false),
     ]);
 
     let progress = 0;
@@ -653,10 +651,9 @@
       const v = Math.max(0, Math.min(100, value));
       const rounded = Math.round(v);
       const phaseIdx = Math.min(phases.length - 1, Math.floor((v / 100) * phases.length));
-      if (counterEl) counterEl.textContent = String(phaseIdx + 1).padStart(2, '0');
+      if (counterEl) counterEl.textContent = `${String(rounded).padStart(2, '0')}%`;
       if (phaseText) phaseText.textContent = phases[phaseIdx];
       if (phaseIndexEl) phaseIndexEl.textContent = `${String(phaseIdx + 1).padStart(2, '0')}/0${phases.length}`;
-      if (phasePercent) phasePercent.textContent = `${String(rounded).padStart(2, '0')}%`;
       if (progressFill) progressFill.style.transform = `scaleX(${v / 100})`;
       if (progressBar) progressBar.setAttribute('aria-valuenow', String(rounded));
     };
@@ -665,7 +662,7 @@
 
     const runCounter = () => new Promise((resolve) => {
       const start = performance.now();
-      const minDuration = 3600;
+      const minDuration = 5600;
       const tick = (now) => {
         if (stopped) { resolve(); return; }
         const elapsed = now - start;
@@ -673,7 +670,7 @@
         const baseTarget = easeOutCubic(t) * 92;
         target = ready ? 100 : Math.max(target, baseTarget);
         const delta = target - progress;
-        progress += delta * (ready ? 0.14 : 0.055);
+        progress += delta * (ready ? 0.12 : 0.045);
         if (Math.abs(target - progress) < 0.35) progress = target;
         renderProgress(progress);
 
@@ -707,7 +704,7 @@
     const runSequence = async () => {
       await runCounter();
       if (stopped) return;
-      await wait(320);
+      await wait(520);
       if (stopped) return;
 
       await Promise.all([

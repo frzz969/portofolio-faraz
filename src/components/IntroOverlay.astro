@@ -55,7 +55,9 @@
         <p class="intro__phase mono" id="intro-phase">
           <span class="intro__phase-text" id="intro-phase-text">PREPARING INTERFACE</span>
           <span class="intro__phase-sep" aria-hidden="true">/</span>
-          <span class="intro__phase-index" id="intro-phase-index">01/04</span>
+          <span class="intro__phase-index" id="intro-phase-index">01/06</span>
+          <span class="intro__phase-sep" aria-hidden="true">·</span>
+          <span class="intro__phase-percent" id="intro-phase-percent">00%</span>
         </p>
         <div class="intro__progress" role="progressbar" aria-label="Loading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="intro-progressbar">
           <div class="intro__progress-fill" id="intro-progress-fill"></div>
@@ -346,7 +348,8 @@
     color: var(--border);
   }
 
-  .intro__phase-index {
+  .intro__phase-index,
+  .intro__phase-percent {
     color: var(--secondary);
     font-variant-numeric: tabular-nums;
   }
@@ -499,6 +502,7 @@
     const phaseWrap = document.getElementById('intro-phase');
     const phaseText = document.getElementById('intro-phase-text');
     const phaseIndexEl = document.getElementById('intro-phase-index');
+    const phasePercent = document.getElementById('intro-phase-percent');
     const loadingScene = document.getElementById('intro-loading');
     const welcomeScene = document.getElementById('intro-welcome');
     const curtainLeft = document.getElementById('intro-curtain-left');
@@ -510,7 +514,9 @@
     const phases = [
       'PREPARING INTERFACE',
       'LOADING ASSETS',
+      'SETTING TYPOGRAPHY',
       'COMPOSING LAYOUT',
+      'RENDERING DETAILS',
       'READY',
     ];
 
@@ -646,10 +652,11 @@
     const renderProgress = (value) => {
       const v = Math.max(0, Math.min(100, value));
       const rounded = Math.round(v);
-      const phaseIdx = Math.min(phases.length - 1, Math.floor(v / 25));
+      const phaseIdx = Math.min(phases.length - 1, Math.floor((v / 100) * phases.length));
       if (counterEl) counterEl.textContent = String(phaseIdx + 1).padStart(2, '0');
       if (phaseText) phaseText.textContent = phases[phaseIdx];
       if (phaseIndexEl) phaseIndexEl.textContent = `${String(phaseIdx + 1).padStart(2, '0')}/0${phases.length}`;
+      if (phasePercent) phasePercent.textContent = `${String(rounded).padStart(2, '0')}%`;
       if (progressFill) progressFill.style.transform = `scaleX(${v / 100})`;
       if (progressBar) progressBar.setAttribute('aria-valuenow', String(rounded));
     };

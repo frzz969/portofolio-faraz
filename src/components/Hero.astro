@@ -204,22 +204,11 @@ const ribbon = ['Next.js', 'React', 'Python', 'FastAPI', 'TypeScript', 'REST API
     aspect-ratio: 4 / 5;
     overflow: hidden;
   }
-  /* Duotone biru: filter CSS, bukan aset baru. Grayscale + color overlay
-     menyatukan portrait dengan aksen Oceanic tanpa mengubah isi gambar. */
   .hero__portrait-frame img {
     width: 100%;
     height: 100%;
     object-fit: cover;
     filter: none;
-  }
-  .hero__portrait-frame::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: var(--accent);
-    opacity: 0.12;
-    mix-blend-mode: multiply;
-    pointer-events: none;
   }
   @media (prefers-reduced-motion: no-preference) {
     html.has-motion .hero__portrait-frame {

@@ -19,10 +19,7 @@
     </g>
   </svg>
 
-  <button type="button" class="intro__skip" id="intro-skip">
-    <span class="intro__skip-label">Skip intro</span>
-    <span class="intro__skip-arrow" aria-hidden="true">→</span>
-  </button>
+
 
   <div class="intro__scene intro__scene--loading" id="intro-loading">
     <div class="intro__welcome-frame" aria-hidden="true">
@@ -131,51 +128,6 @@
     z-index: 0;
   }
 
-  .intro__skip {
-    position: absolute;
-    top: max(16px, env(safe-area-inset-top, 0px));
-    right: max(16px, env(safe-area-inset-right, 0px));
-    z-index: 20;
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    min-height: 44px;
-    min-width: 44px;
-    padding: 10px 14px;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    background: color-mix(in srgb, var(--surface) 88%, transparent);
-    color: var(--ink);
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    font-weight: 500;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    cursor: pointer;
-    transition: border-color 180ms var(--ease-out), background-color 180ms var(--ease-out), color 180ms var(--ease-out);
-  }
-
-  .intro__skip:hover {
-    border-color: var(--ink);
-    background: var(--surface);
-  }
-
-  .intro__skip:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 3px;
-  }
-
-  .intro__skip-arrow {
-    font-size: 0.875rem;
-    line-height: 1;
-    transition: transform 180ms var(--ease-out);
-  }
-
-  .intro__skip:hover .intro__skip-arrow,
-  .intro__skip:focus-visible .intro__skip-arrow {
-    transform: translateX(2px);
-  }
-
   .intro__scene {
     position: absolute;
     inset: 0;
@@ -218,7 +170,6 @@
 
   .intro__welcome-frame-row--top {
     top: max(24px, env(safe-area-inset-top, 0px));
-    padding-right: clamp(108px, 14vw, 150px);
   }
 
   .intro__welcome-frame-row--bottom {
@@ -475,8 +426,6 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .intro__skip,
-    .intro__skip-arrow,
     .intro__progress-fill,
     .intro__counter-identity,
     .intro__welcome-word,
@@ -494,7 +443,6 @@
     const overlay = document.getElementById('intro-overlay');
     if (!(overlay instanceof HTMLElement)) return;
 
-    const skipBtn = document.getElementById('intro-skip');
     const counterEl = document.getElementById('intro-counter');
     const counterIdentity = document.getElementById('intro-counter-identity');
     const progressFill = document.getElementById('intro-progress-fill');
@@ -610,7 +558,6 @@
     setBackgroundHidden(true);
     document.documentElement.classList.add('intro-active');
     window.addEventListener('keydown', onKeyDown);
-    requestAnimationFrame(() => skipBtn?.focus({ preventScroll: true }));
 
     const wait = (ms) => new Promise((resolve) => window.setTimeout(resolve, ms));
 
@@ -700,8 +647,6 @@
       completeIntro();
     };
     requestSkip = skipIntro;
-
-    skipBtn?.addEventListener('click', skipIntro);
 
     const runSequence = async () => {
       await runCounter();

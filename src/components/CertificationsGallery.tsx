@@ -332,6 +332,7 @@ export default function CertificationsGallery({ items, filters, base = '' }: Pro
                 className="cg__dot"
                 aria-label={`Show ${item.title}`}
                 aria-pressed={index === wrapIndex(activeIndex, count)}
+                data-active={index === wrapIndex(activeIndex, count)}
                 onClick={() => go(index)}
               />
             ))}

@@ -169,6 +169,13 @@ const notes = [dextra, detector, experiments].map((project) => ({
     }
     html.has-motion .pp-stage__dot::before { transition: width 300ms var(--ease-out), background-color 300ms var(--ease-out); }
   }
+  @media (max-width: 720px) {
+    .pp-stage__viewport { height: clamp(240px, 62vw, 340px); }
+    .pp-stage__summary,
+    .pp-stage__tags { display: none; }
+    .pp-stage__caption { padding: 10px 12px; gap: 2px; }
+    .pp-stage__meta { font-size: 0.6875rem; }
+  }
   @media (prefers-reduced-motion: reduce) {
     .pp-stage__card { transform: none !important; opacity: 1 !important; position: relative; left: auto; width: 100%; height: auto; margin-bottom: 12px; }
     .pp-stage__viewport {

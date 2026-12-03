@@ -13,7 +13,8 @@ const arrangements = ['Remote', 'Work from anywhere', 'Hybrid', 'On-site in Indo
       <span class="eyebrow"><span class="eyebrow__num">10</span> / Contact</span>
       <h2 class="h2 contact__title">
         <span class="cta-line" style="--i:0">Open to</span>
-        <span class="cta-line" style="--i:1">new <em>possibilities.</em></span>
+        <span class="cta-line" style="--i:1">meaningful work, thoughtful teams,</span>
+        <span class="cta-line" style="--i:2">and ideas worth <em>building.</em></span>
       </h2>
       <p class="contact__invite">If you have a role, project, or idea in mind, feel free to reach out.</p>
       <p class="lead contact__lead">
@@ -132,17 +133,18 @@ const arrangements = ['Remote', 'Work from anywhere', 'Hybrid', 'On-site in Indo
   .contact__link:focus-visible .contact__icon { color: var(--white); }
   .contact__copy .contact__icon { color: var(--ink); }
   .contact__copy:hover .contact__icon { color: var(--white); }
-  /* Headline 32-48px desktop, dua baris disengaja, kata tidak dipecah.
-     Floor lebih kecil di 360px menjaga tanpa overflow (R-31). */
   .contact__title {
     margin-block: 20px 28px;
-    font-size: clamp(2rem, 4.8vw, 3.75rem);
-    line-height: 1.1;
-    overflow-wrap: normal;
-    word-break: keep-all;
-    hyphens: none;
+    font-size: clamp(2rem, 5.8vw, 4.25rem);
+    line-height: 1.06;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+    max-width: 18ch;
   }
   .contact__title .cta-line { display: block; color: var(--white); }
+  @media (min-width: 900px) {
+    .contact__title { max-width: 20ch; }
+  }
   /* Satu momen kontras editorial: satu kata serif italic, bukan seluruh
      headline (font自-hosted, tanpa request baru). */
   .contact__title em {

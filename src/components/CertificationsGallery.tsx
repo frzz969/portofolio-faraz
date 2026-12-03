@@ -57,6 +57,7 @@ export default function CertificationsGallery({ items, filters, base = '' }: Pro
   const [modalItem, setModalItem] = useState<CredentialItem | null>(null);
   const [zoomed, setZoomed] = useState(false);
   const [isPaused, setIsPaused] = useState(false);
+  const [isMobile, setIsMobile] = useState(false);
   const pointerRef = useRef<{ x: number; y: number; id: number } | null>(null);
   const draggedRef = useRef(false);
   const viewportRef = useRef<HTMLDivElement | null>(null);
@@ -67,6 +68,14 @@ export default function CertificationsGallery({ items, filters, base = '' }: Pro
     if (activeFilter === 'all') return items;
     return items.filter((item) => item.category === activeFilter);
   }, [items, activeFilter]);
+
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width: 720px)');
+    const apply = () => setIsMobile(mq.matches);
+    apply();
+    mq.addEventListener('change', apply);
+    return () => mq.removeEventListener('change', apply);
+  }, []);
 
   useEffect(() => {
     setActiveIndex(0);
@@ -253,7 +262,8 @@ export default function CertificationsGallery({ items, filters, base = '' }: Pro
               const isActive = offset === 0;
               const dragInfluence = isDragging ? Math.max(-24, Math.min(24, dragX * 0.06)) : 0;
               const rotateY = offset * -28 + (isActive ? dragInfluence * 0.15 : 0);
-              const x = offset * 340 + (visible ? dragInfluence : 0);
+              const cardOffset = isMobile ? 250 : 340;
+              const x = offset * cardOffset + (visible ? dragInfluence : 0);
               const z = isActive ? 140 : 0;
               const scale = isActive ? 1 : 0.82;
               const opacity = isActive ? 1 : 0.55;

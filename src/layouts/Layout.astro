@@ -775,9 +775,7 @@ const navItems = [
             transition: opacity 200ms var(--ease-out);
           }
           html.has-motion .btn:hover::after,
-          html.has-motion .btn:focus-visible::after,
-          html.has-motion .text-link:hover::before,
-          html.has-motion .text-link:focus-visible::before { opacity: 0.55; }
+          html.has-motion .btn:focus-visible::after { opacity: 0.55; }
           /* Magnetic sangat kecil: max 3px, mengikuti var(--mag-x/y) yang
              sudah dihasilkan script nav yang tidak disentuh di sini. */
           html.has-motion .btn[data-magnetic],

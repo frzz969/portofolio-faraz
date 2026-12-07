@@ -2,7 +2,7 @@
 import { projects } from '../data/projects';
 import ProjectPreview from './ProjectPreview';
 
-const [dextra, detector, experiments] = projects;
+const [dextra, detector, pmr, experiments] = projects;
 
 // Path relatif lengkap dari public/: dua screenshot ada di screenshots/,
 // sedangkan experiments.svg ada langsung di public/.
@@ -26,6 +26,15 @@ const items = [
     tags: detector.tags,
   },
   {
+    id: pmr.id,
+    title: pmr.title,
+    meta: `${pmr.status} · 2026`,
+    image: 'screenshots/pmr-wira-skansa.png',
+    href: pmr.caseStudyHref ?? pmr.liveUrl ?? '#',
+    summary: pmr.summary,
+    tags: pmr.tags,
+  },
+  {
     id: experiments.id,
     title: experiments.title,
     meta: 'ONGOING',
@@ -38,13 +47,21 @@ const items = [
 
 // Ringkasan singkat di bawah carousel: subtitle + satu kalimat dari data,
 // tanpa paragraf panjang dari katalog lama.
-const notes = [dextra, detector, experiments].map((project) => ({
+const notes = [dextra, detector, pmr, experiments].map((project) => ({
   id: project.id,
   title: project.title,
   subtitle: project.subtitle,
   summary: project.summary,
   tags: project.tags,
   href: project.caseStudyHref ?? project.liveUrl ?? '#',
+  linkLabel:
+    project.id === 'ai-technical-experiments'
+      ? 'See related skills'
+      : project.caseStudyHref
+        ? 'View case study'
+        : project.liveUrl
+          ? 'Visit live site'
+          : 'See related skills',
 }));
 ---
 
@@ -56,7 +73,7 @@ const notes = [dextra, detector, experiments].map((project) => ({
         <span class="eyebrow">Selected Work</span>
         <h2 class="h2 work-head__h2">Built to be examined, not just shown</h2>
       </div>
-      <p class="mono section-head__note">Three things I built · prototypes, a live demo, and ongoing notes</p>
+      <p class="mono section-head__note">Four things I built · prototypes, live sites, and ongoing notes</p>
     </div>
 
     <!-- React island: carousel pratinjau yang bisa digeser kiri/kanan. -->
@@ -79,7 +96,7 @@ const notes = [dextra, detector, experiments].map((project) => ({
               {note.tags.map((tag) => <li class="work-tag">{tag}</li>)}
             </ul>
             <a class="text-link work-link" href={note.href}>
-              {note.id === 'ai-technical-experiments' ? 'See related skills' : 'View case study'}
+              {note.linkLabel}
               <span class="text-link__arrow arrow-glyph" aria-hidden="true">↗</span>
             </a>
           </div>

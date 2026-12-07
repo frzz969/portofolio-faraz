@@ -63,6 +63,30 @@ export const projects: Project[] = [
       'Ilustrasi antarmuka lokal, bukan tangkapan layar produk pihak ketiga.',
   },
   {
+    id: 'pmr-wira-skansa',
+    title: 'PMR Wira Skansa',
+    subtitle: 'Astro Public Site & Browser-Only Admin',
+    description:
+      'Public Astro site and private admin dashboard for PMR Wira Skansa at SMK Negeri 1 Sukoharjo, deployed on GitHub Pages. The public side covers recruitment info, participant result lookup, announcements, and contact. The admin side runs entirely in the browser: edit content, manage participants, import and export config as JSON, schedule announcements, behind a PIN gate with an audit history.',
+    summary:
+      'Astro public site plus browser-only admin for a school extracurricular: recruitment info, result lookup, announcements, JSON config import/export, PIN gate, audit history.',
+    focus: [
+      'Astro',
+      'TypeScript',
+      'Responsive Layout',
+      'Design System',
+      'Accessibility',
+      'Information Architecture',
+    ],
+    tags: ['Astro', 'TypeScript', 'Responsive', 'Design System', 'Accessibility'],
+    status: 'LIVE',
+    liveUrl: 'https://frzz969.github.io/pmr-wira-skansa/',
+    liveLabel: 'Live site ↗',
+    caseStudyHref: `${import.meta.env.BASE_URL}/case-study/pmr-wira-skansa`,
+    visualPlaceholder:
+      'Screenshot halaman publik PMR Wira Skansa.',
+  },
+  {
     id: 'ai-technical-experiments',
     title: 'AI & Technical Experiments',
     subtitle: 'Independent Learning & Exploration',

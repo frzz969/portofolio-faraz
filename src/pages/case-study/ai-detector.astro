@@ -3,14 +3,18 @@ import Layout from '../../layouts/Layout.astro';
 import { projects } from '../../data/projects';
 
 const detector = projects[1];
-const shot = `${import.meta.env.BASE_URL}/screenshots/ai-detector.webp`;
-const home = `${import.meta.env.BASE_URL}/#work`;
+const base = import.meta.env.BASE_URL || '/';
+const basePrefix = base === '/' ? '' : base.replace(/\/+$/, '');
+const homeRoot = basePrefix ? `${basePrefix}/` : '/';
+const shot = `${basePrefix}/screenshots/ai-detector.webp`;
+const home = `${homeRoot}#work`;
+const canonical = new URL(`${basePrefix}/case-study/ai-detector`, Astro.site ?? Astro.url).href;
 ---
 
 <Layout
   title="AI Detector Mahasiswa case study · Faras Fadhil Firdaus"
   description="How the AI Detector Mahasiswa live prototype analyzes Indonesian academic writing, and why its score stays an uncertain indicator."
-  canonical={new URL('case-study/ai-detector', Astro.site ?? 'https://frzz969.github.io').href}
+  canonical={canonical}
 >
   <article class="section section--case">
     <div class="container case">

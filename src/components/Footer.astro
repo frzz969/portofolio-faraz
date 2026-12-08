@@ -1,6 +1,16 @@
 ---
 // FOOTER: lanjutan langsung permukaan graphite dari contact. Tautan nyata,
 // tanpa badge berlebih, tanpa label warna atau identitas tambahan.
+
+const base = import.meta.env.BASE_URL || '/';
+const basePrefix = base === '/' ? '' : base.replace(/\/+$/, '');
+const homeRoot = basePrefix ? `${basePrefix}/` : '/';
+const currentPath = Astro.url.pathname;
+let routePath = currentPath;
+if (basePrefix && currentPath === basePrefix) routePath = '/';
+else if (basePrefix && currentPath.startsWith(`${basePrefix}/`)) routePath = currentPath.slice(basePrefix.length) || '/';
+const isHome = routePath === '/' || routePath === '' || routePath === '/index.html' || currentPath === '/';
+const sectionHref = (id: string) => (isHome ? `#${id}` : `${homeRoot}#${id}`);
 ---
 
 <footer class="site-footer">
@@ -10,10 +20,10 @@
       <p class="mono">© 2026 Faras Fadhil Firdaus. All rights reserved.</p>
     </div>
     <nav class="site-footer__nav" aria-label="Footer navigation">
-      <a href="#projects">Projects</a>
-      <a href="#experience">Experience</a>
-      <a href="#contact">Contact</a>
-      <a href="#hero">Back to top</a>
+      <a href={sectionHref('projects')}>Projects</a>
+      <a href={sectionHref('experience')}>Experience</a>
+      <a href={sectionHref('contact')}>Contact</a>
+      <a href={sectionHref('hero')}>Back to top</a>
     </nav>
   </div>
 </footer>

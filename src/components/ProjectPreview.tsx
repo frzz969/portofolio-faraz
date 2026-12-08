@@ -11,6 +11,12 @@ type Item = {
   tags?: string[];
 };
 
+const joinBase = (base: string, path: string) => {
+  const basePrefix = base === '/' ? '' : base.replace(/\/+$/, '');
+  const cleanPath = path.replace(/^\/+/, '');
+  return `${basePrefix}/${cleanPath}`;
+};
+
 /**
  * Stage carousel yang bisa digeser kiri/kanan (drag mouse + swipe sentuh),
  * dengan dot dan keyboard sebagai jalur alternatif. Kartu aktif scale 1,
@@ -129,7 +135,7 @@ export default function ProjectPreview({ items, base }: { items: Item[]; base: s
               }
             >
               <img
-                src={`${base}/${item.image}`}
+                src={joinBase(base, item.image)}
                 alt=""
                 width="1440"
                 height="900"

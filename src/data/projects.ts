@@ -87,6 +87,27 @@ export const projects: Project[] = [
       'Screenshot halaman publik PMR Wira Skansa.',
   },
   {
+    id: 'faraz-flow-hub',
+    title: 'Faraz Flow Hub',
+    subtitle: 'Courier & Express Delivery Management System',
+    description:
+      'Operations platform for courier and express delivery: customer orders become shipments, move through hubs and sorting, go out for dispatch and delivery, and close with proof of delivery and COD handling. The frontend talks to a live Express API backed by MySQL, with role-based dashboards for admins, hub staff, drivers, and finance.',
+    summary:
+      'Courier and express operations platform covering orders, shipments, hub processing, dispatch, delivery with POD, and COD, served by a live API.',
+    focus: [
+      'React & TanStack Start',
+      'Express & TypeScript',
+      'MySQL',
+      'Role-Based Access',
+      'Shipment Tracking',
+      'Delivery & COD',
+    ],
+    tags: ['React', 'TanStack Start', 'Express', 'MySQL', 'Dashboard UI'],
+    status: 'BUILT',
+    caseStudyHref: `${import.meta.env.BASE_URL}/case-study/faraz-flow-hub`,
+    visualPlaceholder: 'Screenshot dashboard Faraz Flow Hub dari aplikasi lokal.',
+  },
+  {
     id: 'ai-technical-experiments',
     title: 'AI & Technical Experiments',
     subtitle: 'Independent Learning & Exploration',

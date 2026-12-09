@@ -187,45 +187,23 @@ const notes = [dextra, detector, pmr, experiments].map((project) => ({
     html.has-motion .pp-stage__dot::before { transition: width 300ms var(--ease-out), background-color 300ms var(--ease-out); }
   }
   @media (max-width: 720px) {
-    .pp-stage__viewport { height: 270px; }
-    .pp-stage__card {
-      display: none;
-      width: min(72vw, 300px);
-      max-width: 100%;
-    }
-    /* Match both browser and server serialization of the active carousel scale. */
-    .pp-stage__card[style*="--pp-scale:1"],
-    .pp-stage__card[style*="--pp-scale: 1"] { display: block; }
     .pp-stage__summary,
     .pp-stage__tags { display: none; }
     .pp-stage__caption { padding: 8px 10px; gap: 2px; }
     .pp-stage__meta { font-size: 0.6875rem; }
+    .pp-stage__controls { flex-wrap: wrap; }
+    .pp-stage__dots { flex-wrap: wrap; justify-content: center; }
+    .pp-stage__nav, .pp-stage__dot { flex-shrink: 0; }
+  }
+  @media (prefers-reduced-motion: no-preference) and (max-width: 720px) {
+    .pp-stage__viewport { height: 270px; }
+    .pp-stage__card { width: min(72vw, 300px); }
   }
   @media (prefers-reduced-motion: reduce) {
     .pp-stage__card { transform: none !important; opacity: 1 !important; position: relative; left: auto; width: 100%; height: auto; margin-bottom: 12px; }
     .pp-stage__viewport {
   overflow: hidden; height: auto; perspective: none; }
     .pp-stage__controls, .pp-stage__hint { display: none; }
-  }
-  @media (prefers-reduced-motion: reduce) and (max-width: 720px) {
-    .pp-stage__viewport { height: 270px; overflow: hidden; perspective: none; }
-    .pp-stage__card { display: none; }
-    .pp-stage__controls { display: flex; }
-    .pp-stage__card[style*="--pp-scale:1"],
-    .pp-stage__card[style*="--pp-scale: 1"] {
-      display: block;
-      position: absolute;
-      top: 0;
-      right: auto;
-      bottom: auto;
-      left: 50%;
-      width: min(72vw, 300px);
-      max-width: 100%;
-      height: 100%;
-      margin: 0;
-      transform: translateX(-50%) !important;
-      opacity: 1 !important;
-    }
   }
 </style>
 <style>

@@ -187,9 +187,15 @@ const notes = [dextra, detector, pmr, experiments].map((project) => ({
     html.has-motion .pp-stage__dot::before { transition: width 300ms var(--ease-out), background-color 300ms var(--ease-out); }
   }
   @media (max-width: 720px) {
+    .pp-stage__card {
+      border-color: transparent;
+      border-radius: 16px;
+    }
+    .pp-stage__card[data-active="true"] { border-color: var(--border); }
     .pp-stage__summary,
     .pp-stage__tags { display: none; }
-    .pp-stage__caption { padding: 8px 10px; gap: 2px; }
+    .pp-stage__caption { display: none; padding: 8px 10px; gap: 2px; }
+    .pp-stage__card[data-active="true"] .pp-stage__caption { display: flex; }
     .pp-stage__meta { font-size: 0.6875rem; }
     .pp-stage__controls { flex-wrap: wrap; }
     .pp-stage__dots { flex-wrap: wrap; justify-content: center; }

@@ -267,7 +267,6 @@ export default function CertificationsGallery({ items, filters, base = '' }: Pro
               const z = isActive ? 140 : 0;
               const scale = isActive ? 1 : 0.82;
               const opacity = isActive ? 1 : 0.55;
-              const blur = isActive ? 0 : 0.2;
               return (
                 <motion.article
                   key={item.id}
@@ -281,14 +280,11 @@ export default function CertificationsGallery({ items, filters, base = '' }: Pro
                     z,
                     rotateY,
                     scale,
-                    y: isActive ? [0, -4, 0] : 0,
-                    filter: `blur(${blur}px)`,
                   }}
                   exit={reduce ? { opacity: 0 } : { opacity: 0, y: 20 }}
                   transition={reduce ? { duration: 0 } : {
                     duration: isDragging ? 0 : 0.72,
                     ease: EASE,
-                    y: isActive && !reduce ? { duration: 5.8, repeat: Infinity, ease: 'easeInOut' } : { duration: 0.4 },
                   }}
                   style={{
                     zIndex: 20 - abs,
@@ -331,7 +327,7 @@ export default function CertificationsGallery({ items, filters, base = '' }: Pro
         </div>
 
         <div className="cg__controls">
-          <button type="button" className="cg__nav" onClick={prev} aria-label="Previous credential" disabled={count < 2}>
+          <button type="button" className="cg__nav" onClick={prev} aria-label="Sertifikat sebelumnya" disabled={count < 2}>
             <span aria-hidden="true">&#8592;</span>
           </button>
           <div className="cg__dots" role="group" aria-label="Credential position">
@@ -347,7 +343,7 @@ export default function CertificationsGallery({ items, filters, base = '' }: Pro
               />
             ))}
           </div>
-          <button type="button" className="cg__nav" onClick={next} aria-label="Next credential" disabled={count < 2}>
+          <button type="button" className="cg__nav" onClick={next} aria-label="Sertifikat berikutnya" disabled={count < 2}>
             <span aria-hidden="true">&#8594;</span>
           </button>
         </div>

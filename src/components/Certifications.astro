@@ -487,21 +487,23 @@ const base = import.meta.env.BASE_URL;
 
   @media (max-width: 720px) {
     .certs-title { font-size: clamp(2.5rem, 12vw, 4rem); }
-    .cg__stage { height: clamp(320px, 96vw, 400px); perspective: 1000px; }
+    .cg__stage { height: clamp(270px, 72vw, 330px); perspective: 1000px; }
     .cg__card, .cg__card[data-aspect="landscape"], .cg__card[data-aspect="portrait"] {
-      width: min(72vw, 300px);
-      margin-left: calc(min(72vw, 300px) / -2);
+      width: min(62vw, 260px);
+      margin-left: calc(min(62vw, 260px) / -2);
     }
-    .cg__frame { padding: 8px; }
-    .cg__frame-inner { padding: 8px; }
-    .cg__image { height: clamp(170px, 46vw, 230px); }
-    .cg__card[data-aspect="portrait"] .cg__image { height: clamp(220px, 58vw, 290px); }
-    .cg__card[data-active="false"] { opacity: 0.28 !important; }
-    .cg__reflection { height: 52px; }
+    .cg__frame { padding: 6px; }
+    .cg__frame-inner { padding: 6px; }
+    .cg__image { height: clamp(150px, 38vw, 210px); }
+    .cg__card[data-aspect="portrait"] .cg__image { height: clamp(180px, 44vw, 240px); }
+    .cg__card[data-active="false"] { display: none; }
+    .cg__reflection { height: 36px; }
+    .cg__reflection-inner { padding: 4px; }
     .cg__reflection-inner img { filter: blur(0.8px); }
     .cg__meta { min-height: 0; }
     .cg__meta-title { font-size: clamp(1.5rem, 7vw, 2rem); }
     .cg__controls { gap: 8px; }
+    .cg__dot { min-width: 44px; min-height: 44px; }
   }
 
   @media (max-width: 420px) {

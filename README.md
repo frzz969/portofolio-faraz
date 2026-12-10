@@ -83,3 +83,11 @@ Pushes to `main` run `.github/workflows/deploy.yml` and publish `dist/` to GitHu
 ## License
 
 No license file yet.
+
+## Author
+
+**Faras Fadhil Firdaus**
+
+- GitHub: [@frzz969](https://github.com/frzz969)
+- Portfolio: https://frzz969.github.io/portofolio-faraz/
+- Email: [farasfirdaus564@gmail.com](mailto:farasfirdaus564@gmail.com)
